@@ -1,0 +1,48 @@
+import {Suspense, lazy, useRef, useState} from 'react';
+import {useMatch} from 'react-router';
+import {Icon, Sparkle} from '@/components/glaze/icon';
+import {Button} from '@/components/glaze/ui/button';
+import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
+import {Skeleton, SkeletonText} from '@/components/glaze/ui/skeleton';
+import {coarsePointer} from '@/lib/glaze/portal';
+
+const ChatPanel = lazy(() => import('./chat-panel').then(m => ({default: m.ChatPanel})));
+
+export function ChatLauncher() {
+  const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  // On a product page the question carries that product, so answers can refer to it.
+  const productId = useMatch('/produk/:id')?.params.id;
+
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (next) setHasOpened(true);
+  };
+
+  return <Sheet open={open} onOpenChange={handleOpenChange}>
+    <div className="fixed end-4 bottom-4 z-(--z-sticky)">
+      <SheetTrigger render={<Button/>}>
+        <Icon icon={Sparkle}/>Tanya asisten batik
+      </SheetTrigger>
+    </div>
+    <SheetContent
+      ref={sheetRef}
+      side="end"
+      initialFocus={() => (
+        coarsePointer()
+          ? sheetRef.current
+          : sheetRef.current?.querySelector<HTMLElement>('[contenteditable="true"]') ?? sheetRef.current
+      )}
+    >
+      <SheetHeader>
+        <SheetTitle>Asisten Batik Riana</SheetTitle>
+      </SheetHeader>
+      <SheetBody className="flex flex-col">
+        {hasOpened && <Suspense fallback={<div className="flex flex-col gap-3 py-2"><Skeleton className="h-4 w-48"/><SkeletonText lines={3}/></div>}>
+          <ChatPanel key={productId ?? 'umum'} productId={productId} onNavigate={() => setOpen(false)}/>
+        </Suspense>}
+      </SheetBody>
+    </SheetContent>
+  </Sheet>;
+}
