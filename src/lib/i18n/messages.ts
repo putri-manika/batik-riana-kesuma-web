@@ -10,6 +10,17 @@ export const id = {
   'theme.toLight': 'Ubah ke tema terang',
   'theme.toDark': 'Ubah ke tema gelap',
   'lang.switch': 'Ubah bahasa ke Inggris',
+  'layout.skip': 'Langsung ke isi',
+  'footer.shop': 'Belanja',
+  'footer.help': 'Bantuan',
+  'footer.inStock': 'Stok tersedia',
+  'footer.showroom': 'Showroom',
+  'footer.newsletter': 'Kabar koleksi baru',
+  'footer.emailPlaceholder': 'nama@contoh.com',
+  'footer.subscribe': 'Daftar',
+  'footer.emailInvalid': 'Tulis alamat email yang lengkap, misalnya nama@contoh.com.',
+  'footer.thanks': 'Terima kasih, kabar koleksi baru akan dikirim ke email kamu.',
+  'footer.legal': '2026 Batik Riana Kesuma. Prototipe capstone Asah, belum menerima pesanan sungguhan.',
 } as const;
 
 export type MessageKey = keyof typeof id;
@@ -26,6 +37,17 @@ export const en: Record<MessageKey, string> = {
   'theme.toLight': 'Switch to light theme',
   'theme.toDark': 'Switch to dark theme',
   'lang.switch': 'Switch language to Indonesian',
+  'layout.skip': 'Skip to content',
+  'footer.shop': 'Shop',
+  'footer.help': 'Help',
+  'footer.inStock': 'In stock',
+  'footer.showroom': 'Showrooms',
+  'footer.newsletter': 'New collection updates',
+  'footer.emailPlaceholder': 'name@example.com',
+  'footer.subscribe': 'Sign up',
+  'footer.emailInvalid': 'Enter a complete email address, for example name@example.com.',
+  'footer.thanks': 'Thank you, we will send new collection updates to your email.',
+  'footer.legal': '2026 Batik Riana Kesuma. Asah capstone prototype, not accepting real orders yet.',
 };
 
 export const messages = {id, en};
