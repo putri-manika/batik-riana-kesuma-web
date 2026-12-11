@@ -14,6 +14,7 @@ import {ApiError, placeTestOrder, type CheckoutPayload, type Order} from '@/lib/
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
+import {useLocale} from '@/lib/i18n/locale-context';
 import {useDocumentTitle} from '@/lib/use-title';
 import {CartPage} from './cart';
 
@@ -24,14 +25,15 @@ const requiredMin = (emptyMsg: string, min: number, shortMsg: string) => (value:
   return null;
 };
 
-const validateEmail = (value: unknown) => {
+const validateEmail = (invalidMsg: string) => (value: unknown) => {
   const s = typeof value === 'string' ? value.trim() : '';
   if (!s) return null;
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? null : 'Format email belum benar.';
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? null : invalidMsg;
 };
 
 export function CheckoutPage() {
-  useDocumentTitle('Checkout');
+  const {t} = useLocale();
+  useDocumentTitle(t('checkout.title'));
   const {rows, clear} = useCart();
   const {findProduct, refresh} = useCatalog();
   const [shipping, setShipping] = useState<CheckoutPayload['shipping']>('kirim');
@@ -44,26 +46,26 @@ export function CheckoutPage() {
   if (order) return <div className="mx-auto max-w-xl px-4 py-16">
     <Card role="group" aria-labelledby="sukses">
       <CardHeader>
-        <CardTitle id="sukses">Pesanan uji coba {order.id} tercatat</CardTitle>
+        <CardTitle id="sukses">{t('checkout.successTitle', {id: order.id})}</CardTitle>
         <CardAction>
-          <CopyButton value={order.id} label="Salin nomor pesanan"/>
+          <CopyButton value={order.id} label={t('checkout.copyLabel')}/>
         </CardAction>
         <CardDescription>
-          Ini checkout uji coba, jadi tidak ada tagihan dan barang tidak dikirim.
-          {order.local && ' Server belum terhubung, jadi pesanan ini hanya tersimpan di perangkatmu.'}
+          {t('checkout.successNote')}
+          {order.local && ` ${t('checkout.localNote')}`}
         </CardDescription>
       </CardHeader>
       <CardContent><DataList>
         {order.items.map(i => <DataListItem key={`${i.productId}-${i.size}`}>
-          <DataListLabel>{i.name}, {i.size}, {i.quantity} pcs</DataListLabel>
+          <DataListLabel>{t('checkout.line', {name: i.name, size: i.size, quantity: i.quantity})}</DataListLabel>
           <DataListValue>{formatRupiah(i.lineTotal)}</DataListValue>
         </DataListItem>)}
-        <DataListItem><DataListLabel>Pengiriman</DataListLabel><DataListValue>{order.shipping === 'ambil' ? 'Ambil di showroom' : 'Kirim ke alamat'}</DataListValue></DataListItem>
-        <DataListItem><DataListLabel>Pembayaran</DataListLabel><DataListValue>{order.payment === 'cod' ? 'Bayar di tempat' : 'Transfer bank'}</DataListValue></DataListItem>
-        <DataListItem><DataListLabel>Ongkir</DataListLabel><DataListValue>{order.shippingFee ? formatRupiah(order.shippingFee) : 'Gratis'}</DataListValue></DataListItem>
-        <DataListItem><DataListLabel>Total</DataListLabel><DataListValue>{formatRupiah(order.total)}</DataListValue></DataListItem>
+        <DataListItem><DataListLabel>{t('checkout.delivery')}</DataListLabel><DataListValue>{order.shipping === 'ambil' ? t('checkout.pickup') : t('checkout.ship')}</DataListValue></DataListItem>
+        <DataListItem><DataListLabel>{t('checkout.payment')}</DataListLabel><DataListValue>{order.payment === 'cod' ? t('checkout.cod') : t('checkout.transfer')}</DataListValue></DataListItem>
+        <DataListItem><DataListLabel>{t('summary.shipping')}</DataListLabel><DataListValue>{order.shippingFee ? formatRupiah(order.shippingFee) : t('summary.free')}</DataListValue></DataListItem>
+        <DataListItem><DataListLabel>{t('summary.total')}</DataListLabel><DataListValue>{formatRupiah(order.total)}</DataListValue></DataListItem>
       </DataList></CardContent>
-      <CardFooter><Button render={<Link to="/katalog"/>} nativeButton={false} size="sm">Kembali ke katalog</Button></CardFooter>
+      <CardFooter><Button render={<Link to="/katalog"/>} nativeButton={false} size="sm">{t('checkout.backToCatalog')}</Button></CardFooter>
     </Card>
   </div>;
 
@@ -85,7 +87,7 @@ export function CheckoutPage() {
     } catch (err) {
       const apiErr = err instanceof ApiError ? err : null;
       setFieldErrors(Object.fromEntries((apiErr?.details ?? []).map(d => [d.field, d.message])));
-      setFailure(apiErr?.message ?? 'Pesanan belum tercatat. Coba lagi sebentar.');
+      setFailure(apiErr?.message ?? t('checkout.failure'));
       // Stock changed on the server: reload it so the cart shows the new limits.
       if (apiErr?.status === 409 || apiErr?.status === 422) void refresh();
     } finally {
@@ -96,31 +98,31 @@ export function CheckoutPage() {
   return <div className="mx-auto flex max-w-288 flex-col gap-6 px-4 pt-6">
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>Beranda</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/keranjang"/>}>Keranjang</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<Link to="/keranjang"/>}>{t('nav.cart')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
-        <BreadcrumbItem><BreadcrumbPage>Checkout</BreadcrumbPage></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbPage>{t('checkout.title')}</BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
-    <h1 className="type-title text-text-1">Checkout</h1>
+    <h1 className="type-title text-text-1">{t('checkout.title')}</h1>
     <div className="grid items-start gap-6 md:grid-cols-3">
       <Form pending={pending} onFormSubmit={submit} errors={fieldErrors} className="flex flex-col gap-8 md:col-span-2">
         <FieldSet>
-          <FieldLegend>Kontak</FieldLegend>
+          <FieldLegend>{t('checkout.contact')}</FieldLegend>
           <FieldGroup>
-            <Field name="name" validate={requiredMin('Tulis nama penerima.', 2, 'Nama minimal 2 karakter.')}>
-              <FieldLabel>Nama lengkap</FieldLabel>
+            <Field name="name" validate={requiredMin(t('checkout.nameRequired'), 2, t('checkout.nameShort'))}>
+              <FieldLabel>{t('checkout.fullName')}</FieldLabel>
               <Input autoComplete="name"/>
               <FieldError/>
             </Field>
-            <Field name="phone" validate={v => (typeof v === 'string' && /^(\+62|0)8\d{7,11}$/.test(v.replace(/[\s-]/g, '')) ? null : 'Tulis nomor WhatsApp yang diawali 08 atau +62.')}>
-              <FieldLabel>Nomor WhatsApp</FieldLabel>
+            <Field name="phone" validate={v => (typeof v === 'string' && /^(\+62|0)8\d{7,11}$/.test(v.replace(/[\s-]/g, '')) ? null : t('checkout.phoneInvalid'))}>
+              <FieldLabel>{t('checkout.phone')}</FieldLabel>
               <Input type="tel" autoComplete="tel" placeholder="0812 3456 7890"/>
               <FieldError/>
             </Field>
-            <Field name="email" validate={validateEmail}>
-              <FieldLabel>Email <LabelHint>Opsional</LabelHint></FieldLabel>
+            <Field name="email" validate={validateEmail(t('checkout.emailInvalid'))}>
+              <FieldLabel>{t('checkout.email')} <LabelHint>{t('checkout.optional')}</LabelHint></FieldLabel>
               <Input type="email" autoComplete="email"/>
               <FieldError/>
             </Field>
@@ -128,19 +130,19 @@ export function CheckoutPage() {
         </FieldSet>
 
         <FieldSet>
-          <FieldLegend>Pengiriman</FieldLegend>
-          <RadioGroup value={shipping} onValueChange={v => setShipping(v as CheckoutPayload['shipping'])} aria-label="Cara pengiriman">
-            <RadioGroupOption value="kirim" label="Kirim ke alamat" description="Sampai dalam 2 sampai 5 hari kerja."/>
-            <RadioGroupOption value="ambil" label="Ambil di showroom" description="Bintaro Jaya atau Kepatihan, Solo. Gratis."/>
+          <FieldLegend>{t('checkout.delivery')}</FieldLegend>
+          <RadioGroup value={shipping} onValueChange={v => setShipping(v as CheckoutPayload['shipping'])} aria-label={t('checkout.deliveryAria')}>
+            <RadioGroupOption value="kirim" label={t('checkout.ship')} description={t('checkout.shipDesc')}/>
+            <RadioGroupOption value="ambil" label={t('checkout.pickup')} description={t('checkout.pickupDesc')}/>
           </RadioGroup>
           {shipping === 'kirim' && <FieldGroup>
-            <Field name="address" validate={requiredMin('Tulis alamat lengkap dengan nama jalan dan nomor rumah.', 10, 'Alamat minimal 10 karakter.')}>
-              <FieldLabel>Alamat</FieldLabel>
+            <Field name="address" validate={requiredMin(t('checkout.addressRequired'), 10, t('checkout.addressShort'))}>
+              <FieldLabel>{t('checkout.address')}</FieldLabel>
               <Textarea autoComplete="street-address" rows={3}/>
               <FieldError/>
             </Field>
-            <Field name="city" validate={requiredMin('Tulis kota tujuan.', 2, 'Kota minimal 2 karakter.')}>
-              <FieldLabel>Kota</FieldLabel>
+            <Field name="city" validate={requiredMin(t('checkout.cityRequired'), 2, t('checkout.cityShort'))}>
+              <FieldLabel>{t('checkout.city')}</FieldLabel>
               <Input autoComplete="address-level2"/>
               <FieldError/>
             </Field>
@@ -148,15 +150,15 @@ export function CheckoutPage() {
         </FieldSet>
 
         <FieldSet>
-          <FieldLegend>Pembayaran</FieldLegend>
-          <RadioGroup value={payment} onValueChange={v => setPayment(v as CheckoutPayload['payment'])} aria-label="Cara pembayaran">
-            <RadioGroupOption value="transfer" label="Transfer bank" description="Nomor rekening muncul setelah pesanan dibuat."/>
-            <RadioGroupOption value="cod" label="Bayar di tempat"/>
+          <FieldLegend>{t('checkout.payment')}</FieldLegend>
+          <RadioGroup value={payment} onValueChange={v => setPayment(v as CheckoutPayload['payment'])} aria-label={t('checkout.paymentAria')}>
+            <RadioGroupOption value="transfer" label={t('checkout.transfer')} description={t('checkout.transferDesc')}/>
+            <RadioGroupOption value="cod" label={t('checkout.cod')}/>
           </RadioGroup>
         </FieldSet>
 
         <FormActions>
-          <Button type="submit" pending={pending} pendingLabel="Membuat pesanan">Buat pesanan uji coba</Button>
+          <Button type="submit" pending={pending} pendingLabel={t('checkout.pending')}>{t('checkout.submit')}</Button>
           {failure && <FormStatus status="fail">{failure}</FormStatus>}
         </FormActions>
       </Form>
@@ -164,7 +166,7 @@ export function CheckoutPage() {
       <OrderSummary
         pickup={shipping === 'ambil'}
         showItems
-        footer={<Button render={<Link to="/keranjang"/>} nativeButton={false} size="sm" variant="secondary">Ubah keranjang</Button>}
+        footer={<Button render={<Link to="/keranjang"/>} nativeButton={false} size="sm" variant="secondary">{t('checkout.editCart')}</Button>}
       />
     </div>
   </div>;
