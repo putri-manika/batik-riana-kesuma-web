@@ -14,48 +14,46 @@ import {ApiError, askAssistant, type ChatReply} from '@/lib/api';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
+import {useLocale, type LocaleValue} from '@/lib/i18n/locale-context';
 import {useNavLink} from '@/lib/use-nav-link';
 
-const AGENT = 'Asisten Batik Riana';
+type T = LocaleValue['t'];
+
 // Team test number for the "contact admin" button, digits only, e.g. 6281234567890.
 const ADMIN_WA = import.meta.env.VITE_ADMIN_WA as string | undefined;
 
-const greetingFor = (product?: Product): ChatReply => product
+const greetingFor = (t: T, product?: Product): ChatReply => product
   ? {
-      text: `Halo, mau tanya soal ${product.name}? Aku menjawab dari katalog dan FAQ toko.`,
+      text: t('chat.greetingProduct', {name: product.name}),
       products: [], source: 'ai',
-      followUps: ['Stok ukuran apa yang ada?', 'Bahannya apa?', 'Cara merawatnya'],
+      followUps: [t('chat.fp1'), t('chat.fp2'), t('chat.fp3')],
     }
   : {
-      text: 'Halo, aku asisten Batik Riana Kesuma. Mau cari batik untuk acara apa? Aku menjawab dari katalog dan FAQ toko.',
+      text: t('chat.greeting'),
       products: [], source: 'ai',
-      followUps: ['Cari kemeja buat kondangan', 'Hadiah di bawah 500 ribu', 'Cara cek ukuran'],
+      followUps: [t('chat.fg1'), t('chat.fg2'), t('chat.fg3')],
     };
 
-const sourceNote: Partial<Record<ChatReply['source'], string>> = {
-  fallback: 'Jawaban template dari katalog, karena asisten AI sedang tidak tersedia.',
-  offline: 'Server belum terhubung, jadi jawaban ini dari katalog contoh di perangkatmu.',
-};
-
 function ProductRows({items, onNavigate}: {items: Product[]; onNavigate: () => void}) {
+  const {t} = useLocale();
   const {add} = useCart();
   const link = useNavLink();
   const addFirstSize = (p: Product) => {
     const size = inStockSizes(p)[0];
-    if (!size) return toast.warn(`${p.name} sedang habis.`);
+    if (!size) return toast.warn(t('chat.soldOutToast', {name: p.name}));
     const {added, max} = add(p.id, size);
-    if (added === 0) return toast.warn(`Jumlah ${p.name} ukuran ${size} di keranjang sudah mencapai batas stok (${max} potong).`);
-    toast.success(`${p.name} ukuran ${size} masuk keranjang.`, {description: 'Ganti ukurannya di halaman produk atau keranjang.'});
+    if (added === 0) return toast.warn(t('chat.stockLimitToast', {name: p.name, size, max}));
+    toast.success(t('product.added', {name: p.name, size}), {description: t('chat.addedNote')});
   };
-  return <ItemGroup aria-label="Produk yang disarankan">
+  return <ItemGroup aria-label={t('chat.rowsAria')}>
     {items.map(p => <Item key={p.id}>
       <ItemMedia variant="image"><ProductThumb motif={p.motif}/></ItemMedia>
       <ItemContent>
         <ItemTitle><ItemLink {...link(`/produk/${p.id}`)} onClick={e => { link(`/produk/${p.id}`).onClick(e); onNavigate(); }}>{p.name}</ItemLink></ItemTitle>
-        <ItemDescription>{formatRupiah(p.price)}, ukuran {inStockSizes(p).join(', ') || 'habis'}</ItemDescription>
+        <ItemDescription>{t('chat.rowDesc', {price: formatRupiah(p.price), sizes: inStockSizes(p).join(', ') || t('chat.sizesNone')})}</ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button size="icon-sm" variant="ghost" aria-label={`Tambah ${p.name} ke keranjang`} onClick={() => addFirstSize(p)}>
+        <Button size="icon-sm" variant="ghost" aria-label={t('chat.addAria', {name: p.name})} onClick={() => addFirstSize(p)}>
           <Icon icon={Add}/>
         </Button>
       </ItemActions>
@@ -63,9 +61,9 @@ function ProductRows({items, onNavigate}: {items: Product[]; onNavigate: () => v
   </ItemGroup>;
 }
 
-function turn(reply: ChatReply, onNavigate: () => void) {
-  const note = sourceNote[reply.source];
-  return <AgentTurn name={AGENT} state="done">
+function turn(reply: ChatReply, onNavigate: () => void, t: T) {
+  const note = reply.source === 'fallback' ? t('chat.noteFallback') : reply.source === 'offline' ? t('chat.noteOffline') : null;
+  return <AgentTurn name={t('chat.agent')} state="done">
     <Response>{reply.text}</Response>
     {reply.products.length > 0 && <ProductRows items={reply.products} onNavigate={onNavigate}/>}
     {note && <p className="type-caption text-text-3">{note}</p>}
@@ -75,12 +73,14 @@ function turn(reply: ChatReply, onNavigate: () => void) {
 const errorKind = (err: unknown): ErrorKind => (err instanceof ApiError && err.status === 429 ? 'rate-limit' : err instanceof ApiError && err.status === 0 ? 'network' : 'server');
 
 export function ChatPanel({productId, onNavigate}: {productId?: string; onNavigate: () => void}) {
+  const {t, locale} = useLocale();
   const {products, findProduct} = useCatalog();
   const product = productId ? findProduct(productId) : undefined;
-  const greeting = greetingFor(product);
+  const greeting = greetingFor(t, product);
+  const agent = t('chat.agent');
   const [status, setStatus] = useState<ConversationStatus>('idle');
   const [followUps, setFollowUps] = useState(greeting.followUps);
-  const [rows, setRows] = useState<ConversationRow[]>(() => [{type: 'assistant', id: 'hello', content: turn(greeting, onNavigate)}]);
+  const [rows, setRows] = useState<ConversationRow[]>(() => [{type: 'assistant', id: 'hello', content: turn(greeting, onNavigate, t)}]);
   const [lastQuestion, setLastQuestion] = useState('');
   const run = useRef(0);
 
@@ -91,14 +91,15 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
     setLastQuestion(question);
     setFollowUps([]);
     setStatus('streaming');
-    setRows(r => [...r.filter(x => x.type !== 'error'), {type: 'user', id: `u${id}`, text: question}, {type: 'thinking', id: `t${id}`, author: AGENT, label: 'Mencari di katalog'}]);
+    setRows(r => [...r.filter(x => x.type !== 'error'), {type: 'user', id: `u${id}`, text: question}, {type: 'thinking', id: `t${id}`, author: agent, label: t('chat.thinking')}]);
     try {
-      const reply = await askAssistant(question, {productId: product?.id, products});
-      setRows(r => [...r.filter(x => x.id !== `t${id}`), {type: 'assistant', id: `a${id}`, content: turn(reply, onNavigate)}]);
+      const reply = await askAssistant(question, {productId: product?.id, products, lang: locale});
+      setRows(r => [...r.filter(x => x.id !== `t${id}`), {type: 'assistant', id: `a${id}`, content: turn(reply, onNavigate, t)}]);
       setFollowUps(reply.followUps);
       setStatus('idle');
     } catch (err) {
-      const message = err instanceof ApiError ? err.message : undefined;
+      // Server messages are Indonesian, so only show them in Indonesian; English uses the labels below.
+      const message = err instanceof ApiError && locale === 'id' ? err.message : undefined;
       setRows(r => [...r.filter(x => x.id !== `t${id}`), {type: 'error', id: `e${id}`, kind: errorKind(err), message}]);
       setStatus('error');
     }
@@ -111,41 +112,41 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
   };
 
   return <div className="flex min-h-0 flex-1 flex-col gap-3">
-    {product && <p className="type-caption text-text-2">Kamu bertanya soal <span className="text-text-1">{product.name}</span>.</p>}
+    {product && <p className="type-caption text-text-2">{t('chat.askingAbout')} <span className="text-text-1">{product.name}</span>.</p>}
     <Conversation status={status} className="min-h-0 flex-1">
       <ConversationViewport
-        aria-label="Percakapan dengan asisten"
-        labels={{complete: 'Jawaban selesai', stopped: 'Dihentikan', failed: 'Gagal menjawab'}}
+        aria-label={t('chat.conversationAria')}
+        labels={{complete: t('chat.complete'), stopped: t('chat.stopped'), failed: t('chat.failed')}}
       >
         <ConversationContent className="justify-start">
           <ConversationTimeline
             rows={rows}
             onRetry={retry}
             labels={{
-              you: 'Kamu', agent: AGENT, thinking: 'Mencari di katalog', retry: 'Coba lagi',
-              errors: {network: 'Tidak bisa terhubung ke server', server: 'Asisten sedang bermasalah', 'rate-limit': 'Terlalu banyak pertanyaan, tunggu sebentar'},
+              you: t('chat.you'), agent, thinking: t('chat.thinking'), retry: t('chat.retry'),
+              errors: {network: t('chat.errNetwork'), server: t('chat.errServer'), 'rate-limit': t('chat.errRate')},
             }}
           />
-          {status !== 'streaming' && followUps.length > 0 && <FollowUps suggestions={followUps} onSelect={s => send(s)} labels={{group: 'Saran pertanyaan'}}/>}
+          {status !== 'streaming' && followUps.length > 0 && <FollowUps suggestions={followUps} onSelect={s => send(s)} labels={{group: t('chat.followUpsGroup')}}/>}
         </ConversationContent>
       </ConversationViewport>
-      <ConversationJump labels={{latest: 'Terbaru'}}/>
+      <ConversationJump labels={{latest: t('chat.latest')}}/>
     </Conversation>
     <PromptInput
       layout="inline"
-      placeholder="Tulis pertanyaanmu"
-      label="Pertanyaan untuk asisten"
-      labels={{send: 'Kirim', stop: 'Hentikan'}}
+      placeholder={t('chat.placeholder')}
+      label={t('chat.promptLabel')}
+      labels={{send: t('chat.send'), stop: t('chat.stop')}}
       status={status === 'streaming' ? 'streaming' : 'ready'}
       generation={run.current}
       onSubmit={value => send(value.text)}
     />
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <p className="type-caption text-text-3">Jawaban AI bisa keliru. Cek detail produk sebelum membeli.</p>
+      <p className="type-caption text-text-3">{t('chat.disclaimer')}</p>
       {ADMIN_WA && <Button
         variant="ghost" size="sm" nativeButton={false}
-        render={<a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(product ? `Halo, saya mau tanya soal ${product.name}.` : 'Halo, saya mau tanya soal batik.')}`} target="_blank" rel="noreferrer"/>}
-      ><Icon icon={Chat}/>Hubungi admin</Button>}
+        render={<a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(product ? t('chat.waProduct', {name: product.name}) : t('chat.waGeneral'))}`} target="_blank" rel="noreferrer"/>}
+      ><Icon icon={Chat}/>{t('chat.contactAdmin')}</Button>}
     </div>
   </div>;
 }

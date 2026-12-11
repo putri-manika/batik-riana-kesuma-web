@@ -5,10 +5,12 @@ import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
 import {Skeleton, SkeletonText} from '@/components/glaze/ui/skeleton';
 import {coarsePointer} from '@/lib/glaze/portal';
+import {useLocale} from '@/lib/i18n/locale-context';
 
 const ChatPanel = lazy(() => import('./chat-panel').then(m => ({default: m.ChatPanel})));
 
 export function ChatLauncher() {
+  const {t, locale} = useLocale();
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -23,7 +25,7 @@ export function ChatLauncher() {
   return <Sheet open={open} onOpenChange={handleOpenChange}>
     <div className="fixed end-4 bottom-4 z-(--z-sticky)">
       <SheetTrigger render={<Button/>}>
-        <Icon icon={Sparkle}/>Tanya asisten batik
+        <Icon icon={Sparkle}/>{t('chat.launcher')}
       </SheetTrigger>
     </div>
     <SheetContent
@@ -36,11 +38,11 @@ export function ChatLauncher() {
       )}
     >
       <SheetHeader>
-        <SheetTitle>Asisten Batik Riana</SheetTitle>
+        <SheetTitle>{t('chat.agent')}</SheetTitle>
       </SheetHeader>
       <SheetBody className="flex flex-col">
         {hasOpened && <Suspense fallback={<div className="flex flex-col gap-3 py-2"><Skeleton className="h-4 w-48"/><SkeletonText lines={3}/></div>}>
-          <ChatPanel key={productId ?? 'umum'} productId={productId} onNavigate={() => setOpen(false)}/>
+          <ChatPanel key={`${productId ?? 'umum'}-${locale}`} productId={productId} onNavigate={() => setOpen(false)}/>
         </Suspense>}
       </SheetBody>
     </SheetContent>

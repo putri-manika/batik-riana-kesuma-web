@@ -1,17 +1,19 @@
 import {Link} from 'react-router';
 import {Button} from '@/components/glaze/ui/button';
 import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle} from '@/components/glaze/ui/empty-state';
+import {useLocale} from '@/lib/i18n/locale-context';
 import {useDocumentTitle} from '@/lib/use-title';
 
 export function NotFoundPage() {
-  useDocumentTitle('Halaman tidak ditemukan');
+  const {t} = useLocale();
+  useDocumentTitle(t('notFound.title'));
   return <div className="mx-auto max-w-xl px-4 py-16">
     <Empty>
       <EmptyHeader>
-        <EmptyTitle>Halaman ini tidak ada</EmptyTitle>
-        <EmptyDescription>Mungkin produknya sudah tidak dijual, atau tautannya salah ketik.</EmptyDescription>
+        <EmptyTitle>{t('notFound.heading')}</EmptyTitle>
+        <EmptyDescription>{t('notFound.text')}</EmptyDescription>
       </EmptyHeader>
-      <EmptyContent><Button render={<Link to="/katalog"/>} nativeButton={false} size="sm">Lihat katalog</Button></EmptyContent>
+      <EmptyContent><Button render={<Link to="/katalog"/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button></EmptyContent>
     </Empty>
   </div>;
 }
