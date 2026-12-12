@@ -12,6 +12,7 @@ import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
+import {BrandLogo} from '@/components/site/brand-logo';
 
 export function SiteHeader() {
   const {count} = useCart();
@@ -57,7 +58,7 @@ export function SiteHeader() {
         </SheetTrigger>
         <SheetContent side="start">
           <SheetHeader>
-            <SheetTitle>{t('brand')}</SheetTitle>
+            <SheetTitle><BrandLogo variant="wordmark" className="h-8"/></SheetTitle>
           </SheetHeader>
           <SheetBody>
             <ItemGroup aria-label={t('nav.mainMenu')} variant="plain">
@@ -71,7 +72,7 @@ export function SiteHeader() {
         </SheetContent>
       </Sheet>
 
-      <Link to="/" className="me-auto type-heading-sm text-text-1 whitespace-nowrap">{t('brand')}</Link>
+      <Link to="/" className="me-auto flex items-center"><BrandLogo variant="wordmark" className="h-9"/></Link>
 
       <form role="search" onSubmit={submitSearch} className="hidden w-full max-w-sm md:block">
         <Input mode="search" size="sm" value={query} onValueChange={setQuery} placeholder={t('search.label')} aria-label={t('search.label')}/>
