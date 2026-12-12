@@ -3,6 +3,7 @@ import type {AssistantAnswer} from '@shared/assistant';
 import {answerFromCatalog} from '@shared/assistant';
 import type {Product, Size} from '@shared/catalog';
 import {shippingFor} from '@shared/pricing';
+import type {Locale} from '@/lib/i18n/locale';
 
 // Express + Joi API (server/). In development Vite forwards /api to port 3000.
 // For a deployed site set VITE_API_URL, e.g. https://brk-api.onrender.com/api.
@@ -87,10 +88,9 @@ export type ChatReply = {
   reason?: string;
 };
 
-export async function askAssistant(message: string, opts: {productId?: string; products: Product[]}): Promise<ChatReply> {
+export async function askAssistant(message: string, opts: {productId?: string; products: Product[]; lang: Locale}): Promise<ChatReply> {
   try {
-    const res = await api.post<ChatReply>('/chat', {message, ...(opts.productId ? {productId: opts.productId} : {})});
-    return res.data;
+    const res = await api.post<ChatReply>('/chat', {message, lang: opts.lang, ...(opts.productId ? {productId: opts.productId} : {})});    return res.data;
   } catch (err) {
     if (!unreachable(err)) throw toApiError(err);
     const product = opts.productId ? opts.products.find(p => p.id === opts.productId) : undefined;

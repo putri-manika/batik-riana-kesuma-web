@@ -2,6 +2,10 @@
 
 Website ini prototipe toko Batik Riana Kesuma. Semua pesanan adalah uji coba: tidak ada pembayaran dan barang tidak dikirim.
 
+## Mengganti bahasa
+
+Tekan tombol **EN** di bagian atas halaman untuk memakai bahasa Inggris, dan **ID** untuk kembali ke bahasa Indonesia. Pilihan bahasa tersimpan di browser. Nama, deskripsi, dan keterangan produk tetap berbahasa Indonesia. Jika kamu mengganti bahasa saat asisten terbuka, percakapan dimulai dari awal.
+
 ## Mencari batik
 
 1. Di beranda, ketik nama atau motif di kolom pencarian, atau pilih kategori.

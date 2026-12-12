@@ -8,16 +8,19 @@ import {FilterBar, FilterBarClear, FilterBarSearch, FilterBarSelect, FilterToggl
 import {SegmentedControl, SegmentedControlItem} from '@/components/glaze/ui/segmented-control';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/glaze/ui/select';
 import {ProductGrid} from '@/components/shop/product-card';
-import {budgets, categoryLabels, matchesText, occasionLabels, sizeOrder, sortProducts, techniqueLabels, totalStock, type Category, type Product, type SortKey} from '@/data/products';
+import {budgets, categoryLabels, matchesText, sizeOrder, sortProducts, totalStock, type Category, type Product, type SortKey} from '@/data/products';
 import {useCatalog} from '@/lib/catalog';
+import {useLocale} from '@/lib/i18n/locale-context';
+import type {MessageKey} from '@/lib/i18n/messages';
+import {useLabels} from '@/lib/i18n/use-labels';
 import {useDocumentTitle} from '@/lib/use-title';
 
 type Sort = SortKey;
-const sortItems: {value: Sort; label: string}[] = [
-  {value: 'terbaru', label: 'Terbaru'},
-  {value: 'termurah', label: 'Harga terendah'},
-  {value: 'termahal', label: 'Harga tertinggi'},
-  {value: 'rating', label: 'Rating tertinggi'},
+const sortKeys: {value: Sort; label: MessageKey}[] = [
+  {value: 'terbaru', label: 'catalog.sort.newest'},
+  {value: 'termurah', label: 'catalog.sort.priceAsc'},
+  {value: 'termahal', label: 'catalog.sort.priceDesc'},
+  {value: 'rating', label: 'catalog.sort.rating'},
 ];
 
 const fields: FacetField<Product>[] = [
@@ -29,20 +32,25 @@ const fields: FacetField<Product>[] = [
 ];
 
 function CatalogCount({shown, total}: {shown: number; total: number}) {
+  const {t} = useLocale();
   const f = (n: number) => n.toLocaleString('id-ID');
-  const text = shown === total ? `${f(total)} produk` : `${f(shown)} dari ${f(total)} produk`;
+  const products = t('catalog.products');
+  const of = t('catalog.of');
+  const text = shown === total ? `${f(total)} ${products}` : `${f(shown)} ${of} ${f(total)} ${products}`;
   const [said, setSaid] = useState(text);
   useEffect(() => {
     const id = window.setTimeout(() => setSaid(text), 500);
     return () => window.clearTimeout(id);
   }, [text]);
   return <div className="ms-auto shrink-0 type-caption whitespace-nowrap text-text-2 data">
-    <span aria-hidden>{shown === total ? <><span className="text-text-1">{f(total)}</span> produk</> : <><span className="text-text-1">{f(shown)}</span> dari {f(total)} produk</>}</span>
+    <span aria-hidden>{shown === total ? <><span className="text-text-1">{f(total)}</span> {products}</> : <><span className="text-text-1">{f(shown)}</span> {of} {f(total)} {products}</>}</span>
     <span role="status" className="sr-only">{said}</span>
   </div>;
 }
 
 export function CatalogPage() {
+  const {t} = useLocale();
+  const labels = useLabels();
   const {products, status} = useCatalog();
   const allColours = useMemo(() => [...new Set(products.flatMap(p => p.colours))].sort(), [products]);
   const [params, setParams] = useSearchParams();
@@ -89,14 +97,15 @@ export function CatalogPage() {
     if (value === 'semua') next.delete('kategori'); else next.set('kategori', value);
     setParams(next, {replace: true});
   };
-  const title = category === 'semua' ? 'Semua koleksi' : categoryLabels[category];
+  const title = category === 'semua' ? t('nav.all') : labels.category[category];
   useDocumentTitle(title);
   const opts = (id: string, values: string[], label: (v: string) => string = v => v) => values.map(v => ({value: v, label: label(v), count: counts[id]?.[v] ?? 0}));
+  const sortItems = sortKeys.map(s => ({value: s.value, label: t(s.label)}));
 
   return <div className="mx-auto flex max-w-288 flex-col gap-5 px-4 pt-6">
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>Beranda</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
         <BreadcrumbItem><BreadcrumbPage>{title}</BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>
@@ -105,34 +114,34 @@ export function CatalogPage() {
     <h1 className="type-title text-text-1">{title}</h1>
 
     {status === 'offline' && <Alert status="neutral">
-      <AlertTitle>Server katalog belum terhubung</AlertTitle>
-      <AlertDescription>Kamu melihat katalog contoh, jadi stok bisa berbeda. Checkout tetap bisa dicoba.</AlertDescription>
+      <AlertTitle>{t('catalog.offlineTitle')}</AlertTitle>
+      <AlertDescription>{t('catalog.offlineText')}</AlertDescription>
     </Alert>}
 
     <div className="-mx-4 overflow-x-auto px-4 py-1">
       <div className="w-max">
-        <SegmentedControl value={category} onValueChange={setCategory} aria-label="Kategori">
-          <SegmentedControlItem value="semua">Semua</SegmentedControlItem>
-          {(Object.keys(categoryLabels) as Category[]).map(c => <SegmentedControlItem key={c} value={c}>{categoryLabels[c]}</SegmentedControlItem>)}
+        <SegmentedControl value={category} onValueChange={setCategory} aria-label={t('catalog.categoryAria')}>
+          <SegmentedControlItem value="semua">{t('catalog.all')}</SegmentedControlItem>
+          {(Object.keys(labels.category) as Category[]).map(c => <SegmentedControlItem key={c} value={c}>{labels.category[c]}</SegmentedControlItem>)}
         </SegmentedControl>
       </div>
     </div>
 
     <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
-      <FilterBar aria-label="Saring koleksi" className="min-w-0 flex-1">
-        <FilterBarSearch value={search} onValueChange={setSearch} placeholder="Cari nama atau motif" aria-label="Cari koleksi"/>
-        <FilterBarSelect label="Acara" allLabel="Semua" multiple options={opts('acara', Object.keys(occasionLabels), v => occasionLabels[v as keyof typeof occasionLabels])} value={acara} onValueChange={setAcara}/>
-        <FilterBarSelect label="Budget" allLabel="Semua" options={budgets.map(b => ({value: b.value, label: b.label, count: counts.harga?.[b.value] ?? 0}))} value={harga} onValueChange={setHarga}/>
-        <FilterBarSelect label="Ukuran" allLabel="Semua" multiple options={opts('ukuran', sizeOrder)} value={ukuran} onValueChange={setUkuran}/>
-        <FilterBarSelect label="Warna" allLabel="Semua" multiple options={opts('warna', allColours)} value={warna} onValueChange={setWarna}/>
-        <FilterBarSelect label="Teknik" allLabel="Semua" multiple options={opts('teknik', Object.keys(techniqueLabels), v => techniqueLabels[v as keyof typeof techniqueLabels])} value={teknik} onValueChange={setTeknik}/>
-        <FilterToggle pressed={inStock} onPressedChange={setInStock}>Stok tersedia</FilterToggle>
+      <FilterBar aria-label={t('catalog.filterAria')} className="min-w-0 flex-1">
+        <FilterBarSearch value={search} onValueChange={setSearch} placeholder={t('catalog.searchPlaceholder')} aria-label={t('catalog.searchAria')}/>
+        <FilterBarSelect label={t('catalog.occasion')} allLabel={t('catalog.all')} multiple options={opts('acara', Object.keys(labels.occasion), v => labels.occasion[v as keyof typeof labels.occasion])} value={acara} onValueChange={setAcara}/>
+        <FilterBarSelect label={t('catalog.budget')} allLabel={t('catalog.all')} options={budgets.map(b => ({value: b.value, label: labels.budget[b.value], count: counts.harga?.[b.value] ?? 0}))} value={harga} onValueChange={setHarga}/>
+        <FilterBarSelect label={t('catalog.size')} allLabel={t('catalog.all')} multiple options={opts('ukuran', sizeOrder)} value={ukuran} onValueChange={setUkuran}/>
+        <FilterBarSelect label={t('catalog.colour')} allLabel={t('catalog.all')} multiple options={opts('warna', allColours, v => labels.colour[v] ?? v)} value={warna} onValueChange={setWarna}/>
+        <FilterBarSelect label={t('catalog.technique')} allLabel={t('catalog.all')} multiple options={opts('teknik', Object.keys(labels.technique), v => labels.technique[v as keyof typeof labels.technique])} value={teknik} onValueChange={setTeknik}/>
+        <FilterToggle pressed={inStock} onPressedChange={setInStock}>{t('catalog.inStock')}</FilterToggle>
         <CatalogCount shown={sorted.length} total={inCategory.length}/>
-        {anySet && <FilterBarClear onClick={clear}>Hapus semua</FilterBarClear>}
+        {anySet && <FilterBarClear onClick={clear}>{t('catalog.clearAll')}</FilterBarClear>}
       </FilterBar>
       <div className="w-full sm:w-48 lg:shrink-0">
         <Select items={sortItems} value={sort} onValueChange={v => v && setSort(v as Sort)} size="sm">
-          <SelectTrigger size="sm" aria-label="Urutkan"><SelectValue placeholder="Urutkan"/></SelectTrigger>
+          <SelectTrigger size="sm" aria-label={t('catalog.sortAria')}><SelectValue placeholder={t('catalog.sortAria')}/></SelectTrigger>
           <SelectContent>{sortItems.map(s => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
         </Select>
       </div>
@@ -142,10 +151,10 @@ export function CatalogPage() {
       ? <ProductGrid products={sorted} label={title}/>
       : <Empty reason="no-results">
           <EmptyHeader>
-            <EmptyTitle>Belum ada batik yang cocok</EmptyTitle>
-            <EmptyDescription>Coba hapus beberapa saringan, atau tanya asisten untuk saran lain.</EmptyDescription>
+            <EmptyTitle>{t('catalog.emptyTitle')}</EmptyTitle>
+            <EmptyDescription>{t('catalog.emptyText')}</EmptyDescription>
           </EmptyHeader>
-          <EmptyContent><Button variant="secondary" size="sm" onClick={clear}>Hapus semua saringan</Button></EmptyContent>
+          <EmptyContent><Button variant="secondary" size="sm" onClick={clear}>{t('catalog.emptyClear')}</Button></EmptyContent>
         </Empty>}
   </div>;
 }

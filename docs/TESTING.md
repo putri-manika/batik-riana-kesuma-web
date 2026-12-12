@@ -3,17 +3,18 @@
 | Suite | Command | Where |
 |-|-|-|
 | Shared logic | `npm test` | `tests/logic.test.ts` |
+| ID/EN messages | `npm test` | `tests/i18n.test.ts` |
 | API | `npm run test:api` (add `TEST_DATABASE_URL` for Postgres) | `server/test/` |
 | Browser, phone and desktop | `npm run e2e` | `e2e/flows.test.mjs` |
 | Types, Glaze lint, build | `npm run typecheck`, `npm run lint:glaze`, `npm run build` | |
 
-## Results, 6 December 2026
+## Results, 11 December 2026
 
 Run on Node 26, built-in Chromium headless shell, against the API with in-memory data (API and browser tests). Postgres tests run when `TEST_DATABASE_URL` is set.
 
 | Suite | Passed | Failed |
 |-|-|-|
-| Shared logic | 13 | 0 |
+| Shared logic | 17 | 0 |
 | API, memory store | 21 | 0 |
 | API, Postgres store | skipped (`TEST_DATABASE_URL` not set) | 0 |
 | Browser at 390 px | 8 | 0 |
@@ -62,6 +63,19 @@ Run on Node 26, built-in Chromium headless shell, against the API with in-memory
 | AI answer with a made-up price | Template answer with the real price, `reason: unverified` | Pass |
 | AI answer with unknown product ids | Unknown ids dropped | Pass |
 
+### Language toggle (ID/EN)
+
+| Case | Expected | Result |
+|-|-|-|
+| Every message key in both languages | Same keys, no empty text, same placeholders (`tests/i18n.test.ts`) | Pass |
+| First visit, then refresh after switching | Indonesian by default; the choice is kept after a refresh | Pass (manual) |
+| `<html lang>` | Follows the toggle (`id` or `en`) | Pass (manual) |
+| All primary routes, product page and chat in English | No Indonesian interface text left | Pass (manual) |
+| Header at 390 px with the extra button | No overflow | Pass (manual) |
+| Chat request | Body carries `lang` (`en` or `id`) | Pass (manual, Network tab) |
+
+Not translated on purpose: product data (names, descriptions, material, care), template and offline assistant answers, and error messages from the server.
+
 ### Template assistant and rules (shared logic)
 
 Product questions (price, stock, care), sold-out product gives pre-order terms and at most three in-stock alternatives, budgets in words ("500 ribu", "1,5 juta"), suggestions stay under budget and in stock, off-topic questions get a polite refusal, no template answer contains a price outside the catalog, free shipping from Rp 1.000.000 and for pickup, and the size helper picks by the larger of height and weight.
@@ -71,3 +85,4 @@ Product questions (price, stock, care), sold-out product gives pre-order terms a
 - Against the AI team's real service (not online yet).
 - On real phones; the browser tests use a 390 px window.
 - On the deployed site.
+- English copy has not been reviewed by a native speaker.

@@ -4,6 +4,7 @@ import {SiteLayout} from '@/components/site/site-layout';
 import {CartProvider} from '@/lib/cart';
 import {CatalogProvider} from '@/lib/catalog';
 import {GlazePortalProvider} from '@/lib/glaze/portal';
+import {LocaleProvider} from '@/lib/i18n/locale-provider';
 import {HomePage} from '@/pages/home';
 
 const CatalogPage = lazy(() => import('@/pages/catalog').then(m => ({default: m.CatalogPage})));
@@ -14,6 +15,7 @@ const NotFoundPage = lazy(() => import('@/pages/not-found').then(m => ({default:
 
 export default function App() {
   return <GlazePortalProvider>
+    <LocaleProvider>
     <CatalogProvider>
     <CartProvider>
       <BrowserRouter>
@@ -30,5 +32,6 @@ export default function App() {
       </BrowserRouter>
     </CartProvider>
     </CatalogProvider>
+    </LocaleProvider>
   </GlazePortalProvider>;
 }
