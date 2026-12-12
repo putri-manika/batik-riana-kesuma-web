@@ -10,3 +10,5 @@
 }
 
 @utility type-brand { font: 600 1.625rem/1.2 var(--font-display); letter-spacing: 0; }
+
+#nl-badge-frame { right: auto !important; left: 0 !important; }
