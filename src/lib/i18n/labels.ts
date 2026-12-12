@@ -18,10 +18,13 @@ export const labels: Record<Locale, Labels> = {
     colour: {},
   },
   en: {
-    category: {...categoryLabels, 'kebaya-kain': 'Kebaya & batik cloth'},
-    technique: {tulis: 'Hand-drawn batik', cap: 'Stamped batik', kombinasi: 'Hand-drawn & stamped'},
-    occasion: {kondangan: 'Wedding guest', kerja: 'Work', santai: 'Casual', hadiah: 'Gift'},
-    budget: {'lt-500': 'Under Rp 500.000', '500-1000': 'Rp 500.000 to 1 million', 'gt-1000': 'Over 1 million'},
-    colour: {Hitam: 'Black', Coklat: 'Brown', Krem: 'Cream', Biru: 'Blue'},
+    category: {'kemeja-wanita': "Women's shirts", 'kemeja-pria': "Men's shirts", kain: 'Batik cloth', dress: 'Dresses', outer: 'Outers & blazers', blouse: 'Blouses'},
+    technique: {tulis: 'Hand-drawn batik'},
+    occasion: {formal: 'Formal', 'semi-formal': 'Semi-formal', kasual: 'Casual'},
+    budget: {'lt-1000': 'Under Rp 1.000.000', '1000-2000': 'Rp 1 to 2 million', 'gt-2000': 'Over 2 million'},
+    colour: {
+      'Abu-abu': 'Grey', Biru: 'Blue', Cokelat: 'Brown', Emas: 'Gold', Hijau: 'Green', Hitam: 'Black', Kuning: 'Yellow',
+      Merah: 'Red', 'Merah Muda': 'Pink', Oranye: 'Orange', Perak: 'Silver', Putih: 'White', Ungu: 'Purple',
+    },
   },
 };

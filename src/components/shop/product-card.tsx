@@ -6,7 +6,6 @@ import {useNavLink} from '@/lib/use-nav-link';
 import {Price} from './price';
 import {ProductBadges} from './product-badges';
 import {ProductImage} from './product-image';
-import {Rating} from './rating';
 
 export function ProductCard({product}: {product: Product}) {
   const link = useNavLink();
@@ -14,12 +13,11 @@ export function ProductCard({product}: {product: Product}) {
   const labels = useLabels();
   return <Card className="w-full">
     <CardContent className="flex-1 gap-2">
-      <ProductImage label={t('shop.photoOf', {name: product.name})} motif={product.motif}/>
+      <ProductImage label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
       <ProductBadges product={product}/>
       <CardTitle><CardLink {...link(`/produk/${product.id}`)}>{product.name}</CardLink></CardTitle>
-      <p className="type-caption text-text-2">{labels.technique[product.technique]}, {product.motif}</p>
-      <Rating rating={product.rating} reviews={product.reviews}/>
-      <Price price={product.price} originalPrice={product.originalPrice} className="mt-auto pt-1"/>
+      <p className="type-caption text-text-2">{[labels.category[product.category], product.technique && labels.technique[product.technique]].filter(Boolean).join(', ')}</p>
+      <Price price={product.price} className="mt-auto pt-1"/>
     </CardContent>
   </Card>;
 }

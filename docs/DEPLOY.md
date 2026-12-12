@@ -15,14 +15,14 @@ Nothing here has been deployed yet. These are the steps when the team is ready.
 - `AI_SERVICE_URL`: the AI service address, when it is online
 - `CORS_ORIGIN`: the web app address, e.g. `https://batik-riana-kesuma.<account>.workers.dev`
 
-Check `https://<service>.onrender.com/api/health`.
+Check `https://<service>.onrender.com/api/v1/health`.
 
 Express can also run on Cloudflare Workers with the `nodejs_compat` flag, but `pg` and long AI calls make Render the simpler choice for this prototype.
 
 ## Web app (Cloudflare Workers static assets)
 
 ```bash
-VITE_API_URL=https://<service>.onrender.com/api npm run build
+VITE_API_URL=https://<service>.onrender.com/api/v1 npm run build
 npx wrangler deploy        # uses wrangler.jsonc, serves dist/ with single-page routing
 ```
 

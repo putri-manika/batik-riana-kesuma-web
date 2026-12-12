@@ -20,14 +20,12 @@ const sortKeys: {value: Sort; label: MessageKey}[] = [
   {value: 'terbaru', label: 'catalog.sort.newest'},
   {value: 'termurah', label: 'catalog.sort.priceAsc'},
   {value: 'termahal', label: 'catalog.sort.priceDesc'},
-  {value: 'rating', label: 'catalog.sort.rating'},
 ];
 
 const fields: FacetField<Product>[] = [
   {id: 'acara', value: p => p.occasions},
   {id: 'ukuran', value: p => (Object.keys(p.stock) as (keyof Product['stock'])[]).filter(s => (p.stock[s] ?? 0) > 0)},
   {id: 'warna', value: p => p.colours},
-  {id: 'teknik', value: p => p.technique},
   {id: 'harga', value: p => budgets.filter(b => b.test(p.price)).map(b => b.value)},
 ];
 
@@ -62,7 +60,6 @@ export function CatalogPage() {
   const [acara, setAcara] = useState<string[]>([]);
   const [ukuran, setUkuran] = useState<string[]>([]);
   const [warna, setWarna] = useState<string[]>([]);
-  const [teknik, setTeknik] = useState<string[]>([]);
   const [harga, setHarga] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>('terbaru');
 
@@ -79,18 +76,18 @@ export function CatalogPage() {
 
   const inCategory = useMemo(() => (category === 'semua' ? products : products.filter(p => p.category === category)), [category, products]);
   const where = useMemo(() => [inStock && ((p: Product) => totalStock(p) > 0)], [inStock]);
-  const filters = useMemo(() => ({acara, ukuran, warna, teknik, harga: harga ? [harga] : null}), [acara, ukuran, warna, teknik, harga]);
+  const filters = useMemo(() => ({acara, ukuran, warna, harga: harga ? [harga] : null}), [acara, ukuran, warna, harga]);
   const {rows, counts} = useFilteredRows(inCategory, {search, match: matchesText, fields, filters, where});
 
   const sorted = useMemo(() => sortProducts(rows, sort), [rows, sort]);
 
-  const anySet = !!search || inStock || acara.length > 0 || ukuran.length > 0 || warna.length > 0 || teknik.length > 0 || !!harga;
+  const anySet = !!search || inStock || acara.length > 0 || ukuran.length > 0 || warna.length > 0 || !!harga;
   const clear = () => {
     const next = new URLSearchParams(params);
     next.delete('q');
     next.delete('stok');
     setParams(next, {replace: true});
-    setAcara([]); setUkuran([]); setWarna([]); setTeknik([]); setHarga(null);
+    setAcara([]); setUkuran([]); setWarna([]); setHarga(null);
   };
   const setCategory = (value: string) => {
     const next = new URLSearchParams(params);
@@ -134,7 +131,6 @@ export function CatalogPage() {
         <FilterBarSelect label={t('catalog.budget')} allLabel={t('catalog.all')} options={budgets.map(b => ({value: b.value, label: labels.budget[b.value], count: counts.harga?.[b.value] ?? 0}))} value={harga} onValueChange={setHarga}/>
         <FilterBarSelect label={t('catalog.size')} allLabel={t('catalog.all')} multiple options={opts('ukuran', sizeOrder)} value={ukuran} onValueChange={setUkuran}/>
         <FilterBarSelect label={t('catalog.colour')} allLabel={t('catalog.all')} multiple options={opts('warna', allColours, v => labels.colour[v] ?? v)} value={warna} onValueChange={setWarna}/>
-        <FilterBarSelect label={t('catalog.technique')} allLabel={t('catalog.all')} multiple options={opts('teknik', Object.keys(labels.technique), v => labels.technique[v as keyof typeof labels.technique])} value={teknik} onValueChange={setTeknik}/>
         <FilterToggle pressed={inStock} onPressedChange={setInStock}>{t('catalog.inStock')}</FilterToggle>
         <CatalogCount shown={sorted.length} total={inCategory.length}/>
         {anySet && <FilterBarClear onClick={clear}>{t('catalog.clearAll')}</FilterBarClear>}

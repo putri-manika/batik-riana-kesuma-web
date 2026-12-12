@@ -47,7 +47,7 @@ function ProductRows({items, onNavigate}: {items: Product[]; onNavigate: () => v
   };
   return <ItemGroup aria-label={t('chat.rowsAria')}>
     {items.map(p => <Item key={p.id}>
-      <ItemMedia variant="image"><ProductThumb motif={p.motif}/></ItemMedia>
+      <ItemMedia variant="image"><ProductThumb motif={p.name}/></ItemMedia>
       <ItemContent>
         <ItemTitle><ItemLink {...link(`/produk/${p.id}`)} onClick={e => { link(`/produk/${p.id}`).onClick(e); onNavigate(); }}>{p.name}</ItemLink></ItemTitle>
         <ItemDescription>{t('chat.rowDesc', {price: formatRupiah(p.price), sizes: inStockSizes(p).join(', ') || t('chat.sizesNone')})}</ItemDescription>
@@ -82,6 +82,7 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
   const [followUps, setFollowUps] = useState(greeting.followUps);
   const [rows, setRows] = useState<ConversationRow[]>(() => [{type: 'assistant', id: 'hello', content: turn(greeting, onNavigate, t)}]);
   const [lastQuestion, setLastQuestion] = useState('');
+  const slots = useRef<Record<string, unknown>>({});
   const run = useRef(0);
 
   const send = async (text: string) => {
@@ -93,7 +94,8 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
     setStatus('streaming');
     setRows(r => [...r.filter(x => x.type !== 'error'), {type: 'user', id: `u${id}`, text: question}, {type: 'thinking', id: `t${id}`, author: agent, label: t('chat.thinking')}]);
     try {
-      const reply = await askAssistant(question, {productId: product?.id, products, lang: locale});
+      const reply = await askAssistant(question, {productId: product?.id, slots: slots.current, products, lang: locale});
+      slots.current = reply.slots ?? {};
       setRows(r => [...r.filter(x => x.id !== `t${id}`), {type: 'assistant', id: `a${id}`, content: turn(reply, onNavigate, t)}]);
       setFollowUps(reply.followUps);
       setStatus('idle');

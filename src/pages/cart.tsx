@@ -41,7 +41,7 @@ export function CartPage() {
     <div className="grid items-start gap-6 md:grid-cols-3">
       <ItemGroup aria-label={t('cart.itemsAria')} className="md:col-span-2">
         {rows.map(r => <Item key={`${r.productId}-${r.size}`} className="flex-wrap">
-          <ItemMedia variant="image"><ProductThumb motif={r.product.motif}/></ItemMedia>
+          <ItemMedia variant="image"><ProductThumb motif={r.product.name}/></ItemMedia>
           <ItemContent className="min-w-44">
             <ItemTitle><ItemLink {...link(`/produk/${r.productId}`)}>{r.product.name}</ItemLink></ItemTitle>
             <ItemDescription>

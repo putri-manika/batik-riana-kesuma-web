@@ -6,19 +6,19 @@ import {Dialog, DialogAction, DialogBody, DialogClose, DialogContent, DialogDesc
 import {Field, FieldLabel, FieldLegend, FieldSet} from '@/components/glaze/ui/field';
 import {NumberInput} from '@/components/glaze/ui/number-input';
 import {RadioGroup, RadioGroupOption} from '@/components/glaze/ui/radio-group';
-import {inStockSizes, type Product, type Size} from '@/data/products';
+import {inStockSizes, type Product, type Size, type SizeChart} from '@/data/products';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {recommendSize, type Fit} from '@/lib/size';
 
-export function SizeCheckDialog({product, onPick}: {product: Product; onPick: (size: Size) => void}) {
+export function SizeCheckDialog({product, sizeChart, onPick}: {product: Product; sizeChart: SizeChart; onPick: (size: Size) => void}) {
   const {t} = useLocale();
   const [open, setOpen] = useState(false);
-  const [height, setHeight] = useState<number | null>(null);
-  const [weight, setWeight] = useState<number | null>(null);
+  const [chest, setChest] = useState<number | null>(null);
   const [fit, setFit] = useState<Fit>('pas');
 
-  const size = height && weight ? recommendSize(height, weight, fit) : null;
-  const available = size ? (product.stock[size] ?? 0) > 0 : false;
+  const size = chest ? recommendSize(chest, sizeChart, fit) : null;
+  const stock = size ? product.stock[size as Size] ?? 0 : 0;
+  const available = stock > 0;
   const others = inStockSizes(product);
 
   return <Dialog open={open} onOpenChange={setOpen}>
@@ -31,16 +31,10 @@ export function SizeCheckDialog({product, onPick}: {product: Product; onPick: (s
         <DialogDescription>{t('sizeDialog.desc')}</DialogDescription>
       </DialogHeader>
       <DialogBody className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3">
-          <Field>
-            <FieldLabel>{t('sizeDialog.height')}</FieldLabel>
-            <NumberInput value={height} onValueChange={setHeight} min={120} max={210} unit="cm" placeholder="160"/>
-          </Field>
-          <Field>
-            <FieldLabel>{t('sizeDialog.weight')}</FieldLabel>
-            <NumberInput value={weight} onValueChange={setWeight} min={30} max={160} unit="kg" placeholder="55"/>
-          </Field>
-        </div>
+        <Field>
+          <FieldLabel>{t('sizeDialog.chest')}</FieldLabel>
+          <NumberInput value={chest} onValueChange={setChest} min={60} max={160} unit="cm" placeholder="90"/>
+        </Field>
         <FieldSet>
           <FieldLegend variant="label">{t('sizeDialog.fitLegend')}</FieldLegend>
           <RadioGroup value={fit} onValueChange={v => setFit(v as Fit)}>
@@ -48,16 +42,19 @@ export function SizeCheckDialog({product, onPick}: {product: Product; onPick: (s
             <RadioGroupOption value="longgar" label={t('sizeDialog.fitLoose')}/>
           </RadioGroup>
         </FieldSet>
+        {chest && !size && <Alert status="warn">
+          <AlertTitle>{t('sizeDialog.outOfChart')}</AlertTitle>
+        </Alert>}
         {size && <Alert status={available ? 'ok' : 'warn'}>
           <AlertTitle>{available ? t('sizeDialog.fitsInStock', {size}) : t('sizeDialog.fitsSoldOut', {size})}</AlertTitle>
           <AlertDescription>{available
-            ? t('sizeDialog.left', {stock: product.stock[size] ?? 0, size})
+            ? t('sizeDialog.left', {stock, size})
             : others.length ? t('sizeDialog.others', {sizes: others.join(', ')}) : t('sizeDialog.allSoldOut')}</AlertDescription>
         </Alert>}
       </DialogBody>
       <DialogFooter>
         <DialogClose render={<Button variant="secondary" size="sm"/>}>{t('sizeDialog.close')}</DialogClose>
-        <DialogAction close disabled={!size || !available} onAction={() => { if (size) onPick(size); }}>{size ? t('sizeDialog.pickSize', {size}) : t('sizeDialog.pick')}</DialogAction>
+        <DialogAction close disabled={!size || !available} onAction={() => { if (size) onPick(size as Size); }}>{size ? t('sizeDialog.pickSize', {size}) : t('sizeDialog.pick')}</DialogAction>
       </DialogFooter>
     </DialogContent>
   </Dialog>;

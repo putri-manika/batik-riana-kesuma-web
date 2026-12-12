@@ -2,7 +2,7 @@
 
 ```
  Browser (React + Glaze)
-   │  axios, /api
+   │  axios, /api/v1
    ▼
  Express API (server/) ── Joi checks every input
    │            │
@@ -13,11 +13,11 @@
  PostgreSQL on Neon (products, product_stock, orders, order_items)
 ```
 
-`shared/` holds the catalog types and sample data, the filter and sort, the template assistant, the number check and the shipping rules. The web app and the API both import it, so a filter or a total never differs between them.
+`shared/` holds the catalog types and the Data Science team's dataset (`shared/data/catalog.json`, `shared/data/size_chart.json`), the filter and sort, the template assistant, the number check and the shipping rules. The web app and the API both import it, so a filter or a total never differs between them.
 
 ## Web app
 
-- `CatalogProvider` (`src/lib/catalog.tsx`) loads `GET /api/products` once and gives pages the live list and stock. Until it answers, and if it fails, pages use the sample catalog from `shared/catalog.ts`.
+- `CatalogProvider` (`src/lib/catalog.tsx`) loads `GET /api/v1/products` once and gives pages the live list and stock. Until it answers, and if it fails, pages use the dataset bundled in `shared/catalog.ts`.
 - The cart lives in localStorage and checks quantities against the stock it knows. The server checks again at checkout.
 - The catalog page filters in the browser with Glaze's `useFilteredRows`, so each filter shows how many products it would leave. It uses the same match and sort as the API.
 - The chat sheet sends the open product's id when the shopper is on a product page.
@@ -33,20 +33,21 @@
 
 | Table | Holds |
 |-|-|
-| `products` | One row per product: name, category, technique, motif, origin, colours and occasions (text arrays), price, original price, rating, description, material, care, sort order |
+| `products` | One row per product: name, category, technique, colours and occasions (text arrays), price, material, size chart, pre-order, sort order |
 | `product_stock` | Stock per product and size (`All size` counts as a size). Quantity can't go below 0 |
 | `orders` | Test orders: contact, shipping, payment method, subtotal, shipping fee, total. No payment data |
 | `order_items` | Lines of each order with the price at the time of the order |
+| `chat_messages` | Each chat question with its answer, product ids shown, source (`ai` or `fallback`), fallback reason and intent |
 
 ## AI integration
 
-1. The web app posts the question (and product id) to `POST /api/chat`.
-2. The API sends it to the AI service with a timeout (`AI_TIMEOUT_MS`, default 8 s).
+1. The web app posts the question (and product id, and the `slots` from the last answer) to `POST /api/v1/chat`.
+2. The API sends it to the AI service's `POST /api/v1/chat` with a timeout (`AI_TIMEOUT_MS`, default 8 s).
 3. If the service answers, the API checks every rupiah amount in the answer against catalog prices, store rules and the budget the shopper typed. A made-up amount sends the shopper the template answer instead.
-4. If the service is slow, down, out of quota or not set, the API answers from `shared/assistant.ts`: FAQ entries plus catalog search by category, occasion and budget, and product questions (price, stock, material, care, colour, motif) when a product id came with the question.
-5. If the API itself is down, the browser runs the same template code on the sample catalog.
+4. If the service is slow, down, out of quota or not set, the API answers from `shared/assistant.ts`: FAQ entries plus catalog search by category, occasion and budget, and product questions (price, stock, material, care, colour, technique) when a product id came with the question.
+5. If the API itself is down, the browser runs the same template code on the bundled dataset.
 
-Each reply says where it came from, and the chat shows a short note under template answers.
+Each reply says where it came from, and the chat shows a short note under template answers. The API saves every question and answer in `chat_messages`.
 
 ## Design choices
 
@@ -61,9 +62,11 @@ Each reply says where it came from, and the chat shows a short note under templa
 ## Limits of the prototype
 
 - No real payment, shipping, or stock sync with the shop. Orders are tests.
-- Product photos are placeholders until the client sends photos.
-- The size chart in `src/lib/size.ts`, the flat Rp 25.000 shipping fee and the pre-order terms (14 to 21 working days, 50% deposit) are our guesses, waiting for the client to confirm.
-- The AI request and answer shape is our proposal until the AE team confirms theirs.
+- Product photos are placeholders: the dataset's photos wait for the client's permission (`image_license_status`).
+- Stock in the dataset is simulated (`is_stock_dummy`) and recorded per product, so each listed size gets the product's stock.
+- The dataset has no ratings, discounts, descriptions or care notes per product, so the site shows none and uses the general care guide from the FAQ.
+- "Cek ukuran saya" uses the dataset's size chart (chest plus 4 cm ease, the AE team's assumption). Products in All size, kain, or "Request by PO" have no size check.
+- The flat Rp 25.000 shipping fee and the pre-order terms (14 to 21 working days, 50% deposit) are our guesses, waiting for the client to confirm.
 - "Kabari saat tersedia", "Pre-order" and the newsletter only show a confirmation; nothing is stored or sent.
 - The "Hubungi admin" button appears only when `VITE_ADMIN_WA` holds the team's test number.
 - The rate limit lives in memory, so it resets on restart and is per server instance.

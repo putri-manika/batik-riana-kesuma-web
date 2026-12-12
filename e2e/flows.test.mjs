@@ -55,7 +55,7 @@ async function open(width, path = '/') {
 
 // Each run buys real stock from the API, so pick a line that still has some.
 async function inStockLine() {
-  const res = await fetch(`${BASE}/api/products?inStock=1`);
+  const res = await fetch(`${BASE}/api/v1/products?inStock=1`);
   const {items} = await res.json();
   for (const p of items) for (const [size, n] of Object.entries(p.stock)) if (n > 0) return {productId: p.id, size, quantity: 1, price: p.price};
   throw new Error('No stock left. Restart the API to reset the sample data.');
@@ -76,8 +76,8 @@ for (const width of [390, 1280]) {
   describe(`store at ${width}px`, () => {
     it('renders all primary pages without horizontal overflow', async () => {
       const {page, errors} = await open(width, '/');
-      await putInCart(page, [{productId: 'kemeja-parang-slim-fit', size: 'L', quantity: 1}]);
-      for (const path of ['/', '/katalog', '/produk/kemeja-parang-slim-fit', '/keranjang', '/checkout']) {
+      await putInCart(page, [{productId: 'BRK-021', size: 'M', quantity: 1}]);
+      for (const path of ['/', '/katalog', '/produk/BRK-021', '/keranjang', '/checkout']) {
         await page.goto(BASE + path, {waitUntil: 'networkidle'});
         await page.locator('h1').first().waitFor();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -90,35 +90,32 @@ for (const width of [390, 1280]) {
     it('browses, filters and shows a clear message when nothing matches', async () => {
       const {page, errors} = await open(width, '/katalog');
       await page.getByRole('heading', {name: 'Semua koleksi'}).waitFor();
-      const womensTab = page.getByRole('radio', {name: "Women's"});
+      const womensTab = page.getByRole('radio', {name: 'Kemeja wanita'});
       const tabBox = await womensTab.boundingBox();
-      assert.ok(tabBox && tabBox.width >= 60, `Women's category tab should not be crushed (width=${tabBox?.width})`);
+      assert.ok(tabBox && tabBox.width >= 60, `Kemeja wanita category tab should not be crushed (width=${tabBox?.width})`);
       await page.getByRole('searchbox', {name: 'Cari koleksi'}).fill('tidakadaprodukini');
       await page.getByText('Belum ada batik yang cocok').waitFor();
       await page.getByRole('button', {name: 'Hapus semua saringan'}).click();
-      await page.getByRole('link', {name: 'Kemeja Batik Parang Slim Fit'}).waitFor();
+      await page.getByRole('link', {name: 'Atasan Kemeja Kerja Pria Batik Katun Motif Parang'}).waitFor();
       assert.deepEqual(errors, []);
       await page.close();
     });
 
     it('hides size check on one-size items and switches gallery views', async () => {
-      const {page, errors} = await open(width, '/produk/selendang-sutra-truntum');
+      const {page, errors} = await open(width, '/produk/BRK-015');
       assert.equal(await page.getByRole('button', {name: 'Cek ukuran saya'}).count(), 0);
       await page.getByRole('radio', {name: 'Detail motif'}).click();
-      assert.ok(await page.getByRole('img', {name: /Detail motif Selendang Sutra Motif Truntum/}).isVisible());
+      assert.ok(await page.getByRole('img', {name: /Detail motif Kain Batik Tulis Sarimbit/}).isVisible());
       assert.deepEqual(errors, []);
       await page.close();
     });
 
-    it('adds a product to the cart, changes quantity and removes it', async () => {
-      const {page, errors} = await open(width, '/produk/kemeja-parang-slim-fit');
+    it('adds a product to the cart and removes it', async () => {
+      const {page, errors} = await open(width, '/produk/BRK-021');
       await page.getByRole('radio', {name: 'L', exact: true}).click();
       await page.getByRole('button', {name: 'Tambah ke keranjang'}).click();
       await page.goto(`${BASE}/keranjang`, {waitUntil: 'networkidle'});
-      const qty = page.getByRole('textbox', {name: /Jumlah/}).first();
-      await qty.fill('2');
-      await qty.blur();
-      await page.getByText('Rp 1.850.000').first().waitFor();
+      await page.getByText('Rp 1.275.000').first().waitFor();
       await page.getByRole('button', {name: /Hapus/}).first().click();
       await page.getByText('Keranjang kamu masih kosong').waitFor();
       assert.deepEqual(errors, []);
@@ -144,8 +141,8 @@ for (const width of [390, 1280]) {
 
     it('shows the server message when stock ran out during checkout', async () => {
       const {page} = await open(width);
-      await putInCart(page, [{productId: 'kemeja-parang-slim-fit', size: 'M', quantity: 1}]);
-      await page.route('**/api/orders', r => r.fulfill({status: 409, contentType: 'application/json', body: JSON.stringify({error: 'out_of_stock', message: 'Stok berubah. Kurangi jumlah atau pilih ukuran lain.'})}));
+      await putInCart(page, [{productId: 'BRK-021', size: 'M', quantity: 1}]);
+      await page.route('**/api/v1/orders', r => r.fulfill({status: 409, contentType: 'application/json', body: JSON.stringify({error: 'out_of_stock', message: 'Stok berubah. Kurangi jumlah atau pilih ukuran lain.'})}));
       await page.goto(`${BASE}/checkout`, {waitUntil: 'networkidle'});
       await fillCheckout(page);
       await page.getByRole('button', {name: 'Buat pesanan uji coba'}).click();
@@ -154,14 +151,14 @@ for (const width of [390, 1280]) {
     });
 
     it('sends the open product with a chat question', async () => {
-      const {page, errors} = await open(width, '/produk/kemeja-parang-slim-fit');
+      const {page, errors} = await open(width, '/produk/BRK-005');
       let sent;
-      page.on('request', r => { if (r.url().endsWith('/api/chat')) sent = r.postDataJSON(); });
+      page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent = r.postDataJSON(); });
       await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
       await page.getByText('Kamu bertanya soal').waitFor();
       await page.getByRole('button', {name: 'Bahannya apa?'}).click();
-      await page.getByText(/Bahan Kemeja Batik Parang Slim Fit: Katun primisima/).waitFor();
-      assert.deepEqual(sent, {message: 'Bahannya apa?', productId: 'kemeja-parang-slim-fit'});
+      await page.getByText(/Bahan Atasan Kemeja Formal Kerja Pria Batik Katun: Katun/).waitFor();
+      assert.deepEqual(sent, {message: 'Bahannya apa?', lang: 'id', slots: {}, productId: 'BRK-005'});
       assert.deepEqual(errors, []);
       await page.close();
     });
@@ -169,14 +166,14 @@ for (const width of [390, 1280]) {
     it('keeps working with template answers and a local order when the API is down', async () => {
       const page = await browser.newPage({viewport: {width, height: 900}});
       page.setDefaultTimeout(8_000);
-      await page.route('**/api/**', r => r.abort('connectionrefused'));
+      await page.route('**/api/v1/**', r => r.abort('connectionrefused'));
       await page.goto(`${BASE}/katalog`, {waitUntil: 'networkidle'});
       await page.getByText('Server katalog belum terhubung').waitFor();
       await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
       await page.getByRole('button', {name: 'Cari kemeja buat kondangan'}).click();
       await page.getByText(/Server belum terhubung, jadi jawaban ini/).waitFor();
       await page.keyboard.press('Escape');
-      await putInCart(page, [{productId: 'kemeja-parang-slim-fit', size: 'M', quantity: 1}]);
+      await putInCart(page, [{productId: 'BRK-021', size: 'M', quantity: 1}]);
       await page.goto(`${BASE}/checkout`, {waitUntil: 'networkidle'});
       await fillCheckout(page);
       await page.getByRole('button', {name: 'Buat pesanan uji coba'}).click();

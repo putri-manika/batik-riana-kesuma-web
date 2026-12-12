@@ -1,20 +1,31 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
 import {answerFromCatalog, parseBudget, pricesAreReal} from '../shared/assistant';
-import {filterProducts, seedProducts as all, similarProducts, totalStock} from '../shared/catalog';
+import {categories, filterProducts, occasions, seedProducts as all, similarProducts, sizeOrder, totalStock, type Size} from '../shared/catalog';
 import {shippingFor} from '../shared/pricing';
 import {recommendSize} from '../src/lib/size';
 
 const byId = (id: string) => all.find(p => p.id === id)!;
 
+describe('dataset', () => {
+  it('maps every Data Science product to a known category, occasion and size', () => {
+    assert.equal(all.length, 30);
+    for (const p of all) {
+      assert.ok(categories.includes(p.category), p.id);
+      assert.ok(p.occasions.length === 1 && occasions.includes(p.occasions[0]), p.id);
+      assert.ok(Object.keys(p.stock).every(s => sizeOrder.includes(s as Size)), p.id);
+    }
+  });
+});
+
 describe('catalog filter', () => {
   it('combines filters', () => {
-    const rows = filterProducts(all, {category: 'men', occasion: 'kerja', inStock: true});
+    const rows = filterProducts(all, {category: 'kemeja-pria', occasion: 'formal', inStock: true});
     assert.ok(rows.length > 0);
-    assert.ok(rows.every(p => p.category === 'men' && p.occasions.includes('kerja') && totalStock(p) > 0));
+    assert.ok(rows.every(p => p.category === 'kemeja-pria' && p.occasions.includes('formal') && totalStock(p) > 0));
   });
-  it('searches name, motif, colour and labels, ignoring case', () => {
-    assert.ok(filterProducts(all, {q: 'PARANG'}).some(p => p.id === 'kemeja-parang-slim-fit'));
+  it('searches name, material, colour and labels, ignoring case', () => {
+    assert.ok(filterProducts(all, {q: 'PARANG'}).some(p => p.id === 'BRK-009'));
     assert.ok(filterProducts(all, {q: 'batik tulis'}).every(p => p.technique === 'tulis'));
   });
   it('sorts by price both ways', () => {
@@ -27,7 +38,7 @@ describe('catalog filter', () => {
 
 describe('similar products', () => {
   it('gives up to three in-stock items, same category first', () => {
-    const soldOut = byId('outer-pria-truntum-hitam');
+    const soldOut = byId('BRK-007');
     const alt = similarProducts(soldOut, all, 3);
     assert.ok(alt.length <= 3 && alt.length > 0);
     assert.ok(alt.every(p => totalStock(p) > 0 && p.id !== soldOut.id));
@@ -37,15 +48,17 @@ describe('similar products', () => {
 
 describe('template assistant', () => {
   it('answers about the open product', () => {
-    const p = byId('kemeja-parang-slim-fit');
-    assert.match(answerFromCatalog('harganya berapa?', all, p).text, /Rp 925\.000/);
-    assert.match(answerFromCatalog('cara cucinya gimana', all, p).text, /Cuci terbalik/);
-    assert.match(answerFromCatalog('stok ukuran apa saja', all, p).text, /M \(5\)/);
+    const p = byId('BRK-005');
+    assert.match(answerFromCatalog('harganya berapa?', all, p).text, /Rp 775\.000/);
+    assert.match(answerFromCatalog('cara cucinya gimana', all, p).text, /lerak/);
+    assert.match(answerFromCatalog('stok ukuran apa saja', all, p).text, /XL \(1\)/);
+    assert.match(answerFromCatalog('bahannya apa', all, byId('BRK-001')).text, /belum tercatat/);
   });
-  it('offers pre-order and alternatives when the product is sold out', () => {
-    const a = answerFromCatalog('masih ada stok?', all, byId('outer-pria-truntum-hitam'));
-    assert.match(a.text, /pre-order/);
+  it('offers alternatives when the product is sold out, and pre-order only where allowed', () => {
+    const a = answerFromCatalog('masih ada stok?', all, byId('BRK-007'));
+    assert.match(a.text, /belum bisa pre-order/);
     assert.ok(a.productIds.length > 0 && a.productIds.length <= 3);
+    assert.match(answerFromCatalog('masih ada stok?', all, byId('BRK-027')).text, /bisa pre-order \(/);
   });
   it('reads budgets in words', () => {
     assert.equal(parseBudget('budget 500 ribu'), 500_000);
@@ -53,17 +66,18 @@ describe('template assistant', () => {
     assert.equal(parseBudget('ada 3 warna?'), null);
   });
   it('suggests only in-stock products under the budget', () => {
-    const a = answerFromCatalog('hadiah di bawah 500 ribu', all);
+    const a = answerFromCatalog('batik di bawah 1 juta', all);
+    assert.ok(a.productIds.length > 0);
     for (const id of a.productIds) {
       const p = byId(id);
-      assert.ok(p.price <= 500_000 && totalStock(p) > 0);
+      assert.ok(p.price <= 1_000_000 && totalStock(p) > 0);
     }
   });
   it('declines questions outside the store', () => {
     assert.match(answerFromCatalog('siapa presiden indonesia?', all).text, /hanya bisa menjawab/);
   });
   it('never writes a price that is not in the catalog', () => {
-    const questions = ['cari kemeja buat kondangan', 'hadiah di bawah 500 ribu', 'ongkir berapa', 'kebaya untuk nikahan', 'lihat semua koleksi'];
+    const questions = ['cari kemeja buat kondangan', 'batik di bawah 1 juta', 'ongkir berapa', 'dress untuk nikahan', 'lihat semua koleksi'];
     for (const q of questions) assert.ok(pricesAreReal(answerFromCatalog(q, all).text, all, q), q);
     for (const p of all) assert.ok(pricesAreReal(answerFromCatalog('harganya berapa', all, p).text, all), p.id);
   });
@@ -71,7 +85,7 @@ describe('template assistant', () => {
 
 describe('number check', () => {
   it('flags a made-up price', () => {
-    assert.equal(pricesAreReal('Harganya Rp 925.000', all), true);
+    assert.equal(pricesAreReal('Harganya Rp 775.000', all), true);
     assert.equal(pricesAreReal('Harganya Rp 900.000', all), false);
     assert.equal(pricesAreReal('Tidak ada angka', all), true);
   });
@@ -86,10 +100,10 @@ describe('shipping', () => {
 });
 
 describe('size helper', () => {
-  it('picks by the larger of height and weight, one up for a loose fit', () => {
-    assert.equal(recommendSize(160, 50, 'pas'), 'M');
-    assert.equal(recommendSize(160, 75, 'pas'), 'XL');
-    assert.equal(recommendSize(160, 50, 'longgar'), 'L');
-    assert.equal(recommendSize(190, 120, 'longgar'), 'XXL');
+  it('picks the smallest size whose chest fits the body plus 4 cm, one up for a loose fit', () => {
+    assert.equal(recommendSize(92, 'women', 'pas'), 'S');
+    assert.equal(recommendSize(92, 'women', 'longgar'), 'M');
+    assert.equal(recommendSize(104, 'men', 'pas'), 'S');
+    assert.equal(recommendSize(130, 'men', 'pas'), null);
   });
 });

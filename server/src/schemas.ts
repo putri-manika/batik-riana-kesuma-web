@@ -1,5 +1,5 @@
 import Joi from 'joi';
-import {budgets, categories, occasions, sizeOrder, sortKeys, techniques} from '../../shared/catalog';
+import {budgets, categories, occasions, sizeOrder, sortKeys} from '../../shared/catalog';
 
 // Indonesian messages, so the web app can show them as they are.
 const messages = {
@@ -29,12 +29,11 @@ export const productQuerySchema = Joi.object({
   budget: Joi.string().valid(...budgets.map(b => b.value)).label('Budget'),
   size: Joi.string().valid(...sizeOrder).label('Ukuran'),
   colour: Joi.string().trim().max(30).label('Warna'),
-  technique: Joi.string().valid(...techniques).label('Teknik'),
   inStock: Joi.boolean().truthy('1').falsy('0').label('Stok tersedia'),
   sort: Joi.string().valid(...sortKeys).label('Urutan'),
 }).messages(messages);
 
-export const idSchema = Joi.string().trim().pattern(/^[a-z0-9-]{1,80}$/).required().label('ID').messages(messages);
+export const idSchema = Joi.string().trim().pattern(/^[A-Za-z0-9-]{1,80}$/).required().label('ID').messages(messages);
 export const orderIdSchema = Joi.string().trim().pattern(/^BRK-[A-Z0-9]{4,16}$/).required().label('Nomor pesanan').messages(messages);
 
 const phone = Joi.string().trim()
@@ -68,8 +67,9 @@ export const orderSchema = Joi.object({
 
 export const chatSchema = Joi.object({
   message: Joi.string().trim().min(1).max(500).required().label('Pertanyaan'),
-  productId: Joi.string().trim().pattern(/^[a-z0-9-]{1,80}$/).label('ID produk'),
+  productId: Joi.string().trim().pattern(/^[A-Za-z0-9-]{1,80}$/).label('ID produk'),
   lang: Joi.string().valid('id', 'en').default('id').label('Bahasa'),
+  slots: Joi.object().unknown(true).default({}).label('Slots'),
 }).messages(messages);
 
 export function validationDetails(error: Joi.ValidationError) {

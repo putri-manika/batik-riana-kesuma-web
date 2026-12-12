@@ -13,18 +13,18 @@ Needs Node 22 or later.
 npm install
 npm --prefix server install
 
-npm run dev:api    # API on http://localhost:3000/api (sample data in memory)
-npm run dev        # web app on http://localhost:5173, forwards /api to port 3000
+npm run dev:api    # API on http://localhost:3000/api/v1 (sample data in memory)
+npm run dev        # web app on http://localhost:5173, forwards /api/v1 to port 3000
 ```
 
 The API keeps data in memory until you give it a database. To use Postgres (Neon or local):
 
 ```bash
 cp server/.env.example server/.env    # set DATABASE_URL, and AI_SERVICE_URL when the AI service is up
-npm --prefix server run db:setup      # creates the tables and loads the sample catalog
+npm --prefix server run db:setup      # creates the tables and loads the Data Science catalog
 ```
 
-If the API is not running, the web app still works: it shows the sample catalog, answers chat from the catalog in the browser, and saves test orders on the device. It tells the shopper each time.
+If the API is not running, the web app still works: it shows the bundled catalog, answers chat from the catalog in the browser, and saves test orders on the device. It tells the shopper each time.
 
 ## Checks
 

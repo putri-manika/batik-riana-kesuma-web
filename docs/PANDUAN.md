@@ -15,7 +15,7 @@ Tekan tombol **EN** di bagian atas halaman untuk memakai bahasa Inggris, dan **I
 ## Melihat produk
 
 - Halaman produk menampilkan harga, warna, bahan, perawatan, dan stok tiap ukuran. Ukuran yang habis tidak bisa dipilih.
-- Tekan "Cek ukuran saya", isi tinggi dan berat badan, lalu pilih pas atau longgar. Website menyarankan ukuran dan memberi tahu jika ukuran itu habis.
+- Tekan "Cek ukuran saya", isi lingkar dada, lalu pilih pas atau longgar. Website menyarankan ukuran dan memberi tahu jika ukuran itu habis.
 - Jika semua ukuran habis, website menampilkan syarat pre-order dan produk serupa yang masih ada stoknya.
 
 ## Keranjang dan checkout

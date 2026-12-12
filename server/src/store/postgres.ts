@@ -4,9 +4,9 @@ import {buildOrder} from './order';
 import type {Order, Store} from './types';
 
 type ProductRow = {
-  id: string; name: string; category: Product['category']; technique: Product['technique']; motif: string; origin: string;
-  colours: string[]; occasions: Product['occasions']; price: number; original_price: number | null; rating: string;
-  reviews: number; is_new: boolean; description: string; material: string; care: string;
+  id: string; name: string; category: Product['category']; technique: Product['technique'] | null;
+  colours: string[]; occasions: Product['occasions']; price: number; material: string | null;
+  size_chart: Product['sizeChart'] | null; preorder: boolean;
   stock: Record<string, number> | null;
 };
 
@@ -16,12 +16,10 @@ const PRODUCT_SQL = `
 
 function toProduct(r: ProductRow): Product {
   return {
-    id: r.id, name: r.name, category: r.category, technique: r.technique, motif: r.motif, origin: r.origin,
+    id: r.id, name: r.name, category: r.category, ...(r.technique ? {technique: r.technique} : {}),
     colours: r.colours, occasions: r.occasions, price: r.price,
-    ...(r.original_price ? {originalPrice: r.original_price} : {}),
-    rating: Number(r.rating), reviews: r.reviews, ...(r.is_new ? {isNew: true} : {}),
     stock: (r.stock ?? {}) as Product['stock'],
-    description: r.description, material: r.material, care: r.care,
+    ...(r.material ? {material: r.material} : {}), ...(r.size_chart ? {sizeChart: r.size_chart} : {}), preorder: r.preorder,
   };
 }
 
@@ -88,6 +86,12 @@ export function createPostgresStore(connectionString: string): Store & {pool: pg
       };
       return order;
     },
+    async saveChat(l) {
+      await pool.query(
+        'INSERT INTO chat_messages (message, product_id, lang, reply, product_ids, source, reason, intent) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+        [l.message, l.productId, l.lang, l.reply, l.productIds, l.source, l.reason, l.intent],
+      );
+    },
     async ping() {
       try { await pool.query('SELECT 1'); return true; } catch { return false; }
     },
@@ -104,15 +108,12 @@ export async function setupDatabase(pool: pg.Pool, schemaSql: string, products: 
     await client.query(schemaSql);
     for (const [i, p] of products.entries()) {
       await client.query(
-        `INSERT INTO products (id, name, category, technique, motif, origin, colours, occasions, price, original_price, rating, reviews, is_new, description, material, care, sort_order)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+        `INSERT INTO products (id, name, category, technique, colours, occasions, price, material, size_chart, preorder, sort_order)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
          ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, category = EXCLUDED.category, technique = EXCLUDED.technique,
-           motif = EXCLUDED.motif, origin = EXCLUDED.origin, colours = EXCLUDED.colours, occasions = EXCLUDED.occasions,
-           price = EXCLUDED.price, original_price = EXCLUDED.original_price, rating = EXCLUDED.rating, reviews = EXCLUDED.reviews,
-           is_new = EXCLUDED.is_new, description = EXCLUDED.description, material = EXCLUDED.material, care = EXCLUDED.care,
-           sort_order = EXCLUDED.sort_order`,
-        [p.id, p.name, p.category, p.technique, p.motif, p.origin, p.colours, p.occasions, p.price, p.originalPrice ?? null,
-          p.rating, p.reviews, Boolean(p.isNew), p.description, p.material, p.care, i],
+           colours = EXCLUDED.colours, occasions = EXCLUDED.occasions, price = EXCLUDED.price, material = EXCLUDED.material,
+           size_chart = EXCLUDED.size_chart, preorder = EXCLUDED.preorder, sort_order = EXCLUDED.sort_order`,
+        [p.id, p.name, p.category, p.technique ?? null, p.colours, p.occasions, p.price, p.material ?? null, p.sizeChart ?? null, p.preorder, i],
       );
       await client.query('DELETE FROM product_stock WHERE product_id = $1', [p.id]);
       for (const [size, qty] of Object.entries(p.stock)) {

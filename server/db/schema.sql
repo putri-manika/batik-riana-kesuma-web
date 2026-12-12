@@ -5,19 +5,13 @@ CREATE TABLE IF NOT EXISTS products (
   id              TEXT PRIMARY KEY,
   name            TEXT NOT NULL,
   category        TEXT NOT NULL,
-  technique       TEXT NOT NULL,
-  motif           TEXT NOT NULL,
-  origin          TEXT NOT NULL,
+  technique       TEXT,
   colours         TEXT[] NOT NULL,
   occasions       TEXT[] NOT NULL,
   price           INTEGER NOT NULL CHECK (price > 0),
-  original_price  INTEGER CHECK (original_price IS NULL OR original_price > price),
-  rating          NUMERIC(2,1) NOT NULL DEFAULT 0,
-  reviews         INTEGER NOT NULL DEFAULT 0,
-  is_new          BOOLEAN NOT NULL DEFAULT FALSE,
-  description     TEXT NOT NULL,
-  material        TEXT NOT NULL,
-  care            TEXT NOT NULL,
+  material        TEXT,
+  size_chart      TEXT,
+  preorder        BOOLEAN NOT NULL DEFAULT FALSE,
   sort_order      INTEGER NOT NULL DEFAULT 0
 );
 
@@ -56,4 +50,17 @@ CREATE TABLE IF NOT EXISTS order_items (
   price       INTEGER NOT NULL,
   line_total  INTEGER NOT NULL,
   PRIMARY KEY (order_id, product_id, size)
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id           BIGSERIAL PRIMARY KEY,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  message      TEXT NOT NULL,
+  product_id   TEXT,
+  lang         TEXT NOT NULL,
+  reply        TEXT NOT NULL,
+  product_ids  TEXT[] NOT NULL DEFAULT '{}',
+  source       TEXT NOT NULL CHECK (source IN ('ai', 'fallback')),
+  reason       TEXT,
+  intent       TEXT
 );

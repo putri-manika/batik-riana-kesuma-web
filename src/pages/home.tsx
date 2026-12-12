@@ -13,10 +13,10 @@ import {useLabels} from '@/lib/i18n/use-labels';
 import {useDocumentTitle} from '@/lib/use-title';
 
 const popular = [
-  {label: 'home.popular1', q: 'Kemeja batik pria'},
-  {label: 'home.popular2', q: 'Kebaya modern'},
-  {label: 'home.popular3', q: 'Batik tulis Solo'},
-  {label: 'home.popular4', q: 'Selendang sutra'},
+  {label: 'home.popular1', q: 'Kemeja pria'},
+  {label: 'home.popular2', q: 'Batik tulis'},
+  {label: 'home.popular3', q: 'Sutra'},
+  {label: 'home.popular4', q: 'Outer'},
 ] as const;
 
 const promises = [
@@ -40,9 +40,9 @@ export function HomePage() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const {products} = useCatalog();
-  const newest = products.filter(p => totalStock(p) > 0).filter(p => p.isNew || p.originalPrice).slice(0, 4);
-  const newestIds = new Set(newest.map(p => p.id));
-  const loved = [...products].filter(p => totalStock(p) > 0 && !newestIds.has(p.id)).sort((a, b) => b.reviews - a.reviews).slice(0, 4);
+  const inStock = products.filter(p => totalStock(p) > 0);
+  const formal = inStock.filter(p => p.occasions.includes('formal')).slice(0, 4);
+  const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 4);
 
   const search = (e: FormEvent) => {
     e.preventDefault();
@@ -76,9 +76,9 @@ export function HomePage() {
       </li>)}
     </ul>
 
-    <section aria-labelledby="terbaru" className="mx-auto flex w-full max-w-288 flex-col gap-4 px-4">
-      <SectionHead id="terbaru" title={t('home.newest')} href="/katalog" linkLabel={t('home.seeAll')}/>
-      <ProductGrid products={newest} label={t('home.newest')}/>
+    <section aria-labelledby="formal" className="mx-auto flex w-full max-w-288 flex-col gap-4 px-4">
+      <SectionHead id="formal" title={t('home.formal')} href="/katalog" linkLabel={t('home.seeAll')}/>
+      <ProductGrid products={formal} label={t('home.formal')}/>
     </section>
 
     <section data-theme="dark">
@@ -94,9 +94,9 @@ export function HomePage() {
       </div>
     </section>
 
-    <section aria-labelledby="dicari" className="mx-auto flex w-full max-w-288 flex-col gap-4 px-4">
-      <SectionHead id="dicari" title={t('home.mostSearched')} href="/katalog" linkLabel={t('home.seeAll')}/>
-      <ProductGrid products={loved} label={t('home.mostSearched')}/>
+    <section aria-labelledby="kasual" className="mx-auto flex w-full max-w-288 flex-col gap-4 px-4">
+      <SectionHead id="kasual" title={t('home.casual')} href="/katalog" linkLabel={t('home.seeAll')}/>
+      <ProductGrid products={casual} label={t('home.casual')}/>
     </section>
 
     <section className="mx-auto grid w-full max-w-288 items-center gap-8 px-4 md:grid-cols-2">

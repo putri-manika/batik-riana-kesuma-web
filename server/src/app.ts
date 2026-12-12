@@ -80,7 +80,7 @@ export function createApp({store, ai, aiTimeoutMs = 8_000, corsOrigin = '*', cha
     if (error) return res.status(400).json({error: 'validation', message: 'Data pesanan belum lengkap.', details: validationDetails(error)});
     try {
       const order = await store.createOrder(value);
-      res.status(201).location(`/api/orders/${order.id}`).json(order);
+      res.status(201).location(`/api/v1/orders/${order.id}`).json(order);
     } catch (err) {
       if (err instanceof UnknownProductError) {
         return res.status(422).json({error: 'unknown_product', message: 'Ada produk di keranjang yang sudah tidak dijual.', productIds: err.productIds});
@@ -105,11 +105,15 @@ export function createApp({store, ai, aiTimeoutMs = 8_000, corsOrigin = '*', cha
     if (error) return res.status(400).json({error: 'validation', message: 'Pertanyaan tidak valid.', details: validationDetails(error)});
     const products = await store.listProducts();
     const product = value.productId ? products.find(p => p.id === value.productId) : undefined;
-    const result = await chat({message: value.message, product, products, lang: value.lang, client: ai, timeoutMs: aiTimeoutMs});
+    const result = await chat({message: value.message, slots: value.slots, product, products, lang: value.lang, client: ai, timeoutMs: aiTimeoutMs});
+    await store.saveChat({
+      message: value.message, productId: product?.id ?? null, lang: value.lang, reply: result.text,
+      productIds: result.products.map(p => p.id), source: result.source, reason: result.reason ?? null, intent: result.intent ?? null,
+    }).catch(err => console.error('Could not save the chat', err));
     res.json(result);
   });
 
-  app.use('/api', api);
+  app.use('/api/v1', api);
   app.use((_req, res) => notFound(res, 'Alamat API tidak ada.'));
 
   // Bad JSON bodies answer 400; anything else is logged and answers 500 without details.

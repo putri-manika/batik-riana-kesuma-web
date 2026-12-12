@@ -8,17 +8,16 @@
 | Browser, phone and desktop | `npm run e2e` | `e2e/flows.test.mjs` |
 | Types, Glaze lint, build | `npm run typecheck`, `npm run lint:glaze`, `npm run build` | |
 
-## Results, 11 December 2026
+## Results, 13 December 2026
 
-Run on Node 26, built-in Chromium headless shell, against the API with in-memory data (API and browser tests). Postgres tests run when `TEST_DATABASE_URL` is set.
+Run on Node 26 after the switch to the Data Science dataset. The Postgres suite ran against a local PostgreSQL 17.
 
 | Suite | Passed | Failed |
 |-|-|-|
-| Shared logic | 17 | 0 |
-| API, memory store | 21 | 0 |
-| API, Postgres store | skipped (`TEST_DATABASE_URL` not set) | 0 |
-| Browser at 390 px | 8 | 0 |
-| Browser at 1280 px | 8 | 0 |
+| Shared logic and ID/EN messages | 18 | 0 |
+| API, memory store | 23 | 0 |
+| API, Postgres store | 5 | 0 |
+| Browser at 390 px and 1280 px | not run after the switch (last run 11 December, 8 + 8 passed) | |
 | Type check, oxlint, Glaze lint, build | pass (0 warnings) | |
 
 ## What the tests cover
@@ -78,7 +77,7 @@ Not translated on purpose: product data (names, descriptions, material, care), t
 
 ### Template assistant and rules (shared logic)
 
-Product questions (price, stock, care), sold-out product gives pre-order terms and at most three in-stock alternatives, budgets in words ("500 ribu", "1,5 juta"), suggestions stay under budget and in stock, off-topic questions get a polite refusal, no template answer contains a price outside the catalog, free shipping from Rp 1.000.000 and for pickup, and the size helper picks by the larger of height and weight.
+Product questions (price, stock, care), sold-out product gives pre-order terms and at most three in-stock alternatives, budgets in words ("500 ribu", "1,5 juta"), suggestions stay under budget and in stock, off-topic questions get a polite refusal, no template answer contains a price outside the catalog, free shipping from Rp 1.000.000 and for pickup, and the size helper picks from the dataset's size chart by chest size.
 
 ## Not yet tested
 

@@ -11,5 +11,5 @@ const corsOrigin = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').
 const app = createApp({store, ai, corsOrigin, aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS ?? 8_000)});
 
 app.listen(port, () => {
-  console.log(`API on http://localhost:${port}/api (store: ${store.kind}, AI: ${ai ? process.env.AI_SERVICE_URL : 'template answers only'})`);
+  console.log(`API on http://localhost:${port}/api/v1 (store: ${store.kind}, AI: ${ai ? process.env.AI_SERVICE_URL : 'template answers only'})`);
 });

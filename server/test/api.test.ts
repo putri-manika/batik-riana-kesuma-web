@@ -9,7 +9,7 @@ import {createMemoryStore} from '../src/store/memory';
 const validOrder = {
   name: 'Sari Wulandari', phone: '0812 3456 7890', email: '', shipping: 'kirim', payment: 'transfer',
   address: 'Jl. Slamet Riyadi No. 10, Kepatihan', city: 'Solo',
-  items: [{productId: 'kemeja-parang-slim-fit', size: 'L', quantity: 2}],
+  items: [{productId: 'BRK-021', size: 'M', quantity: 1}],
 };
 
 const appWith = (ai?: AiClient, extra: Partial<Parameters<typeof createApp>[0]> = {}) =>
@@ -17,44 +17,44 @@ const appWith = (ai?: AiClient, extra: Partial<Parameters<typeof createApp>[0]> 
 
 describe('products', () => {
   it('lists the whole catalog', async () => {
-    const res = await request(appWith()).get('/api/products').expect(200);
+    const res = await request(appWith()).get('/api/v1/products').expect(200);
     assert.equal(res.body.total, seedProducts.length);
   });
 
   it('filters by category, occasion, budget, size, colour and stock', async () => {
-    const res = await request(appWith()).get('/api/products?category=men&occasion=kerja&budget=500-1000&size=L&inStock=1&sort=termurah').expect(200);
+    const res = await request(appWith()).get('/api/v1/products?category=kemeja-pria&occasion=formal&budget=lt-1000&size=XL&inStock=1&sort=termurah').expect(200);
     assert.ok(res.body.total > 0);
     for (const p of res.body.items) {
-      assert.equal(p.category, 'men');
-      assert.ok(p.occasions.includes('kerja'));
-      assert.ok(p.price >= 500_000 && p.price <= 1_000_000);
-      assert.ok(p.stock.L > 0);
+      assert.equal(p.category, 'kemeja-pria');
+      assert.ok(p.occasions.includes('formal'));
+      assert.ok(p.price < 1_000_000);
+      assert.ok(p.stock.XL > 0);
     }
     const prices = res.body.items.map((p: {price: number}) => p.price);
     assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
   });
 
   it('returns an empty list, not an error, when nothing matches', async () => {
-    const res = await request(appWith()).get('/api/products?q=tidakadaprodukini').expect(200);
+    const res = await request(appWith()).get('/api/v1/products?q=tidakadaprodukini').expect(200);
     assert.equal(res.body.total, 0);
   });
 
   it('rejects unknown filter values with field messages', async () => {
-    const res = await request(appWith()).get('/api/products?category=sepatu&budget=murah').expect(400);
+    const res = await request(appWith()).get('/api/v1/products?category=sepatu&budget=murah').expect(400);
     assert.equal(res.body.error, 'validation');
     assert.deepEqual(res.body.details.map((d: {field: string}) => d.field).sort(), ['budget', 'category']);
   });
 
   it('shows one product and 404s on a missing one', async () => {
     const app = appWith();
-    await request(app).get('/api/products/kemeja-parang-slim-fit').expect(200);
-    const res = await request(app).get('/api/products/tidak-ada').expect(404);
+    await request(app).get('/api/v1/products/BRK-021').expect(200);
+    const res = await request(app).get('/api/v1/products/tidak-ada').expect(404);
     assert.equal(res.body.error, 'not_found');
-    await request(app).get('/api/products/BAD%20ID').expect(400);
+    await request(app).get('/api/v1/products/BAD%20ID').expect(400);
   });
 
   it('gives at most three in-stock alternatives for a sold-out product', async () => {
-    const res = await request(appWith()).get('/api/products/outer-pria-truntum-hitam/similar').expect(200);
+    const res = await request(appWith()).get('/api/v1/products/BRK-007/similar').expect(200);
     assert.ok(res.body.items.length > 0 && res.body.items.length <= 3);
     for (const p of res.body.items) assert.ok(Object.values(p.stock as Record<string, number>).some(n => n > 0));
   });
@@ -63,30 +63,30 @@ describe('products', () => {
 describe('orders', () => {
   it('creates a test order, prices it on the server and lowers stock', async () => {
     const app = appWith();
-    const res = await request(app).post('/api/orders').send({...validOrder, items: [{...validOrder.items[0], price: 1}]}).expect(201);
+    const res = await request(app).post('/api/v1/orders').send({...validOrder, items: [{...validOrder.items[0], price: 1}]}).expect(201);
     assert.match(res.body.id, /^BRK-[A-F0-9]{8}$/);
-    assert.equal(res.body.items[0].price, 925_000);
-    assert.equal(res.body.subtotal, 1_850_000);
+    assert.equal(res.body.items[0].price, 1_275_000);
+    assert.equal(res.body.subtotal, 1_275_000);
     assert.equal(res.body.shippingFee, 0);
     assert.equal(res.body.customer.phone, '081234567890');
-    const product = await request(app).get('/api/products/kemeja-parang-slim-fit');
-    assert.equal(product.body.stock.L, 4);
-    const fetched = await request(app).get(`/api/orders/${res.body.id}`).expect(200);
+    const product = await request(app).get('/api/v1/products/BRK-021');
+    assert.equal(product.body.stock.M, 0);
+    const fetched = await request(app).get(`/api/v1/orders/${res.body.id}`).expect(200);
     assert.equal(fetched.body.total, res.body.total);
   });
 
   it('charges shipping under the free-shipping minimum and not for pickup', async () => {
     const app = appWith();
-    const one = {...validOrder, items: [{productId: 'kemeja-parang-slim-fit', size: 'M', quantity: 1}]};
-    const kirim = await request(app).post('/api/orders').send(one).expect(201);
+    const one = {...validOrder, items: [{productId: 'BRK-030', size: 'S', quantity: 1}]};
+    const kirim = await request(app).post('/api/v1/orders').send(one).expect(201);
     assert.equal(kirim.body.shippingFee, 25_000);
-    const ambil = await request(app).post('/api/orders').send({...one, shipping: 'ambil', address: '', city: ''}).expect(201);
+    const ambil = await request(app).post('/api/v1/orders').send({...one, items: [{productId: 'BRK-030', size: 'M', quantity: 1}], shipping: 'ambil', address: '', city: ''}).expect(201);
     assert.equal(ambil.body.shippingFee, 0);
     assert.equal(ambil.body.customer.address, null);
   });
 
   it('rejects an incomplete form with a message per field', async () => {
-    const res = await request(appWith()).post('/api/orders')
+    const res = await request(appWith()).post('/api/v1/orders')
       .send({name: '', phone: '12345', shipping: 'kirim', payment: 'kartu', items: []}).expect(400);
     const fields = res.body.details.map((d: {field: string}) => d.field).sort();
     assert.deepEqual(fields, ['address', 'city', 'items', 'name', 'payment', 'phone']);
@@ -94,67 +94,84 @@ describe('orders', () => {
   });
 
   it('answers 409 when the cart asks for more than the stock', async () => {
-    const res = await request(appWith()).post('/api/orders')
-      .send({...validOrder, items: [{productId: 'kebaya-kutubaru-sido-mukti', size: 'S', quantity: 1}, {productId: 'kebaya-kutubaru-sido-mukti', size: 'S', quantity: 1}]})
+    const res = await request(appWith()).post('/api/v1/orders')
+      .send({...validOrder, items: [{productId: 'BRK-021', size: 'S', quantity: 1}, {productId: 'BRK-021', size: 'S', quantity: 1}]})
       .expect(409);
-    assert.deepEqual(res.body.problems, [{productId: 'kebaya-kutubaru-sido-mukti', size: 'S', requested: 2, available: 1}]);
+    assert.deepEqual(res.body.problems, [{productId: 'BRK-021', size: 'S', requested: 2, available: 1}]);
   });
 
   it('answers 422 for a product that no longer exists', async () => {
-    const res = await request(appWith()).post('/api/orders')
+    const res = await request(appWith()).post('/api/v1/orders')
       .send({...validOrder, items: [{productId: 'sudah-dihapus', size: 'M', quantity: 1}]}).expect(422);
     assert.deepEqual(res.body.productIds, ['sudah-dihapus']);
   });
 
   it('answers 400 for broken JSON and 404 for an unknown order', async () => {
     const app = appWith();
-    const bad = await request(app).post('/api/orders').set('content-type', 'application/json').send('{"name":').expect(400);
+    const bad = await request(app).post('/api/v1/orders').set('content-type', 'application/json').send('{"name":').expect(400);
     assert.equal(bad.body.error, 'bad_json');
-    await request(app).get('/api/orders/BRK-00000000').expect(404);
+    await request(app).get('/api/v1/orders/BRK-00000000').expect(404);
   });
 });
 
 describe('chat', () => {
-  const ask = (app: ReturnType<typeof appWith>, body: object) => request(app).post('/api/chat').send(body);
+  const ask = (app: ReturnType<typeof appWith>, body: object) => request(app).post('/api/v1/chat').send(body);
 
   it('uses template answers when no AI service is set', async () => {
     const res = await ask(appWith(), {message: 'cari kemeja buat kondangan'}).expect(200);
     assert.equal(res.body.source, 'fallback');
     assert.equal(res.body.reason, 'not_configured');
     assert.ok(res.body.products.length > 0);
-    assert.ok(res.body.products.every((p: {category: string}) => p.category === 'men'));
+    assert.ok(res.body.products.every((p: {category: string}) => p.category === 'kemeja-pria'));
   });
 
   it('answers about the open product when productId is sent', async () => {
-    const res = await ask(appWith(), {message: 'bahannya apa?', productId: 'kemeja-parang-slim-fit'}).expect(200);
-    assert.match(res.body.text, /Katun primisima/);
+    const res = await ask(appWith(), {message: 'bahannya apa?', productId: 'BRK-005'}).expect(200);
+    assert.match(res.body.text, /Katun/);
   });
 
-  it('offers pre-order and alternatives for a sold-out product', async () => {
-    const res = await ask(appWith(), {message: 'stoknya ada?', productId: 'outer-pria-truntum-hitam'}).expect(200);
-    assert.match(res.body.text, /pre-order/);
+  it('offers alternatives for a sold-out product, and pre-order only where the dataset allows it', async () => {
+    const res = await ask(appWith(), {message: 'stoknya ada?', productId: 'BRK-007'}).expect(200);
+    assert.match(res.body.text, /belum bisa pre-order/);
     assert.ok(res.body.products.length > 0 && res.body.products.length <= 3);
+    const po = await ask(appWith(), {message: 'stoknya ada?', productId: 'BRK-027'}).expect(200);
+    assert.match(po.body.text, /bisa pre-order \(/);
   });
 
   it('passes the AI answer through and keeps only real product ids', async () => {
     let sent: unknown;
     const ai: AiClient = async body => {
       sent = body;
-      return {answer: 'Kemeja Parang harganya Rp 925.000.', intent: 'harga', product_ids: ['kemeja-parang-slim-fit', 'palsu'], follow_ups: ['Ukuran?']};
+      return {
+        reply: 'Kemeja ini harganya Rp 775.000.', intent: 'info_produk',
+        products: [{product_id: 'BRK-005'}, {product_id: 'palsu'}], quick_replies: ['Ukuran?'], slots: {},
+      };
     };
-    const res = await ask(appWith(ai), {message: 'harga kemeja parang', productId: 'kemeja-parang-slim-fit'}).expect(200);
+    const res = await ask(appWith(ai), {message: 'harga kemeja ini', productId: 'BRK-005'}).expect(200);
     assert.equal(res.body.source, 'ai');
-    assert.equal(res.body.intent, 'harga');
-    assert.deepEqual(res.body.products.map((p: {id: string}) => p.id), ['kemeja-parang-slim-fit']);
-    assert.deepEqual(sent, {message: 'harga kemeja parang', product_id: 'kemeja-parang-slim-fit', lang: 'id'});
+    assert.equal(res.body.intent, 'info_produk');
+    assert.deepEqual(res.body.products.map((p: {id: string}) => p.id), ['BRK-005']);
+    assert.deepEqual(res.body.followUps, ['Ukuran?']);
+    assert.deepEqual(sent, {text: 'harga kemeja ini', product_id: 'BRK-005', slots: {}, lang: 'id'});
+  });
+
+  it('sends the dialog slots back to the AI service and returns the new ones', async () => {
+    let sent: unknown;
+    const ai: AiClient = async body => {
+      sent = body.slots;
+      return {reply: 'Berapa budget maksimum Anda?', products: [], quick_replies: [], slots: {occasion: 'Formal', awaiting: 'budget_max'}};
+    };
+    const res = await ask(appWith(ai), {message: 'cari batik buat kondangan', slots: {awaiting: 'occasion'}}).expect(200);
+    assert.deepEqual(sent, {awaiting: 'occasion'});
+    assert.deepEqual(res.body.slots, {occasion: 'Formal', awaiting: 'budget_max'});
   });
 
   it('falls back when the AI makes up a price', async () => {
-    const ai: AiClient = async () => ({answer: 'Harganya cuma Rp 99.000 kok.'});
-    const res = await ask(appWith(ai), {message: 'harga kemeja parang', productId: 'kemeja-parang-slim-fit'}).expect(200);
+    const ai: AiClient = async () => ({reply: 'Harganya cuma Rp 99.000 kok.'});
+    const res = await ask(appWith(ai), {message: 'harga kemeja ini', productId: 'BRK-005'}).expect(200);
     assert.equal(res.body.source, 'fallback');
     assert.equal(res.body.reason, 'unverified');
-    assert.match(res.body.text, /Rp 925\.000/);
+    assert.match(res.body.text, /Rp 775\.000/);
   });
 
   it('falls back on timeout, on an error status, and when the service is down', async () => {
@@ -167,6 +184,18 @@ describe('chat', () => {
       assert.equal(res.body.reason, reason);
       assert.match(res.body.text, /ongkir/i);
     }
+  });
+
+  it('saves each question and answer, and still answers when saving fails', async () => {
+    const store = createMemoryStore();
+    const saved: unknown[] = [];
+    store.saveChat = async log => { saved.push(log); };
+    await request(createApp({store})).post('/api/v1/chat').send({message: 'bahannya apa?', productId: 'BRK-005'}).expect(200);
+    assert.equal(saved.length, 1);
+    assert.partialDeepStrictEqual(saved[0], {message: 'bahannya apa?', productId: 'BRK-005', lang: 'id', source: 'fallback', reason: 'not_configured'});
+
+    store.saveChat = async () => { throw new Error('db down'); };
+    await request(createApp({store})).post('/api/v1/chat').send({message: 'ongkir'}).expect(200);
   });
 
   it('rejects an empty or too long question', async () => {
@@ -186,7 +215,7 @@ describe('chat', () => {
 
 describe('health', () => {
   it('reports the store and AI setup', async () => {
-    const res = await request(appWith()).get('/api/health').expect(200);
+    const res = await request(appWith()).get('/api/v1/health').expect(200);
     assert.deepEqual(res.body, {status: 'ok', store: 'memory', database: 'not_used', ai: 'not_configured'});
   });
 });

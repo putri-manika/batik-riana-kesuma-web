@@ -1,11 +1,12 @@
 import {seedProducts, type Product} from '../../../shared/catalog';
 import {buildOrder} from './order';
-import type {Order, Store} from './types';
+import type {ChatLog, Order, Store} from './types';
 
 // In-memory store for local runs and tests. Data resets when the server restarts.
 export function createMemoryStore(seed: Product[] = seedProducts): Store {
   const products = new Map(seed.map(p => [p.id, structuredClone(p)]));
   const orders = new Map<string, Order>();
+  const chats: ChatLog[] = [];
   return {
     kind: 'memory',
     async listProducts() { return [...products.values()].map(p => structuredClone(p)); },
@@ -20,6 +21,7 @@ export function createMemoryStore(seed: Product[] = seedProducts): Store {
       return structuredClone(order);
     },
     async getOrder(id) { const o = orders.get(id); return o && structuredClone(o); },
+    async saveChat(log) { chats.push(structuredClone(log)); },
     async ping() { return true; },
     async close() {},
   };
