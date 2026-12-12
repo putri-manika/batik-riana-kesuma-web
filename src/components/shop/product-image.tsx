@@ -1,7 +1,6 @@
-import {useId} from 'react';
+import {useId, useState} from 'react';
+import {productPhoto} from '@/data/products';
 import {cn} from '@/lib/glaze/utils';
-
-export type ProductImageView = 'full' | 'motif' | 'fabric';
 
 type MotifKey = 'parang' | 'kawung' | 'truntum' | 'megamendung' | 'sido' | 'sekar' | 'lasem' | 'runway' | 'pengrajin' | 'sogan';
 
@@ -18,18 +17,6 @@ function resolveMotif(motif?: string): MotifKey {
   if (m.includes('pengrajin')) return 'pengrajin';
   return 'sogan';
 }
-
-const tileSizeByView: Record<ProductImageView, number> = {
-  full: 48,
-  motif: 72,
-  fabric: 24,
-};
-
-const strokeOpacityByView: Record<ProductImageView, number> = {
-  full: 0.48,
-  motif: 0.62,
-  fabric: 0.42,
-};
 
 function MotifPatternPaths({kind, size}: {kind: MotifKey; size: number}) {
   const h = size / 2;
@@ -116,55 +103,57 @@ function MotifPatternPaths({kind, size}: {kind: MotifKey; size: number}) {
   }
 }
 
+export function ProductImage({id, label, motif, className}: {id: string; label: string; motif?: string; className?: string}) {
+  const [failed, setFailed] = useState(false);
+  return <div className={cn('relative aspect-4/5 w-full overflow-hidden rounded-panel bg-field', className)}>
+    {failed
+      ? <MotifArt label={label} motif={motif}/>
+      : <img
+          src={productPhoto(id)}
+          alt={label}
+          width={720}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="size-full object-cover transition-transform duration-(--dur-slide) ease-out motion-safe:group-hover:scale-103"
+        />}
+  </div>;
+}
+
+// TODO-UPDATE-COMMENT: product photos arrived; this artwork now only shows when a product has no photo file
+// ---
 // Stand-in monochrome batik motif artwork until the client's product photos arrive.
-export function ProductImage({
-  label = 'Foto produk',
-  motif,
-  view = 'full',
-  className,
-}: {
-  label?: string;
-  motif?: string;
-  view?: ProductImageView;
-  className?: string;
-}) {
+function MotifArt({label, motif}: {label: string; motif?: string}) {
   const id = useId().replace(/:/g, '');
   const kind = resolveMotif(motif ?? label);
-  const size = tileSizeByView[view];
-  const opacity = strokeOpacityByView[view];
-
-  return <div
-    role="img"
-    aria-label={label}
-    className={cn('relative grid aspect-3/4 w-full place-items-center overflow-hidden rounded-panel bg-field text-text-3', className)}
-  >
+  return <div role="img" aria-label={label} className="relative grid size-full place-items-center text-text-3">
     <svg aria-hidden="true" className="absolute inset-0 size-full">
       <defs>
-        <pattern id={`motif-${id}`} width={size} height={size} patternUnits="userSpaceOnUse">
-          <g opacity={opacity}>
-            <MotifPatternPaths kind={kind} size={size}/>
+        <pattern id={`motif-${id}`} width="48" height="48" patternUnits="userSpaceOnUse">
+          <g opacity={0.48}>
+            <MotifPatternPaths kind={kind} size={48}/>
           </g>
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#motif-${id})`}/>
     </svg>
-    <span aria-hidden="true" className="relative z-(--z-raised) max-w-full rounded-tag bg-field px-2.5 py-1 text-center type-caption text-text-2">
-      {motif ? `Motif ${motif}` : label}
-    </span>
   </div>;
 }
 
-export function ProductThumb({motif}: {motif?: string}) {
-  const id = useId().replace(/:/g, '');
+export function ProductThumb({id, motif}: {id: string; motif?: string}) {
+  const svgId = useId().replace(/:/g, '');
+  const [failed, setFailed] = useState(false);
+  if (!failed) return <img src={productPhoto(id)} alt="" width={720} height={720} loading="lazy" decoding="async" onError={() => setFailed(true)} className="size-full object-cover"/>;
   const kind = resolveMotif(motif);
   return <svg aria-hidden="true" viewBox="0 0 32 32" className="size-full text-text-2">
     <defs>
-      <pattern id={`thumb-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
+      <pattern id={`thumb-${svgId}`} width="16" height="16" patternUnits="userSpaceOnUse">
         <g opacity={0.65}>
           <MotifPatternPaths kind={kind} size={16}/>
         </g>
       </pattern>
     </defs>
-    <rect width="32" height="32" fill={`url(#thumb-${id})`}/>
+    <rect width="32" height="32" fill={`url(#thumb-${svgId})`}/>
   </svg>;
 }

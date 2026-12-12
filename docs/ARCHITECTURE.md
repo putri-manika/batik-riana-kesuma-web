@@ -62,7 +62,7 @@ Each reply says where it came from, and the chat shows a short note under templa
 ## Limits of the prototype
 
 - No real payment, shipping, or stock sync with the shop. Orders are tests.
-- Product photos are placeholders: the dataset's photos wait for the client's permission (`image_license_status`).
+- Product photos (`public/images/products/BRK-xxx.webp`) and the runway photos (`public/images/campaign/`) come from the team Drive. The dataset still marks them `izin_diminta_via_dicoding`, so the client's permission is pending. A product without a photo file shows the motif artwork instead.
 - Stock in the dataset is simulated (`is_stock_dummy`) and recorded per product, so each listed size gets the product's stock.
 - The dataset has no ratings, discounts, descriptions or care notes per product, so the site shows none and uses the general care guide from the FAQ.
 - "Cek ukuran saya" uses the dataset's size chart (chest plus 4 cm ease, the AE team's assumption). Products in All size, kain, or "Request by PO" have no size check.

@@ -47,7 +47,7 @@ function ProductRows({items, onNavigate}: {items: Product[]; onNavigate: () => v
   };
   return <ItemGroup aria-label={t('chat.rowsAria')}>
     {items.map(p => <Item key={p.id}>
-      <ItemMedia variant="image"><ProductThumb motif={p.name}/></ItemMedia>
+      <ItemMedia variant="image"><ProductThumb id={p.id} motif={p.name}/></ItemMedia>
       <ItemContent>
         <ItemTitle><ItemLink {...link(`/produk/${p.id}`)} onClick={e => { link(`/produk/${p.id}`).onClick(e); onNavigate(); }}>{p.name}</ItemLink></ItemTitle>
         <ItemDescription>{t('chat.rowDesc', {price: formatRupiah(p.price), sizes: inStockSizes(p).join(', ') || t('chat.sizesNone')})}</ItemDescription>

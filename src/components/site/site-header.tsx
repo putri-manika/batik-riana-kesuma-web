@@ -71,7 +71,7 @@ export function SiteHeader() {
         </SheetContent>
       </Sheet>
 
-      <Link to="/" className="me-auto type-heading-sm text-text-1 whitespace-nowrap">{t('brand')}</Link>
+      <Link to="/" className="me-auto type-brand text-text-1 whitespace-nowrap">{t('brand')}</Link>
 
       <form role="search" onSubmit={submitSearch} className="hidden w-full max-w-sm md:block">
         <Input mode="search" size="sm" value={query} onValueChange={setQuery} placeholder={t('search.label')} aria-label={t('search.label')}/>

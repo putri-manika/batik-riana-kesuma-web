@@ -1,0 +1,12 @@
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/cormorant-garamond';
+
+.glaze {
+  --font-sans: "Jost Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond Variable", ui-serif, Georgia, serif;
+  --type-title: 500 clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem)/1.1 var(--font-display);
+  --type-heading: 500 clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem)/1.15 var(--font-display);
+  --tracking-heading: -0.005em;
+}
+
+@utility type-brand { font: 600 1.625rem/1.2 var(--font-display); letter-spacing: 0; }

@@ -101,11 +101,12 @@ for (const width of [390, 1280]) {
       await page.close();
     });
 
-    it('hides size check on one-size items and switches gallery views', async () => {
+    it('hides size check on one-size items and shows the product photo', async () => {
       const {page, errors} = await open(width, '/produk/BRK-015');
       assert.equal(await page.getByRole('button', {name: 'Cek ukuran saya'}).count(), 0);
-      await page.getByRole('radio', {name: 'Detail motif'}).click();
-      assert.ok(await page.getByRole('img', {name: /Detail motif Kain Batik Tulis Sarimbit/}).isVisible());
+      const photo = page.getByRole('img', {name: /Foto Kain Batik Tulis Sarimbit/});
+      await photo.waitFor();
+      assert.ok(await photo.evaluate(img => img.complete && img.naturalWidth > 0));
       assert.deepEqual(errors, []);
       await page.close();
     });

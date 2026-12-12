@@ -2,8 +2,10 @@
 
 Phone-friendly store prototype with an AI shopping assistant. Asah 2026 capstone, team A26-CS290.
 
+Live: https://batik-riana-kesuma.netlify.app
+
 - Web app: React 19, Vite, Tailwind 4, axios, and the [Glaze](https://design.how/systems/glaze) design system.
-- API (`server/`): Express 5, Joi, PostgreSQL on Neon. It serves the catalog, takes test orders, and passes chat questions to the AI team's FastAPI service, with template answers when that service fails.
+- API (`server/`): Express 5, Joi, PostgreSQL on Neon, running as a Netlify Function next to the web app. It serves the catalog, takes test orders, and passes chat questions to the AI team's FastAPI service, with template answers when that service fails.
 
 ## Run it locally
 
