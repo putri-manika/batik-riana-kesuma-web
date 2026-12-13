@@ -92,7 +92,7 @@ function ProductView({product}: {product: Product}) {
         id={product.id}
         label={t('shop.photoOf', {name: product.name})}
         motif={product.name}
-        className="self-start md:sticky md:top-20 md:col-span-7"
+        className="self-start md:sticky md:top-20 md:col-span-7 [view-transition-name:product-photo]"
       />
 
       <div className="flex flex-col gap-6 md:col-span-5">

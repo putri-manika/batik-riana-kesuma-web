@@ -1,3 +1,4 @@
+import {useMatch} from 'react-router';
 import type {Product} from '@/data/products';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
@@ -10,6 +11,7 @@ export function ProductCard({product}: {product: Product}) {
   const link = useNavLink();
   const {t} = useLocale();
   const labels = useLabels();
+  const onProductPage = useMatch('/produk/:id') !== null;
   return <article className="group relative flex w-full flex-col gap-3">
     <div className="relative">
       <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
@@ -18,7 +20,13 @@ export function ProductCard({product}: {product: Product}) {
     <div className="flex flex-col gap-1">
       <h3 className="line-clamp-2 type-body text-text-1">
         <a
-          {...link(`/produk/${product.id}`)}
+          {...link(`/produk/${product.id}`, onProductPage ? undefined : {
+            viewTransition: true,
+            before: e => {
+              const frame = e.currentTarget.closest('article')?.querySelector('img')?.parentElement;
+              if (frame) frame.style.viewTransitionName = 'product-photo';
+            },
+          })}
           data-control=""
           className='after:absolute after:inset-0 after:rounded-panel after:content-[""] hover:underline hover:decoration-1 hover:underline-offset-2'
         >{product.name}</a>

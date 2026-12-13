@@ -43,7 +43,7 @@ export function CheckoutPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [order, setOrder] = useState<Order | null>(null);
 
-  if (order) return <div className="mx-auto max-w-xl px-4 py-16">
+  if (order) return <div className="mx-auto max-w-xl px-4 py-16 transition-[opacity,translate] duration-(--dur-overlay) ease-out starting:opacity-0 motion-safe:starting:translate-y-2">
     <Card role="group" aria-labelledby="sukses">
       <CardHeader>
         <CardTitle id="sukses">{t('checkout.successTitle', {id: order.id})}</CardTitle>

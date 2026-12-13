@@ -5,12 +5,13 @@ import {useNavigate} from 'react-router';
 // without a full reload, while keeping cmd/ctrl-click for a new tab.
 export function useNavLink() {
   const navigate = useNavigate();
-  return (href: string) => ({
+  return (href: string, opts?: {viewTransition?: boolean; before?: (e: MouseEvent<HTMLAnchorElement>) => void}) => ({
     href,
     onClick: (e: MouseEvent<HTMLAnchorElement>) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      navigate(href);
+      opts?.before?.(e);
+      navigate(href, opts?.viewTransition ? {viewTransition: true} : undefined);
     },
   });
 }

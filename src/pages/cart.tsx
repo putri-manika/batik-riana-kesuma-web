@@ -7,6 +7,7 @@ import {Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemLink, It
 import {NumberInput} from '@/components/glaze/ui/number-input';
 import {OrderSummary} from '@/components/shop/order-summary';
 import {ProductThumb} from '@/components/shop/product-image';
+import type {Size} from '@/data/products';
 import {useCart} from '@/lib/cart';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
@@ -18,6 +19,17 @@ export function CartPage() {
   useDocumentTitle(t('nav.cart'));
   const {rows, setQuantity, remove} = useCart();
   const link = useNavLink();
+  const removeLine = (row: HTMLElement | null, productId: string, size: Size) => {
+    if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return remove(productId, size);
+    if ('leaving' in row.dataset) return;
+    let done = false;
+    const finish = () => { if (!done) { done = true; remove(productId, size); } };
+    row.style.height = `${row.offsetHeight}px`;
+    row.getBoundingClientRect();
+    row.dataset.leaving = '';
+    row.addEventListener('transitionend', e => { if (e.propertyName === 'height') finish(); });
+    setTimeout(finish, 400);
+  };
 
   if (!rows.length) return <div className="mx-auto max-w-xl px-4 py-16">
     <Empty>
@@ -40,7 +52,7 @@ export function CartPage() {
     <h1 className="type-title text-text-1">{t('nav.cart')}</h1>
     <div className="grid items-start gap-6 md:grid-cols-3">
       <ItemGroup aria-label={t('cart.itemsAria')} className="md:col-span-2">
-        {rows.map(r => <Item key={`${r.productId}-${r.size}`} className="flex-wrap">
+        {rows.map(r => <Item key={`${r.productId}-${r.size}`} className="flex-wrap overflow-hidden transition-[height,padding-block,opacity] duration-(--dur-state) ease-out data-leaving:h-0! data-leaving:py-0 data-leaving:opacity-0">
           <ItemMedia variant="image"><ProductThumb id={r.productId} motif={r.product.name}/></ItemMedia>
           <ItemContent className="min-w-44">
             <ItemTitle><ItemLink {...link(`/produk/${r.productId}`)}>{r.product.name}</ItemLink></ItemTitle>
@@ -52,7 +64,7 @@ export function CartPage() {
           </ItemContent>
           <ItemActions className="ms-auto">
             <NumberInput size="sm" className="w-28" value={r.quantity} min={1} max={r.product.stock[r.size] ?? 1} aria-label={t('cart.qtyAria', {name: r.product.name})} onValueChange={v => v && setQuantity(r.productId, r.size, v)}/>
-            <Button size="icon-sm" variant="ghost" aria-label={t('cart.removeAria', {name: r.product.name, size: r.size})} onClick={() => remove(r.productId, r.size)}>
+            <Button size="icon-sm" variant="ghost" aria-label={t('cart.removeAria', {name: r.product.name, size: r.size})} onClick={e => removeLine(e.currentTarget.closest<HTMLElement>('[data-slot="item"]'), r.productId, r.size)}>
               <Icon icon={TrashCan}/>
             </Button>
           </ItemActions>

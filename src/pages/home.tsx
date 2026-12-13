@@ -68,7 +68,7 @@ export function HomePage() {
           {categoryCovers.map(({category, cover}) => <li key={category}>
             <Link to={`/katalog?kategori=${category}`} className="group flex flex-col items-center gap-2 rounded-panel type-label text-text-1">
               <span className="size-20 overflow-hidden rounded-pill bg-field md:size-24">
-                <img src={productPhoto(cover.id)} alt="" width={720} height={720} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-(--dur-slide) ease-out motion-safe:group-hover:scale-105"/>
+                <img src={productPhoto(cover.id)} alt="" width={720} height={720} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 motion-safe:group-hover:scale-105"/>
               </span>
               {labels.category[category]}
             </Link>
@@ -98,7 +98,7 @@ export function HomePage() {
       <div className="glaze bg-page text-text-1">
         <div className={`${fullBleed} grid items-center gap-8 py-16 md:grid-cols-12 md:gap-16 md:py-20`}>
           <div className="grid grid-cols-2 gap-3 md:col-span-7">
-            {['runway-1', 'runway-2'].map((name, i) => <img key={name} src={`/images/campaign/${name}.webp`} alt={t('home.runwayPhoto')} width={720} height={1280} loading="lazy" decoding="async" className={`aspect-9/16 w-full rounded-panel object-cover ${i === 1 ? 'mt-10' : ''}`}/>)}
+            {['runway-1', 'runway-2'].map((name, i) => <img key={name} src={`/images/campaign/${name}.webp`} alt={t('home.runwayPhoto')} width={720} height={1280} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className={`aspect-9/16 w-full rounded-panel object-cover opacity-0 transition-opacity duration-(--dur-slide) ease-out data-loaded:opacity-100 ${i === 1 ? 'mt-10' : ''}`}/>)}
           </div>
           <div className="flex flex-col items-start gap-4 md:col-span-5">
             <h2 className="type-title text-text-1">{t('home.ifw')}</h2>
@@ -117,7 +117,7 @@ export function HomePage() {
     <section className="bg-shell">
       <div className={`${fullBleed} grid items-center gap-8 py-16 md:grid-cols-12 md:gap-16 md:py-20`}>
         <div className="grid grid-cols-2 gap-3 md:col-span-6">
-          {['spotlight-1', 'spotlight-2'].map((name, i) => <img key={name} src={`/images/campaign/${name}.webp`} alt={t('home.spotlightPhoto')} width={720} height={1280} loading="lazy" decoding="async" className={`aspect-9/16 w-full rounded-panel object-cover ${i === 1 ? 'mt-10' : ''}`}/>)}
+          {['spotlight-1', 'spotlight-2'].map((name, i) => <img key={name} src={`/images/campaign/${name}.webp`} alt={t('home.spotlightPhoto')} width={720} height={1280} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className={`aspect-9/16 w-full rounded-panel object-cover opacity-0 transition-opacity duration-(--dur-slide) ease-out data-loaded:opacity-100 ${i === 1 ? 'mt-10' : ''}`}/>)}
         </div>
         <div className="flex flex-col gap-4 md:col-span-6">
           <h2 className="type-title text-text-1">{t('home.mission')}</h2>

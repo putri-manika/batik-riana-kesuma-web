@@ -116,7 +116,8 @@ export function ProductImage({id, label, motif, className}: {id: string; label: 
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="size-full object-cover transition-transform duration-(--dur-slide) ease-out motion-safe:group-hover:scale-103"
+          onLoad={e => { e.currentTarget.dataset.loaded = ''; }}
+          className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 motion-safe:group-hover:scale-103"
         />}
   </div>;
 }
