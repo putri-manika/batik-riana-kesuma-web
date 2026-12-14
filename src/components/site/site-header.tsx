@@ -1,13 +1,13 @@
-import {useState, type FormEvent} from 'react';
+import {useState, type FormEvent, type MouseEvent} from 'react';
 import {Link, useLocation, useNavigate, useSearchParams} from 'react-router';
 import {Bag, Dark, Icon, Light, Menu, Search} from '@/components/glaze/icon';
 import {Badge} from '@/components/glaze/ui/badge';
 import {Button} from '@/components/glaze/ui/button';
 import {Input} from '@/components/glaze/ui/input';
-import {Item, ItemContent, ItemGroup, ItemLink, ItemTitle} from '@/components/glaze/ui/item';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
 import type {Category} from '@/data/products';
 import {useCart} from '@/lib/cart';
+import {cn} from '@/lib/glaze/utils';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useTheme} from '@/lib/theme';
@@ -29,12 +29,31 @@ export function SiteHeader() {
   const query = draft && draft.base === urlQuery ? draft.value : urlQuery;
   const setQuery = (value: string) => setDraft({base: urlQuery, value});
 
-  const menuLinks: {href: string; label: string}[] = [
+  const pageLinks = [
     {href: '/', label: t('nav.home')},
     {href: '/katalog', label: t('nav.all')},
-    ...(Object.keys(labels.category) as Category[]).map(c => ({href: `/katalog?kategori=${c}`, label: labels.category[c]})),
     {href: '/keranjang', label: t('nav.cart')},
   ];
+  const categoryLinks = (Object.keys(labels.category) as Category[]).map(c => ({href: `/katalog?kategori=${c}`, label: labels.category[c]}));
+  const menuLink = (href: string) => ({
+    ...link(href),
+    onClick: (e: MouseEvent<HTMLAnchorElement>) => { link(href).onClick(e); setMenuOpen(false); },
+    'aria-current': isActive(href) ? 'page' as const : undefined,
+  });
+
+  const settings = <>
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}
+    >
+      <Icon icon={theme === 'dark' ? Light : Dark} size={16}/>
+    </Button>
+    <Button variant="ghost" size="sm" onClick={toggleLocale} aria-label={t('lang.switch')}>
+      {locale === 'id' ? 'EN' : 'ID'}
+    </Button>
+  </>;
 
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -56,18 +75,32 @@ export function SiteHeader() {
         <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={t('nav.openMenu')}/>}>
           <Icon icon={Menu} size={16}/>
         </SheetTrigger>
-        <SheetContent side="start">
-          <SheetHeader>
+        <SheetContent side="start" data-theme="dark" className="glaze data-[side=left]:w-full">
+          <SheetHeader className="md:px-10 md:pt-8">
             <SheetTitle><BrandLogo variant="wordmark" className="h-8"/></SheetTitle>
           </SheetHeader>
-          <SheetBody>
-            <ItemGroup aria-label={t('nav.mainMenu')} variant="plain">
-              {menuLinks.map(l => <Item key={l.href} selected={isActive(l.href)}>
-                <ItemContent>
-                  <ItemTitle><ItemLink {...link(l.href)} onClick={e => { link(l.href).onClick(e); setMenuOpen(false); }}>{l.label}</ItemLink></ItemTitle>
-                </ItemContent>
-              </Item>)}
-            </ItemGroup>
+          <SheetBody className="justify-between gap-12 pb-8 md:px-10">
+            <nav aria-label={t('nav.mainMenu')} className="pt-6 md:pt-16">
+              <ul className="border-t border-line">
+                {pageLinks.map(l => <li key={l.href} className="border-b border-line">
+                  <a
+                    {...menuLink(l.href)}
+                    className={cn('block py-3 md:py-4 type-menu text-text-2 transition-colors duration-(--dur-state) ease-out hover:text-text-1', isActive(l.href) && 'text-text-1 italic')}
+                  >{l.label}</a>
+                </li>)}
+              </ul>
+            </nav>
+            <div className="flex flex-wrap items-center justify-between gap-6">
+              <ul aria-label={t('nav.categories')} className="flex flex-wrap gap-x-6 gap-y-3">
+                {categoryLinks.map(l => <li key={l.href}>
+                  <a
+                    {...menuLink(l.href)}
+                    className={cn('type-label text-text-2 transition-colors duration-(--dur-state) ease-out hover:text-text-1', isActive(l.href) && 'text-text-1 underline underline-offset-4')}
+                  >{l.label}</a>
+                </li>)}
+              </ul>
+              <div className="flex items-center gap-2 md:hidden">{settings}</div>
+            </div>
           </SheetBody>
         </SheetContent>
       </Sheet>
@@ -82,18 +115,7 @@ export function SiteHeader() {
         <Icon icon={Search} size={16}/>
       </Button>
 
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={toggleTheme}
-        aria-label={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}
-      >
-        <Icon icon={theme === 'dark' ? Light : Dark} size={16}/>
-      </Button>
-
-      <Button variant="ghost" size="sm" onClick={toggleLocale} aria-label={t('lang.switch')}>
-        {locale === 'id' ? 'EN' : 'ID'}
-      </Button>
+      <div className="hidden items-center gap-2 md:flex">{settings}</div>
 
       <Button render={<Link to="/keranjang"/>} nativeButton={false} variant="ghost" size="sm" aria-label={t('nav.cartAria', {count})}>
         <Icon icon={Bag} size={16}/>

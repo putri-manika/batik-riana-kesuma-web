@@ -6,8 +6,10 @@ import {shippingFor} from '@shared/pricing';
 import type {Locale} from '@/lib/i18n/locale';
 
 // Express + Joi API (server/). In development Vite forwards /api to port 3000.
+// TODO-UPDATE-COMMENT: the API base path is now /api/v1
+// ---
 // For a deployed site set VITE_API_URL, e.g. https://brk-api.onrender.com/api.
-export const api = axios.create({baseURL: import.meta.env.VITE_API_URL ?? '/api', timeout: 12_000});
+export const api = axios.create({baseURL: import.meta.env.VITE_API_URL ?? '/api/v1', timeout: 12_000});
 
 export type CheckoutPayload = {
   name: string;
@@ -86,11 +88,12 @@ export type ChatReply = {
   // 'offline': the API itself was down, so the browser answered from the catalog.
   source: 'ai' | 'fallback' | 'offline';
   reason?: string;
+  slots?: Record<string, unknown>;
 };
 
-export async function askAssistant(message: string, opts: {productId?: string; products: Product[]; lang: Locale}): Promise<ChatReply> {
+export async function askAssistant(message: string, opts: {productId?: string; slots: Record<string, unknown>; products: Product[]; lang: Locale}): Promise<ChatReply> {
   try {
-    const res = await api.post<ChatReply>('/chat', {message, lang: opts.lang, ...(opts.productId ? {productId: opts.productId} : {})});    return res.data;
+    const res = await api.post<ChatReply>('/chat', {message, lang: opts.lang, slots: opts.slots, ...(opts.productId ? {productId: opts.productId} : {})});    return res.data;
   } catch (err) {
     if (!unreachable(err)) throw toApiError(err);
     const product = opts.productId ? opts.products.find(p => p.id === opts.productId) : undefined;

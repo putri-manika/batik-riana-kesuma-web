@@ -1,20 +1,18 @@
-import type {Size} from '../../shared/catalog';
+import chart from '../../shared/data/size_chart.json';
+import type {SizeChart} from '../../shared/catalog';
 
 export type Fit = 'pas' | 'longgar';
 
-// Guess: a simple body-size chart until the client sends the real one per product.
-const chart: {size: Size; maxHeight: number; maxWeight: number}[] = [
-  {size: 'S', maxHeight: 158, maxWeight: 50},
-  {size: 'M', maxHeight: 165, maxWeight: 60},
-  {size: 'L', maxHeight: 172, maxWeight: 70},
-  {size: 'XL', maxHeight: 180, maxWeight: 82},
-  {size: 'XXL', maxHeight: 999, maxWeight: 999},
-];
+const EASE_CM = 4;
 
-export function recommendSize(heightCm: number, weightKg: number, fit: Fit): Size {
-  const byHeight = chart.findIndex(r => heightCm <= r.maxHeight);
-  const byWeight = chart.findIndex(r => weightKg <= r.maxWeight);
-  let index = Math.max(byHeight, byWeight);
-  if (fit === 'longgar') index = Math.min(index + 1, chart.length - 1);
-  return chart[index].size;
+const charts: Record<SizeChart, {size: string; chest: number}[]> = {
+  women: chart.women_standard.map(r => ({size: r.catalog_size_key, chest: r.chest_cm})),
+  men: chart.men_standard.map(r => ({size: r.catalog_size_key, chest: r.chest_cm})),
+};
+
+export function recommendSize(chestCm: number, sizeChart: SizeChart, fit: Fit): string | null {
+  const rows = charts[sizeChart];
+  const index = rows.findIndex(r => r.chest >= chestCm + EASE_CM);
+  if (index === -1) return null;
+  return rows[fit === 'longgar' ? Math.min(index + 1, rows.length - 1) : index].size;
 }

@@ -1,0 +1,284 @@
+{
+  "women_standard": [
+    {
+      "size_id": "W-XS",
+      "gender": "Perempuan",
+      "size_type": "standard",
+      "size_label": "XS",
+      "catalog_size_key": "XS",
+      "size_order": 1,
+      "chest_cm": 92.0,
+      "waist_cm": 90.0,
+      "hip_cm": 104.0,
+      "length_min_cm": 63.0,
+      "length_max_cm": 63.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "armpit_cm"
+      ],
+      "notes": "Lingkar ketiak 16–26 cm diduga setengah lingkar; jangan dipakai sebelum dikonfirmasi UMKM."
+    },
+    {
+      "size_id": "W-S",
+      "gender": "Perempuan",
+      "size_type": "standard",
+      "size_label": "S",
+      "catalog_size_key": "S",
+      "size_order": 2,
+      "chest_cm": 96.0,
+      "waist_cm": 92.0,
+      "hip_cm": 106.0,
+      "length_min_cm": 65.0,
+      "length_max_cm": 65.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "armpit_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "W-M",
+      "gender": "Perempuan",
+      "size_type": "standard",
+      "size_label": "M",
+      "catalog_size_key": "M",
+      "size_order": 3,
+      "chest_cm": 100.0,
+      "waist_cm": 94.0,
+      "hip_cm": 108.0,
+      "length_min_cm": 67.0,
+      "length_max_cm": 67.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "armpit_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "W-L",
+      "gender": "Perempuan",
+      "size_type": "standard",
+      "size_label": "L",
+      "catalog_size_key": "L",
+      "size_order": 4,
+      "chest_cm": 104.0,
+      "waist_cm": 96.0,
+      "hip_cm": 110.0,
+      "length_min_cm": 69.0,
+      "length_max_cm": 69.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "armpit_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "W-XL",
+      "gender": "Perempuan",
+      "size_type": "standard",
+      "size_label": "XL",
+      "catalog_size_key": "XL",
+      "size_order": 5,
+      "chest_cm": 108.0,
+      "waist_cm": 98.0,
+      "hip_cm": 112.0,
+      "length_min_cm": 71.0,
+      "length_max_cm": 71.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "armpit_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "W-3L",
+      "gender": "Perempuan",
+      "size_type": "standard",
+      "size_label": "3L",
+      "catalog_size_key": "3L",
+      "size_order": 6,
+      "chest_cm": 112.0,
+      "waist_cm": 100.0,
+      "hip_cm": 114.0,
+      "length_min_cm": 73.0,
+      "length_max_cm": 73.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "armpit_cm"
+      ],
+      "notes": null
+    }
+  ],
+  "women_all_size_armhole": [
+    {
+      "size_id": "W-ALL-ARMHOLE",
+      "gender": "Perempuan",
+      "size_type": "all_size",
+      "size_label": "All Size (Kerung Lengan)",
+      "catalog_size_key": "All Size",
+      "size_order": 7,
+      "chest_cm": 120.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 70.0,
+      "length_max_cm": 77.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [],
+      "notes": "Model All Size berlengan kerung (armhole)."
+    }
+  ],
+  "women_all_size_armsleeves": [
+    {
+      "size_id": "W-ALL-ARMSLEEVES",
+      "gender": "Perempuan",
+      "size_type": "all_size",
+      "size_label": "All Size (Tangan Langsung)",
+      "catalog_size_key": "All Size",
+      "size_order": 8,
+      "chest_cm": 130.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 70.0,
+      "length_max_cm": 77.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [],
+      "notes": "Model All Size berlengan langsung (arm sleeves); panjang tangan 52 cm diukur dari bahu."
+    }
+  ],
+  "men_standard": [
+    {
+      "size_id": "M-S",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "S",
+      "catalog_size_key": "S",
+      "size_order": 1,
+      "chest_cm": 108.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 65.0,
+      "length_max_cm": 65.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm"
+      ],
+      "notes": "Tabel asli memberi kode C untuk lebar bahu dan panjang tangan panjang sekaligus; konfirmasi ke UMKM."
+    },
+    {
+      "size_id": "M-M",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "M",
+      "catalog_size_key": "M",
+      "size_order": 2,
+      "chest_cm": 112.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 70.0,
+      "length_max_cm": 70.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "M-L",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "L",
+      "catalog_size_key": "L",
+      "size_order": 3,
+      "chest_cm": 116.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 72.0,
+      "length_max_cm": 72.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "M-XL",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "XL",
+      "catalog_size_key": "XL",
+      "size_order": 4,
+      "chest_cm": 120.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 74.0,
+      "length_max_cm": 74.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "M-3L",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "3L",
+      "catalog_size_key": "3L",
+      "size_order": 5,
+      "chest_cm": 124.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 76.0,
+      "length_max_cm": 76.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "M-4L",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "4L",
+      "catalog_size_key": "4L",
+      "size_order": 6,
+      "chest_cm": 128.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 78.0,
+      "length_max_cm": 78.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm"
+      ],
+      "notes": null
+    },
+    {
+      "size_id": "M-5L",
+      "gender": "Laki-laki",
+      "size_type": "standard",
+      "size_label": "5L",
+      "catalog_size_key": "5L",
+      "size_order": 7,
+      "chest_cm": 130.0,
+      "waist_cm": null,
+      "hip_cm": null,
+      "length_min_cm": 80.0,
+      "length_max_cm": 80.0,
+      "measurement_basis": "pakaian_jadi",
+      "needs_confirmation": [
+        "shoulder_width_cm",
+        "sleeve_long_cm",
+        "chest_cm"
+      ],
+      "notes": "Lingkar dada 5L hanya naik 2 cm dari 4L (ukuran lain naik 4 cm); konfirmasi ke UMKM."
+    }
+  ]
+}

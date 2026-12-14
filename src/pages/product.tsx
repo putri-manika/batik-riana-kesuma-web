@@ -13,14 +13,12 @@ import {toast} from '@/components/glaze/ui/toast';
 import {Price} from '@/components/shop/price';
 import {ProductBadges} from '@/components/shop/product-badges';
 import {ProductGrid} from '@/components/shop/product-card';
-import {ProductImage, type ProductImageView} from '@/components/shop/product-image';
-import {Rating} from '@/components/shop/rating';
+import {ProductImage} from '@/components/shop/product-image';
 import {SizeCheckDialog} from '@/components/shop/size-check-dialog';
 import {inStockSizes, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
-import type {MessageKey} from '@/lib/i18n/messages';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useDocumentTitle} from '@/lib/use-title';
 import {NotFoundPage} from './not-found';
@@ -30,12 +28,6 @@ const services = [
   {icon: Store, text: 'product.service2'},
   {icon: Retry, text: 'product.service3'},
 ] as const;
-
-const viewKeys: Record<ProductImageView, MessageKey> = {
-  full: 'product.viewFull',
-  motif: 'product.viewMotif',
-  fabric: 'product.viewFabric',
-};
 
 export function ProductPage() {
   const {id = ''} = useParams();
@@ -55,10 +47,10 @@ function ProductView({product}: {product: Product}) {
   const available = inStockSizes(product);
   const soldOut = totalStock(product) === 0;
   const isOneSize = sizes.length === 1 && sizes[0] === 'All size';
+  const sizeChart = isOneSize ? undefined : product.sizeChart;
   const [size, setSize] = useState<Size | null>(available.length === 1 ? available[0] : null);
   const [sizeError, setSizeError] = useState(false);
   const [quantity, setQuantity] = useState<number | null>(1);
-  const [view, setView] = useState<ProductImageView>('full');
   const stock = size ? product.stock[size] ?? 0 : 0;
   const related = useCatalog().similarTo(product);
   const colours = product.colours.map(c => labels.colour[c] ?? c).join(', ');
@@ -95,48 +87,32 @@ function ProductView({product}: {product: Product}) {
       </BreadcrumbList>
     </Breadcrumb>
 
-    <div className="grid gap-8 md:grid-cols-2">
-      <div className="flex flex-col gap-3">
-        <ProductImage
-          label={`${t(viewKeys[view])} ${product.name}`}
-          motif={product.motif}
-          view={view}
-          className="aspect-4/3 md:aspect-3/4"
-        />
-        <SegmentedControl
-          size="sm"
-          fill
-          value={view}
-          onValueChange={v => setView(v as ProductImageView)}
-          aria-label={t('product.viewAria')}
-        >
-          <SegmentedControlItem value="full">{t('product.viewFull')}</SegmentedControlItem>
-          <SegmentedControlItem value="motif">{t('product.viewMotif')}</SegmentedControlItem>
-          <SegmentedControlItem value="fabric">{t('product.viewFabric')}</SegmentedControlItem>
-        </SegmentedControl>
-      </div>
+    <div className="grid gap-8 md:grid-cols-12 md:gap-14">
+      <ProductImage
+        id={product.id}
+        label={t('shop.photoOf', {name: product.name})}
+        motif={product.name}
+        className="self-start md:sticky md:top-20 md:col-span-7 [view-transition-name:product-photo]"
+      />
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6 md:col-span-5">
         <div className="flex flex-col gap-2">
           <ProductBadges product={product}/>
           <h1 className="type-title text-text-1">{product.name}</h1>
-          <p className="type-body-sm text-text-2">{t('product.subtitle', {technique: labels.technique[product.technique], motif: product.motif, origin: product.origin})}</p>
-          <Rating rating={product.rating} reviews={product.reviews}/>
-          <Price price={product.price} originalPrice={product.originalPrice} size="lg"/>
-          <p className="max-w-measure type-body text-text-2">{product.description}</p>
+          <Price price={product.price} size="lg"/>
         </div>
 
         <p className="type-body-sm text-text-2">{t('product.colour')}: <span className="text-text-1">{colours}</span></p>
 
         {soldOut
           ? <Alert status="warn">
-              <AlertTitle>{t('product.soldOutTitle')}</AlertTitle>
-              <AlertDescription>{t('product.preorderInfo', {days: t('preorder.days'), deposit: t('preorder.deposit')})}</AlertDescription>
+              <AlertTitle>{product.preorder ? t('product.preorderTitle') : t('product.soldOutTitle')}</AlertTitle>
+              <AlertDescription>{product.preorder ? t('product.preorderInfo', {days: t('preorder.days'), deposit: t('preorder.deposit')}) : t('product.soldOutInfo')}</AlertDescription>
             </Alert>
           : <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <p id="size-label" className="type-label text-text-1">{t('product.size')}</p>
-                {!isOneSize && <SizeCheckDialog product={product} onPick={pickSize}/>}
+                {sizeChart && <SizeCheckDialog product={product} sizeChart={sizeChart} onPick={pickSize}/>}
               </div>
               <SegmentedControl value={size ?? ''} onValueChange={v => pickSize(v as Size)} aria-labelledby="size-label">
                 {sizes.map(s => <SegmentedControlItem key={s} value={s} disabled={(product.stock[s] ?? 0) === 0} aria-label={(product.stock[s] ?? 0) === 0 ? t('product.sizeSoldOut', {size: s}) : s}>{s}</SegmentedControlItem>)}
@@ -147,8 +123,8 @@ function ProductView({product}: {product: Product}) {
 
         {soldOut
           ? <div className="flex flex-wrap gap-2">
-              <Button onClick={() => toast.success(t('product.preorderToast'), {description: t('product.preorderToastNote')})}>{t('product.preorder')}</Button>
-              <Button variant="secondary" onClick={() => toast.success(t('product.notifyToast'))}>{t('product.notify')}</Button>
+              {product.preorder && <Button onClick={() => toast.success(t('product.preorderToast'), {description: t('product.preorderToastNote')})}>{t('product.preorder')}</Button>}
+              <Button variant={product.preorder ? 'secondary' : 'primary'} onClick={() => toast.success(t('product.notifyToast'))}>{t('product.notify')}</Button>
             </div>
           : <div className="flex flex-wrap items-end gap-2">
               <Field className="w-32">
@@ -158,7 +134,7 @@ function ProductView({product}: {product: Product}) {
               <Button size="lg" className="flex-1" onClick={addToCart}>{t('product.addToCart')}</Button>
             </div>}
 
-        <ul aria-label={t('product.servicesAria')} className="flex flex-col gap-2">
+        <ul aria-label={t('product.servicesAria')} className="flex flex-col gap-3 rounded-panel bg-shell p-4">
           {services.map(s => <li key={s.text} className="flex items-center gap-2 type-body-sm text-text-2"><Icon icon={s.icon} size={16}/>{t(s.text)}</li>)}
         </ul>
 
@@ -167,9 +143,7 @@ function ProductView({product}: {product: Product}) {
             <CollapsibleTrigger>{t('product.details')}</CollapsibleTrigger>
             <CollapsibleContent>
               <DataList>
-                <DataListItem><DataListLabel>{t('product.technique')}</DataListLabel><DataListValue>{labels.technique[product.technique]}</DataListValue></DataListItem>
-                <DataListItem><DataListLabel>{t('product.motif')}</DataListLabel><DataListValue>{product.motif}</DataListValue></DataListItem>
-                <DataListItem><DataListLabel>{t('product.origin')}</DataListLabel><DataListValue>{product.origin}</DataListValue></DataListItem>
+                {product.technique && <DataListItem><DataListLabel>{t('product.technique')}</DataListLabel><DataListValue>{labels.technique[product.technique]}</DataListValue></DataListItem>}
                 <DataListItem><DataListLabel>{t('product.colour')}</DataListLabel><DataListValue>{colours}</DataListValue></DataListItem>
                 <DataListItem><DataListLabel>{t('product.suitableFor')}</DataListLabel><DataListValue>{product.occasions.map(o => labels.occasion[o]).join(', ')}</DataListValue></DataListItem>
               </DataList>
@@ -177,7 +151,7 @@ function ProductView({product}: {product: Product}) {
           </Collapsible>
           <Collapsible value="bahan">
             <CollapsibleTrigger>{t('product.materialCare')}</CollapsibleTrigger>
-            <CollapsibleContent><p className="type-body-sm text-text-2">{product.material} {product.care}</p></CollapsibleContent>
+            <CollapsibleContent><p className="type-body-sm text-text-2">{product.material ? `${product.material}.` : t('product.materialUnknown')} {t('product.careGuide')}</p></CollapsibleContent>
           </Collapsible>
           <Collapsible value="kirim">
             <CollapsibleTrigger>{t('product.shipping')}</CollapsibleTrigger>

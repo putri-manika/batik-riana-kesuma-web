@@ -5,20 +5,24 @@ export type ChatResult = {
   text: string;
   products: Product[];
   followUps: string[];
+  slots: Record<string, unknown>;
   source: 'ai' | 'fallback';
   // Why the template answered: the service is not set, timed out, failed, or gave a number we could not check.
   reason?: 'not_configured' | 'timeout' | 'unreachable' | 'error' | 'unverified';
   intent?: string;
 };
 
-export type AiClient = (body: {message: string; product_id?: string; lang: string}, signal: AbortSignal) => Promise<unknown>;
+export type AiRequest = {text: string; product_id?: string; slots: Record<string, unknown>; lang: string};
+export type AiClient = (body: AiRequest, signal: AbortSignal) => Promise<unknown>;
 
+// TODO-UPDATE-COMMENT: the client now follows the AE contract, POST /api/v1/chat with {text, product_id, slots, lang} answering {reply, intent, products, quick_replies, slots}
+// ---
 // Calls the FastAPI service (intent classifier + LLM) at AI_SERVICE_URL/chat.
 // Expected answer (to confirm with the AE team's contract):
 //   {answer: string, intent?: string, product_ids?: string[], follow_ups?: string[]}
 export function httpAiClient(baseUrl: string): AiClient {
   return async (body, signal) => {
-    const res = await fetch(`${baseUrl.replace(/\/$/, '')}/chat`, {
+    const res = await fetch(`${baseUrl.replace(/\/$/, '')}/api/v1/chat`, {
       method: 'POST',
       headers: {'content-type': 'application/json'},
       body: JSON.stringify(body),
@@ -29,10 +33,13 @@ export function httpAiClient(baseUrl: string): AiClient {
   };
 }
 
-type AiAnswer = {answer?: unknown; text?: unknown; intent?: unknown; product_ids?: unknown; follow_ups?: unknown};
+type AiAnswer = {reply?: unknown; intent?: unknown; products?: unknown; quick_replies?: unknown; slots?: unknown};
+
+const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
 export async function chat(opts: {
   message: string;
+  slots: Record<string, unknown>;
   product?: Product;
   products: Product[];
   lang: string;
@@ -44,7 +51,7 @@ export async function chat(opts: {
 
   const fallback = (reason: ChatResult['reason']): ChatResult => {
     const a = answerFromCatalog(message, products, product);
-    return {text: a.text, products: a.productIds.flatMap(id => byId.get(id) ?? []), followUps: a.followUps, source: 'fallback', reason};
+    return {text: a.text, products: a.productIds.flatMap(id => byId.get(id) ?? []), followUps: a.followUps, slots: {}, source: 'fallback', reason};
   };
 
   if (!client) return fallback('not_configured');
@@ -52,17 +59,18 @@ export async function chat(opts: {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
   try {
-    const raw = await client({message, ...(product ? {product_id: product.id} : {}), lang: opts.lang}, controller.signal) as AiAnswer;
-    const text = typeof raw?.answer === 'string' ? raw.answer : typeof raw?.text === 'string' ? raw.text : '';
+    const raw = await client({text: message, ...(product ? {product_id: product.id} : {}), slots: opts.slots, lang: opts.lang}, controller.signal) as AiAnswer;
+    const text = typeof raw?.reply === 'string' ? raw.reply : '';
     if (!text.trim()) return fallback('error');
     // Number check: a price the catalog does not have means the model made it up.
     if (!pricesAreReal(text, products, message)) return fallback('unverified');
-    const ids = Array.isArray(raw.product_ids) ? raw.product_ids.filter((x): x is string => typeof x === 'string') : [];
-    const followUps = Array.isArray(raw.follow_ups) ? raw.follow_ups.filter((x): x is string => typeof x === 'string').slice(0, 4) : [];
+    const ids = Array.isArray(raw.products) ? raw.products.flatMap(p => isRecord(p) && typeof p.product_id === 'string' ? [p.product_id] : []) : [];
+    const followUps = Array.isArray(raw.quick_replies) ? raw.quick_replies.filter((x): x is string => typeof x === 'string').slice(0, 4) : [];
     return {
       text,
       products: ids.flatMap(id => byId.get(id) ?? []).slice(0, 3),
       followUps,
+      slots: isRecord(raw.slots) ? raw.slots : {},
       source: 'ai',
       ...(typeof raw.intent === 'string' ? {intent: raw.intent} : {}),
     };

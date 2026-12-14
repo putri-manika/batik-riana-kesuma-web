@@ -1,4 +1,4 @@
-import {categoryLabels, inStockSizes, occasionLabels, similarProducts, totalStock, type Category, type Occasion, type Product} from './catalog';
+import {categoryLabels, inStockSizes, occasionLabels, similarProducts, techniqueLabels, totalStock, type Category, type Occasion, type Product} from './catalog';
 import {formatRupiah} from './format';
 import {FREE_SHIPPING_MIN, PREORDER, SHIPPING_FEE} from './pricing';
 
@@ -23,18 +23,18 @@ export const faq: {id: string; keys: RegExp; answer: string}[] = [
 ];
 
 const categoryWords: [RegExp, Category][] = [
-  [/kemeja|pria|cowok|laki/, 'men'],
-  [/dress|wanita|cewek|perempuan|blouse/, 'women'],
-  [/kebaya|kain|jarik/, 'kebaya-kain'],
-  [/selendang|shawl|syal/, 'shawl'],
-  [/tunik|muslim|pashmina|hijab/, 'muslim'],
+  [/kemeja.*(wanita|cewek|perempuan)|(wanita|cewek|perempuan).*kemeja/, 'kemeja-wanita'],
+  [/kemeja|pria|cowok|laki/, 'kemeja-pria'],
+  [/dress|tunik|kaftan|gaun/, 'dress'],
+  [/outer|blazer|kimono/, 'outer'],
+  [/blouse|blus/, 'blouse'],
+  [/kain batik|kain panjang|jarik|sarimbit/, 'kain'],
 ];
 
 const occasionWords: [RegExp, Occasion][] = [
-  [/kondangan|nikah|pesta|resepsi/, 'kondangan'],
-  [/kerja|kantor|meeting/, 'kerja'],
-  [/santai|jalan|liburan/, 'santai'],
-  [/hadiah|kado|oleh/, 'hadiah'],
+  [/semi.?formal|kerja|kantor|meeting/, 'semi-formal'],
+  [/formal|kondangan|nikah|pesta|resepsi|lamaran|akad/, 'formal'],
+  [/kasual|casual|santai|jalan|sehari/, 'kasual'],
 ];
 
 export function parseBudget(text: string): number | null {
@@ -47,7 +47,9 @@ export function parseBudget(text: string): number | null {
   return n >= 1000 ? n : null;
 }
 
-export const defaultFollowUps = ['Cari kemeja buat kondangan', 'Hadiah di bawah 500 ribu', 'Bedanya batik tulis dan cap'];
+export const defaultFollowUps = ['Cari kemeja buat kondangan', 'Batik di bawah 1 juta', 'Bedanya batik tulis dan cap'];
+
+export const careGuide = 'Cuci manual atau dry clean dengan lerak, rendam terpisah, jangan diperas, dan jemur tanpa sinar matahari langsung.';
 
 // Answers about the product the shopper has open, when the question is about it.
 function answerAboutProduct(text: string, product: Product, all: Product[]): AssistantAnswer | null {
@@ -59,13 +61,14 @@ function answerAboutProduct(text: string, product: Product, all: Product[]): Ass
   if (soldOut && /stok|ada|ukuran|size|beli|pesan|habis|pre.?order|tersedia/.test(text)) {
     const alt = alternatives();
     return {
-      text: `${product.name} sedang habis. Kamu bisa pre-order (${PREORDER.days}, ${PREORDER.deposit}), atau lihat ${alt.length} pilihan serupa yang masih ada stoknya.`,
+      text: product.preorder
+        ? `${product.name} belum ada stok siap kirim. Kamu bisa pre-order (${PREORDER.days}, ${PREORDER.deposit}), atau lihat ${alt.length} pilihan serupa yang masih ada stoknya.`
+        : `${product.name} sedang habis dan belum bisa pre-order. Ini ${alt.length} pilihan serupa yang masih ada stoknya.`,
       productIds: alt.map(p => p.id), followUps,
     };
   }
   if (/harga|berapa|price|diskon|mahal/.test(text)) {
-    const off = product.originalPrice ? ` dari ${formatRupiah(product.originalPrice)}` : '';
-    return {text: `Harga ${product.name} ${formatRupiah(product.price)}${off}.`, productIds: [], followUps};
+    return {text: `Harga ${product.name} ${formatRupiah(product.price)}.`, productIds: [], followUps};
   }
   if (/stok|ukuran|size|tersedia|ada/.test(text)) {
     const list = sizes.map(s => `${s} (${product.stock[s]})`).join(', ');
@@ -75,16 +78,22 @@ function answerAboutProduct(text: string, product: Product, all: Product[]): Ass
     };
   }
   if (/bahan|material|kain|adem|tebal/.test(text)) {
-    return {text: `Bahan ${product.name}: ${product.material}`, productIds: [], followUps};
+    return {
+      text: product.material ? `Bahan ${product.name}: ${product.material}.` : `Bahan ${product.name} belum tercatat di katalog. Admin bisa bantu memastikan.`,
+      productIds: [], followUps,
+    };
   }
   if (/rawat|cuci|perawatan|setrika|care/.test(text)) {
-    return {text: `Cara merawat ${product.name}: ${product.care}`, productIds: [], followUps};
+    return {text: `Cara merawat batik: ${careGuide}`, productIds: [], followUps};
   }
   if (/warna|colou?r/.test(text)) {
     return {text: `${product.name} tersedia dalam warna ${product.colours.join(' dan ').toLowerCase()}.`, productIds: [], followUps};
   }
-  if (/motif|asal|teknik/.test(text)) {
-    return {text: `${product.name} memakai motif ${product.motif} dari ${product.origin}.`, productIds: [], followUps};
+  if (/motif|teknik|tulis|cap/.test(text)) {
+    return {
+      text: product.technique ? `${product.name} dibuat dengan teknik ${techniqueLabels[product.technique].toLowerCase()}.` : `Teknik dan motif ${product.name} belum tercatat di katalog.`,
+      productIds: [], followUps,
+    };
   }
   return null;
 }
@@ -104,7 +113,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
 
   if (/ukuran|size|muat/.test(text) && !/tukar|retur/.test(text) && !category && !occasion) {
     return {
-      text: 'Buka halaman produknya lalu tekan "Cek ukuran saya". Isi tinggi dan berat badan, aku sarankan ukuran yang pas dan cek stoknya.',
+      text: 'Buka halaman produknya lalu tekan "Cek ukuran saya". Isi lingkar dada, aku sarankan ukuran dari size chart dan cek stoknya.',
       productIds: [], followUps: ['Cari kemeja buat kondangan', 'Kebijakan tukar ukuran'],
     };
   }
@@ -114,8 +123,8 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
   }
 
   if (/semua koleksi|lihat koleksi|rekomendasi|terlaris/.test(text) && !category && !occasion && budget === null) {
-    const top = all.filter(p => totalStock(p) > 0).sort((a, b) => b.rating - a.rating).slice(0, 3);
-    return {text: 'Ini tiga koleksi dengan rating tertinggi yang masih ada stoknya.', productIds: top.map(p => p.id), followUps: defaultFollowUps};
+    const top = all.filter(p => totalStock(p) > 0).slice(0, 3);
+    return {text: 'Ini tiga koleksi yang masih ada stoknya.', productIds: top.map(p => p.id), followUps: defaultFollowUps};
   }
 
   if (!category && !occasion && budget === null) {
@@ -130,7 +139,6 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
     .filter(p => !category || p.category === category)
     .filter(p => !occasion || p.occasions.includes(occasion))
     .filter(p => budget === null || p.price <= budget)
-    .sort((a, b) => b.rating - a.rating)
     .slice(0, 3);
 
   const asked = [
@@ -142,7 +150,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
   if (!matches.length) {
     return {
       text: `Belum ada yang cocok ${asked} di katalog yang stoknya tersedia. Coba naikkan budget atau pilih jenis lain.`,
-      productIds: [], followUps: ['Lihat semua koleksi', 'Hadiah di bawah 500 ribu'],
+      productIds: [], followUps: ['Lihat semua koleksi', 'Batik di bawah 1 juta'],
     };
   }
 
@@ -159,7 +167,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
 // the budget the shopper wrote in the question. Returns false when one is made up.
 export function pricesAreReal(text: string, all: Product[], question = '') {
   const budget = parseBudget(question.toLowerCase());
-  const known = new Set(all.flatMap(p => [p.price, p.originalPrice ?? 0]).concat([FREE_SHIPPING_MIN, SHIPPING_FEE], budget ? [budget] : []));
+  const known = new Set(all.map(p => p.price).concat([FREE_SHIPPING_MIN, SHIPPING_FEE], budget ? [budget] : []));
   const amounts = [...text.matchAll(/rp\s?([\d.]+)/gi)].map(m => Number(m[1].replace(/\./g, '')));
   return amounts.every(a => known.has(a));
 }

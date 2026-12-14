@@ -1,6 +1,6 @@
 # API
 
-Base path `/api`. JSON in and out. Every error has the same shape:
+Base path `/api/v1`. JSON in and out. Every error has the same shape:
 
 ```json
 {"error": "validation", "message": "Data pesanan belum lengkap.", "details": [{"field": "phone", "message": "Nomor WhatsApp harus diawali 08 atau +62."}]}
@@ -19,7 +19,7 @@ Base path `/api`. JSON in and out. Every error has the same shape:
 | 429 | `rate_limited` | More than 20 chat questions a minute from one address |
 | 500 | `server_error` | Anything else; the details go to the server log only |
 
-## GET /api/health
+## GET /api/v1/health
 
 ```json
 {"status": "ok", "store": "postgres", "database": "up", "ai": "configured"}
@@ -27,47 +27,44 @@ Base path `/api`. JSON in and out. Every error has the same shape:
 
 Answers 503 with `"status": "degraded"` when the database is down.
 
-## GET /api/products
+## GET /api/v1/products
 
 Query parameters, all optional:
 
 | Name | Values |
 |-|-|
-| `q` | Text, up to 100 characters. Matches name, motif, origin, colour, category and technique |
-| `category` | `women`, `men`, `kebaya-kain`, `casual`, `muslim`, `shawl` |
-| `occasion` | `kondangan`, `kerja`, `santai`, `hadiah` |
-| `budget` | `lt-500` (under Rp 500.000), `500-1000`, `gt-1000` (over Rp 1.000.000) |
-| `size` | `S`, `M`, `L`, `XL`, `XXL`, `All size`; only products with stock in that size |
+| `q` | Text, up to 100 characters. Matches name, category, technique, material and colour |
+| `category` | `kemeja-wanita`, `kemeja-pria`, `kain`, `dress`, `outer`, `blouse` |
+| `occasion` | `formal`, `semi-formal`, `kasual` |
+| `budget` | `lt-1000` (under Rp 1.000.000), `1000-2000`, `gt-2000` (over Rp 2.000.000) |
+| `size` | `XS`, `S`, `M`, `L`, `XL`, `3L`, `All size`; only products with stock in that size |
 | `colour` | A colour name, e.g. `Hitam` |
-| `technique` | `tulis`, `cap`, `kombinasi` |
 | `inStock` | `1` or `true` |
-| `sort` | `terbaru` (default), `termurah`, `termahal`, `rating` |
+| `sort` | `terbaru` (default, dataset order), `termurah`, `termahal` |
 
 ```json
 {"total": 1, "items": [{
-  "id": "kemeja-parang-slim-fit", "name": "Kemeja Batik Parang Slim Fit", "category": "men",
-  "technique": "cap", "motif": "Parang", "origin": "Solo", "colours": ["Coklat", "Sogan"],
-  "occasions": ["kondangan", "kerja"], "price": 925000, "rating": 4.5, "reviews": 57, "isNew": true,
-  "stock": {"M": 5, "L": 6, "XL": 3, "XXL": 2},
-  "description": "...", "material": "Katun primisima.", "care": "..."
+  "id": "BRK-005", "name": "Atasan Kemeja Formal Kerja Pria Batik Katun", "category": "kemeja-pria",
+  "colours": ["Merah"], "occasions": ["formal"], "price": 775000,
+  "stock": {"XL": 1}, "material": "Katun", "sizeChart": "men", "preorder": false
 }]}
 ```
 
-`originalPrice` appears only on discounted items. No match gives `total: 0`, not an error.
+The products come from the Data Science team's dataset, `shared/data/catalog.json` (`data/processed/catalog.json` in the AI repo). `technique` appears only when the dataset says batik tulis; `material` and `sizeChart` only when the dataset has them. `preorder` is the dataset's `is_preorder_available`. Products sold as "Request by PO" have no ready stock. No match gives `total: 0`, not an error.
 
-## GET /api/products/:id
+## GET /api/v1/products/:id
 
 One product in the shape above, or 404.
 
-## GET /api/products/:id/similar
+## GET /api/v1/products/:id/similar
 
 ```json
 {"items": [/* products */]}
 ```
 
-In-stock alternatives in priority order: same category, then same motif, then shared occasions. At most three when the product is sold out, four otherwise.
+In-stock alternatives in priority order: same category, then shared occasion and colours. At most three when the product is sold out, four otherwise.
 
-## POST /api/orders
+## POST /api/v1/orders
 
 Creates a test order. No payment happens. The server prices every line from the database and ignores any price the client sends.
 
@@ -81,7 +78,7 @@ Creates a test order. No payment happens. The server prices every line from the 
   "city": "Solo",
   "payment": "transfer",
   "note": "",
-  "items": [{"productId": "kemeja-parang-slim-fit", "size": "L", "quantity": 1}]
+  "items": [{"productId": "BRK-030", "size": "L", "quantity": 1}]
 }
 ```
 
@@ -94,8 +91,8 @@ Answers 201 with a `Location` header:
   "id": "BRK-139C7B5B", "createdAt": "2026-12-06T13:40:00.000Z", "status": "test",
   "customer": {"name": "Sinta Dewi", "phone": "081234567890", "email": null, "address": "...", "city": "Solo"},
   "shipping": "kirim", "payment": "transfer", "note": null,
-  "items": [{"productId": "kemeja-parang-slim-fit", "name": "Kemeja Batik Parang Slim Fit", "size": "L", "quantity": 1, "price": 925000, "lineTotal": 925000}],
-  "subtotal": 925000, "shippingFee": 25000, "total": 950000
+  "items": [{"productId": "BRK-030", "name": "Blus Opnesel", "size": "L", "quantity": 1, "price": 775000, "lineTotal": 775000}],
+  "subtotal": 775000, "shippingFee": 25000, "total": 800000
 }
 ```
 
@@ -104,26 +101,27 @@ Shipping is free from Rp 1.000.000 and for showroom pickup, otherwise a flat Rp 
 409 lists each short line:
 
 ```json
-{"error": "out_of_stock", "message": "Stok berubah. ...", "problems": [{"productId": "kebaya-kutubaru-sido-mukti", "size": "S", "requested": 2, "available": 1}]}
+{"error": "out_of_stock", "message": "Stok berubah. ...", "problems": [{"productId": "BRK-021", "size": "S", "requested": 2, "available": 1}]}
 ```
 
-## GET /api/orders/:id
+## GET /api/v1/orders/:id
 
 The order in the shape above. `id` must look like `BRK-XXXXXXXX`.
 
-## POST /api/chat
+## POST /api/v1/chat
 
 ```json
-{"message": "Bahannya apa?", "productId": "kemeja-parang-slim-fit", "lang": "id"}
+{"message": "Bahannya apa?", "productId": "BRK-005", "lang": "id", "slots": {}}
 ```
 
-`message` is 1 to 500 characters. `productId` is optional: the web app sends it when the shopper asks from a product page. `lang` is `id` (default) or `en`.
+`message` is 1 to 500 characters. `productId` is optional: the web app sends it when the shopper asks from a product page. `lang` is `id` (default) or `en`. `slots` is optional: the dialog state from the previous answer, sent back as it came.
 
 ```json
 {
-  "text": "Bahan Kemeja Batik Parang Slim Fit: Katun primisima.",
+  "text": "Bahan Atasan Kemeja Formal Kerja Pria Batik Katun: Katun.",
   "products": [],
   "followUps": ["Ukuran apa yang pas buat aku?", "Bahannya apa?", "Cara merawatnya"],
+  "slots": {},
   "source": "fallback",
   "reason": "not_configured"
 }
@@ -132,19 +130,21 @@ The order in the shape above. `id` must look like `BRK-XXXXXXXX`.
 - `source: "ai"`: the AI service answered and passed the number check. `intent` may be present.
 - `source: "fallback"`: the API answered from the catalog and FAQ templates. `reason` says why: `not_configured` (no `AI_SERVICE_URL`), `timeout` (slower than `AI_TIMEOUT_MS`, default 8 s), `unreachable`, `error` (the service answered with an error status, such as a spent quota, or an empty answer), or `unverified` (the answer held a rupiah amount that is not in the catalog).
 - `products` holds full product records, at most three, so the chat can show cards with an add-to-cart button.
+- `slots` is the AI service's dialog state, for example `{"occasion": "Formal", "awaiting": "budget_max"}` after "cari batik buat kondangan". Template answers reset it to `{}`.
+- Every question and answer is saved to the `chat_messages` table (in memory without a database). If saving fails the shopper still gets the answer.
 
 ### What the API sends to the AI service
 
-`POST {AI_SERVICE_URL}/chat`
+`POST {AI_SERVICE_URL}/api/v1/chat`, the AE team's FastAPI contract (`ChatRequest` and `ChatResponse` in their `app/models/schemas.py`):
 
 ```json
-{"message": "Bahannya apa?", "product_id": "kemeja-parang-slim-fit", "lang": "id"}
+{"text": "Bahannya apa?", "product_id": "BRK-005", "slots": {}, "lang": "id"}
 ```
 
-and expects
+and reads from the answer
 
 ```json
-{"answer": "...", "intent": "bahan", "product_ids": ["..."], "follow_ups": ["..."]}
+{"reply": "...", "intent": "info_produk", "products": [{"product_id": "BRK-005"}], "quick_replies": ["..."], "slots": {}}
 ```
 
-Only `answer` is required (`text` also works). Unknown product ids are dropped. This contract is our proposal; confirm it with the AE team and change `server/src/ai.ts` if theirs differs.
+Only `reply` is required. Product ids not in the catalog are dropped. The other fields of their answer (`confidence`, `intent_source`, `handoff`, `source`, `fallback_reason`) are not used yet.

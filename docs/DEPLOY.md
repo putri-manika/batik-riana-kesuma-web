@@ -1,29 +1,38 @@
 # Putting it online
 
-Nothing here has been deployed yet. These are the steps when the team is ready.
+Live at https://batik-riana-kesuma.netlify.app (Yafik's Netlify team and Neon project `batik-riana-kesuma`).
+
+Netlify serves `dist/` with single-page routing and runs the Express API as one function (`server/functions/api.ts`). `netlify.toml` sends `/api/*` to that function, so the web app calls `/api/v1` on its own address and needs no `VITE_API_URL` or CORS setting.
 
 ## Database (Neon)
 
-1. Create a Neon project and copy its connection string (it ends with `?sslmode=require`).
-2. `DATABASE_URL=... npm --prefix server run db:setup`
-
-## API (Render, the plan's fallback host)
-
-`render.yaml` describes the service. In Render, make a Blueprint from the repository, then set:
-
-- `DATABASE_URL`: the Neon string
-- `AI_SERVICE_URL`: the AI service address, when it is online
-- `CORS_ORIGIN`: the web app address, e.g. `https://batik-riana-kesuma.<account>.workers.dev`
-
-Check `https://<service>.onrender.com/api/health`.
-
-Express can also run on Cloudflare Workers with the `nodejs_compat` flag, but `pg` and long AI calls make Render the simpler choice for this prototype.
-
-## Web app (Cloudflare Workers static assets)
+The Neon project `batik-riana-kesuma` (`purple-math-71158183`, Singapore) holds the database `batik`. To recreate the tables and reload the catalog:
 
 ```bash
-VITE_API_URL=https://<service>.onrender.com/api npm run build
-npx wrangler deploy        # uses wrangler.jsonc, serves dist/ with single-page routing
+DATABASE_URL=<Neon connection string> npm --prefix server run db:setup
 ```
 
-Set `VITE_ADMIN_WA` at build time as well to show the "Hubungi admin" button.
+This replaces the products and stock, so it also resets stock bought through test orders.
+
+## Deploy
+
+```bash
+npx netlify-cli login                 # once per machine
+npx netlify-cli link                  # once per checkout, pick batik-riana-kesuma
+npx netlify-cli deploy --build --prod
+```
+
+Check `https://batik-riana-kesuma.netlify.app/api/v1/health`: `database` should be `up`.
+
+## Settings
+
+Set these in the Netlify project (Project configuration, Environment variables, or `npx netlify-cli env:set <name> <value>`), then deploy again:
+
+- `DATABASE_URL`: the Neon connection string (set).
+- `AI_SERVICE_URL`: the AI service address, when it is online. Until then the chat uses template answers.
+- `AI_TIMEOUT_MS`: optional, default 8000.
+- `VITE_ADMIN_WA`: shows the "Hubungi admin" button; read at build time.
+
+## Fallback: Render
+
+`render.yaml` still describes a Node service for the API on Render. If it is used, set `DATABASE_URL`, `AI_SERVICE_URL` and `CORS_ORIGIN` there, and build the web app with `VITE_API_URL=https://<service>.onrender.com/api/v1`.

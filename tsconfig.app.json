@@ -33,7 +33,8 @@
         "./shared/*"
       ]
     },
-    "strict": true
+    "strict": true,
+    "resolveJsonModule": true
   },
   "include": [
     "src",

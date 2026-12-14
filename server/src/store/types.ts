@@ -41,12 +41,24 @@ export class UnknownProductError extends Error {
   }
 }
 
+export type ChatLog = {
+  message: string;
+  productId: string | null;
+  lang: string;
+  reply: string;
+  productIds: string[];
+  source: 'ai' | 'fallback';
+  reason: string | null;
+  intent: string | null;
+};
+
 export interface Store {
   kind: 'memory' | 'postgres';
   listProducts(): Promise<Product[]>;
   getProduct(id: string): Promise<Product | undefined>;
   createOrder(input: OrderInput): Promise<Order>;
   getOrder(id: string): Promise<Order | undefined>;
+  saveChat(log: ChatLog): Promise<void>;
   ping(): Promise<boolean>;
   close(): Promise<void>;
 }
