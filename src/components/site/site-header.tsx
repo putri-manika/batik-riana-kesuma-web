@@ -12,6 +12,7 @@ import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
 import {BrandLogo} from '@/components/site/brand-logo';
 import {SiteSearch} from '@/components/site/site-search';
+import {flyToCart, type CartAddDetail} from '@/lib/fly-to-cart';
 
 export function SiteHeader() {
   const {count} = useCart();
@@ -28,6 +29,10 @@ export function SiteHeader() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [firstCount] = useState(count);
+  const [held, setHeld] = useState<number | null>(null);
+  const shown = held ?? count;
+  const headerRef = useRef<HTMLElement>(null);
+  const bagRef = useRef<HTMLSpanElement>(null);
 
   const pageLinks = [
     {href: '/', label: t('nav.home')},
@@ -59,6 +64,23 @@ export function SiteHeader() {
   const searchAway = pathname === '/' && heroSearch && !searchOpen;
 
   useEffect(() => {
+    const onAdd = (e: Event) => {
+      const {rect, src, from, done} = (e as CustomEvent<CartAddDetail>).detail;
+      const bag = bagRef.current;
+      setHidden(false);
+      if (!bag || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+      setHeld(from);
+      flyToCart(rect, src, bag, headerRef.current).then(() => {
+        setHeld(null);
+        bag.animate([{scale: '1'}, {scale: '1.2'}, {scale: '1'}], {duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'});
+        done();
+      });
+    };
+    window.addEventListener('brk:cart-add', onAdd);
+    return () => window.removeEventListener('brk:cart-add', onAdd);
+  }, []);
+
+  useEffect(() => {
     const onHero = (e: Event) => setHeroSearch((e as CustomEvent<boolean>).detail);
     window.addEventListener('brk:hero-search', onHero);
     return () => window.removeEventListener('brk:hero-search', onHero);
@@ -84,6 +106,7 @@ export function SiteHeader() {
   };
 
   return <header
+    ref={headerRef}
     data-hidden={(hidden && !menuOpen && !searchOpen) || undefined}
     data-scrolled={scrolled || undefined}
     className="sticky top-0 z-(--z-sticky) border-b border-transparent bg-page transition-[translate,border-color] duration-(--dur-overlay) ease-out data-scrolled:border-line-faint data-hidden:not-focus-within:-translate-y-full motion-reduce:transition-none"
@@ -115,9 +138,15 @@ export function SiteHeader() {
           aria-label={t('search.label')}
           onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
         ><Icon icon={Search} size={16}/></Button>
-        <Button render={<Link to="/keranjang"/>} nativeButton={false} variant="ghost" size="sm" className="type-nav" aria-label={t('nav.cartAria', {count})}>
-          <Icon icon={Bag} size={16}/>
-          {count > 0 && <span key={count} className={cn('tabular-nums', count !== firstCount && 'count-in')}>{count}</span>}
+        <Button render={<Link to="/keranjang"/>} nativeButton={false} variant="ghost" size="icon" aria-label={t('nav.cartAria', {count})}>
+          <span ref={bagRef} className="relative inline-flex">
+            <Icon icon={Bag} size={16}/>
+            {shown > 0 && <span
+              key={shown}
+              aria-hidden
+              className={cn('absolute -end-2.5 -top-2 flex h-4 min-w-4 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse', shown !== firstCount && 'count-pop')}
+            >{shown}</span>}
+          </span>
         </Button>
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={t('nav.openMenu')}/>}>

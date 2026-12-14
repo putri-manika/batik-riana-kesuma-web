@@ -86,10 +86,12 @@ type ToasterProps = {
   inline?: boolean;
   limit?: number;
   manager?: typeof toastManager;
+  position?: 'top' | 'bottom';
+  theme?: 'dark';
   className?: string;
 };
 
-function Toaster({inline, limit = 3, manager = toastManager, className}: ToasterProps) {
+function Toaster({inline, limit = 3, manager = toastManager, position = 'bottom', theme, className}: ToasterProps) {
   const container = useGlazePortal();
   const [away, setAway] = useState(false);
   useEffect(() => {
@@ -102,14 +104,20 @@ function Toaster({inline, limit = 3, manager = toastManager, className}: Toaster
   const viewport = <ToastPrimitive.Viewport
     data-slot="toast-viewport"
     data-away={away || undefined}
+    data-theme={theme}
+    style={theme ? {background: 'none'} : undefined}
     {...(inline ? {role: 'group', 'aria-live': 'off' as const, 'aria-label': 'Example toasts'} : {})}
     className={cn(
-      'group/toasts @container/toast flex w-full flex-col-reverse gap-2 outline-none',
-      inline ? 'relative' : 'fixed z-(--z-overlay) end-0 bottom-0 p-4 pb-[max(var(--space-4),env(safe-area-inset-bottom))] sm:end-6 sm:bottom-6 sm:w-(--toast) sm:p-0',
+      'group/toasts @container/toast flex w-full gap-2 outline-none',
+      theme && 'glaze',
+      position === 'top' ? 'flex-col' : 'flex-col-reverse',
+      inline ? 'relative' : position === 'top'
+        ? 'fixed inset-x-0 top-16 z-(--z-overlay) px-3 pt-2 sm:inset-x-auto sm:end-6 sm:top-20 sm:w-(--toast) sm:p-0'
+        : 'fixed z-(--z-overlay) end-0 bottom-0 p-4 pb-[max(var(--space-4),env(safe-area-inset-bottom))] sm:end-6 sm:bottom-6 sm:w-(--toast) sm:p-0',
       className,
     )}
   >
-    <ToastList limit={limit} manager={manager}/>
+    <ToastList limit={limit} manager={manager} position={position}/>
   </ToastPrimitive.Viewport>;
   return <ToastPrimitive.Provider toastManager={manager} limit={Number.MAX_SAFE_INTEGER}>
     {inline ? viewport : <ToastPrimitive.Portal container={container}>{viewport}</ToastPrimitive.Portal>}
@@ -125,7 +133,7 @@ function waitingIds(toasts: ToastObject[], limit: number) {
   return new Set(routine.slice(Math.max(0, limit - fails)).map(t => t.id));
 }
 
-function ToastList({limit, manager}: {limit: number; manager: typeof toastManager}) {
+function ToastList({limit, manager, position}: {limit: number; manager: typeof toastManager; position: 'top' | 'bottom'}) {
   const {toasts} = ToastPrimitive.useToastManager();
   const waiting = waitingIds(toasts, limit);
   const key = [...waiting].join(' ');
@@ -161,7 +169,7 @@ function ToastList({limit, manager}: {limit: number; manager: typeof toastManage
     tops.current = next;
   });
   const register = (id: string) => (el: HTMLElement | null) => { if (el) nodes.current.set(id, el); else nodes.current.delete(id); };
-  return toasts.map(t => <ToastItem key={t.id} toast={t} waiting={waiting.has(t.id)} nodeRef={register(t.id)}/>);
+  return toasts.map(t => <ToastItem key={t.id} toast={t} waiting={waiting.has(t.id)} nodeRef={register(t.id)} position={position}/>);
 }
 
 function ToastTimer({ms}: {ms: number}) {
@@ -196,7 +204,7 @@ const kindIcon = {
   loading: {icon: Pending, className: 'animate-spin text-text-2 motion-reduce:animate-none'},
 } as const;
 
-function ToastItem({toast: t, waiting, nodeRef}: {toast: ToastObject; waiting: boolean; nodeRef: (el: HTMLElement | null) => void}) {
+function ToastItem({toast: t, waiting, nodeRef, position}: {toast: ToastObject; waiting: boolean; nodeRef: (el: HTMLElement | null) => void; position: 'top' | 'bottom'}) {
   const kind = (t.type ?? 'default') as ToastKind;
   const ms = (t.data as {timeout?: number} | undefined)?.timeout ?? t.timeout ?? 0;
   const end = useDomDirection(useGlazePortal()) === 'rtl' ? 'left' : 'right';
@@ -209,15 +217,18 @@ function ToastItem({toast: t, waiting, nodeRef}: {toast: ToastObject; waiting: b
     data-timeout={ms || undefined}
     data-waiting={waiting || undefined}
     data-status={status}
-    swipeDirection={['down', end]}
+    swipeDirection={[position === 'top' ? 'up' : 'down', end]}
     className={cn(
-      'relative grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-start gap-x-2 [grid-template-areas:"content_action_close"] overflow-hidden py-2.5 ps-3 pe-1.5 select-none',
+      'relative grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 [grid-template-areas:"content_action_close"] overflow-hidden py-2.5 ps-3 pe-2 select-none',
       overlaySurface,
       '@max-[20rem]/toast:gap-y-2 @max-[20rem]/toast:[grid-template-areas:"content_content_close"_"action_action_action"]',
       'translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y)',
-      'transition-[translate,opacity] duration-(--dur-overlay) ease-out data-swiping:transition-none',
-      'data-starting-style:translate-y-2 data-starting-style:opacity-0',
-      'data-ending-style:hidden data-waiting:hidden',
+      'transition-[translate,scale,opacity] duration-(--dur-overlay) ease-out data-swiping:transition-none',
+      position === 'top'
+        ? 'origin-top data-starting-style:-translate-y-3 data-ending-style:not-data-swipe-direction:-translate-y-2'
+        : 'origin-bottom data-starting-style:translate-y-3 data-ending-style:not-data-swipe-direction:translate-y-2',
+      'data-starting-style:scale-97 data-starting-style:opacity-0',
+      'data-ending-style:opacity-0 data-ending-style:duration-(--dur-state) data-waiting:hidden',
     )}
   >
     <ToastPrimitive.Content data-slot="toast-content" className="flex min-w-0 flex-1 items-start gap-2 py-1 [grid-area:content]">
@@ -227,8 +238,8 @@ function ToastItem({toast: t, waiting, nodeRef}: {toast: ToastObject; waiting: b
         <ToastPrimitive.Description data-slot="toast-description" className="type-body-sm break-words text-text-2 empty:hidden"/>
       </div>
     </ToastPrimitive.Content>
-    {t.actionProps && <ToastPrimitive.Action data-slot="toast-action" className={buttonVariants({variant: 'secondary', size: 'sm', className: 'self-start [grid-area:action] @max-[20rem]/toast:ms-6 @max-[20rem]/toast:justify-self-start'})}/>}
-    <ToastPrimitive.Close data-slot="toast-close" aria-label="Dismiss" className={buttonVariants({variant: 'ghost', size: 'icon-sm', className: 'self-start text-text-2 [grid-area:close] hover:text-text-1'})}>
+    {t.actionProps && <ToastPrimitive.Action data-slot="toast-action" className={buttonVariants({variant: 'secondary', size: 'sm', className: '[grid-area:action] @max-[20rem]/toast:ms-6 @max-[20rem]/toast:justify-self-start'})}/>}
+    <ToastPrimitive.Close data-slot="toast-close" aria-label="Dismiss" className={buttonVariants({variant: 'ghost', size: 'icon-sm', className: 'text-text-2 [grid-area:close] hover:text-text-1'})}>
       <Icon icon={CloseIcon} size={12}/>
     </ToastPrimitive.Close>
     {!waiting && <ToastTimer key={`${t.id}-${ms}-${String(t.title)}`} ms={ms}/>}

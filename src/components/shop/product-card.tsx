@@ -18,7 +18,7 @@ export function ProductCard({product}: {product: Product}) {
       <ProductBadges product={product} className="absolute start-2 top-2"/>
     </div>
     <div className="flex flex-col gap-1">
-      <h3 className="line-clamp-2 type-body text-text-1">
+      <h3 className="line-clamp-2 min-h-12 type-body text-text-1">
         <a
           {...link(`/produk/${product.id}`, onProductPage ? undefined : {
             viewTransition: true,

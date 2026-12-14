@@ -37,6 +37,24 @@ function HeroSearch() {
   </div>;
 }
 
+function CampaignPair({names, alt, flip = false}: {names: [string, string]; alt: string; flip?: boolean}) {
+  const big = 'col-span-3 aspect-4/5';
+  const small = 'col-span-2 aspect-3/5';
+  return <div className="grid grid-cols-5 items-end gap-3">
+    {names.map((name, i) => <img
+      key={name}
+      src={`/images/campaign/${name}.webp`}
+      alt={alt}
+      width={720}
+      height={1280}
+      loading="lazy"
+      decoding="async"
+      onLoad={e => { e.currentTarget.dataset.loaded = ''; }}
+      className={cn('w-full rounded-panel bg-field object-cover object-top opacity-0 transition-opacity duration-(--dur-slide) ease-out data-loaded:opacity-100', (i === 0) !== flip ? big : small)}
+    />)}
+  </div>;
+}
+
 function SectionHead({id, title, href, linkLabel}: {id: string; title: string; href: string; linkLabel: string}) {
   return <div className="flex items-end justify-between gap-3">
     <h2 id={id} className="type-heading text-text-1">{title}</h2>
@@ -91,14 +109,14 @@ export function HomePage() {
 
     <section data-theme="dark">
       <div className="glaze bg-page text-text-1">
-        <div className={`${fullBleed} grid items-center gap-8 py-16 md:grid-cols-12 md:gap-16 md:py-20`}>
-          <div className="grid grid-cols-2 gap-3 md:col-span-7">
-            {['runway-1', 'runway-2'].map((name, i) => <img key={name} src={`/images/campaign/${name}.webp`} alt={t('home.runwayPhoto')} width={720} height={1280} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className={`aspect-9/16 w-full rounded-panel object-cover opacity-0 transition-opacity duration-(--dur-slide) ease-out data-loaded:opacity-100 ${i === 1 ? 'mt-10' : ''}`}/>)}
+        <div className={`${fullBleed} grid items-end gap-8 py-16 md:grid-cols-12 md:gap-16 md:py-24`}>
+          <div className="md:col-span-7">
+            <CampaignPair names={['runway-1', 'runway-2']} alt={t('home.runwayPhoto')}/>
           </div>
-          <div className="flex flex-col items-start gap-4 md:col-span-5">
+          <div className="flex flex-col items-start gap-4 md:col-span-5 md:pb-2">
             <h2 className="type-title text-text-1">{t('home.ifw')}</h2>
             <p className="max-w-measure-hint type-body text-text-2">{t('home.ifwText')}</p>
-            <Button render={<Link to="/katalog?q=sutra"/>} nativeButton={false} variant="secondary">{t('home.explore')}</Button>
+            <Button render={<Link to="/katalog?q=sutra"/>} nativeButton={false} size="lg" className="mt-2">{t('home.explore')}<Icon icon={ArrowRight}/></Button>
           </div>
         </div>
       </div>
@@ -110,16 +128,16 @@ export function HomePage() {
     </section>
 
     <section className="bg-shell">
-      <div className={`${fullBleed} grid items-center gap-8 py-16 md:grid-cols-12 md:gap-16 md:py-20`}>
-        <div className="grid grid-cols-2 gap-3 md:order-last md:col-span-6">
-          {['spotlight-1', 'spotlight-2'].map((name, i) => <img key={name} src={`/images/campaign/${name}.webp`} alt={t('home.spotlightPhoto')} width={720} height={1280} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className={`aspect-9/16 w-full rounded-panel object-cover opacity-0 transition-opacity duration-(--dur-slide) ease-out data-loaded:opacity-100 ${i === 1 ? 'mt-10' : ''}`}/>)}
+      <div className={`${fullBleed} grid items-end gap-8 py-16 md:grid-cols-12 md:gap-16 md:py-24`}>
+        <div className="md:order-last md:col-span-7">
+          <CampaignPair names={['spotlight-1', 'spotlight-2']} alt={t('home.spotlightPhoto')} flip/>
         </div>
-        <div className="flex flex-col gap-4 md:col-span-6">
+        <div className="flex flex-col gap-4 md:col-span-5 md:pb-2">
           <h2 className="type-title text-text-1">{t('home.mission')}</h2>
           <p className="max-w-measure-hint type-body text-text-2">{t('home.missionText')}</p>
-          <dl className="flex gap-10 pt-2">
-            <div className="flex flex-col-reverse gap-1"><dt className="type-caption text-text-2">{t('home.statOutlets')}</dt><dd className="type-heading text-text-1">9</dd></div>
-            <div className="flex flex-col-reverse gap-1"><dt className="type-caption text-text-2">{t('home.statOrigin')}</dt><dd className="type-heading text-text-1">{t('home.statOriginValue')}</dd></div>
+          <dl className="mt-4 flex flex-col divide-y divide-line border-y border-line">
+            <div className="flex items-baseline justify-between gap-4 py-3"><dt className="type-body-sm text-text-2">{t('home.statOutlets')}</dt><dd className="type-heading-sm text-text-1">9</dd></div>
+            <div className="flex items-baseline justify-between gap-4 py-3"><dt className="type-body-sm text-text-2">{t('home.statOrigin')}</dt><dd className="type-heading-sm text-text-1">{t('home.statOriginValue')}</dd></div>
           </dl>
         </div>
       </div>

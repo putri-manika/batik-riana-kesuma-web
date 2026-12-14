@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Link, useNavigate, useParams} from 'react-router';
 import {Icon, Retry, Store, Truck} from '@/components/glaze/icon';
 import {Alert, AlertDescription, AlertTitle} from '@/components/glaze/ui/alert';
@@ -14,12 +14,13 @@ import {ProductBadges} from '@/components/shop/product-badges';
 import {ProductGrid} from '@/components/shop/product-card';
 import {ProductImage} from '@/components/shop/product-image';
 import {SizeCheckDialog} from '@/components/shop/size-check-dialog';
-import {inStockSizes, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
+import {inStockSizes, productPhoto, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {pushRecent} from '@/lib/recent';
+import type {CartAddDetail} from '@/lib/fly-to-cart';
 import {useDocumentTitle} from '@/lib/use-title';
 import {NotFoundPage} from './not-found';
 
@@ -41,7 +42,7 @@ export function ProductPage() {
 function ProductView({product}: {product: Product}) {
   const {t} = useLocale();
   const labels = useLabels();
-  const {add} = useCart();
+  const {add, count} = useCart();
   const navigate = useNavigate();
   useEffect(() => { pushRecent(product.id); }, [product.id]);
   const sizes = sizeOrder.filter(s => s in product.stock);
@@ -51,6 +52,8 @@ function ProductView({product}: {product: Product}) {
   const sizeChart = isOneSize ? undefined : product.sizeChart;
   const [size, setSize] = useState<Size | null>(available.length === 1 ? available[0] : null);
   const [sizeError, setSizeError] = useState(false);
+  const sizeRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
   const [quantity, setQuantity] = useState<number | null>(1);
   const stock = size ? product.stock[size] ?? 0 : 0;
   const related = useCatalog().similarTo(product);
@@ -67,6 +70,12 @@ function ProductView({product}: {product: Product}) {
     if (!size) {
       setSizeError(true);
       toast.warn(t('product.pickSizeToast'));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sizeRef.current?.animate(
+          [{transform: 'translateX(0)'}, {transform: 'translateX(-6px)'}, {transform: 'translateX(5px)'}, {transform: 'translateX(-3px)'}, {transform: 'translateX(0)'}],
+          {duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'},
+        );
+      }
       return;
     }
     const {added, max} = add(product.id, size, quantity ?? 1);
@@ -74,36 +83,48 @@ function ProductView({product}: {product: Product}) {
       toast.warn(t('product.stockLimit', {size, max}));
       return;
     }
-    toast.success(t('product.added', {name: product.name, size}), {action: {label: t('product.viewCart'), onClick: () => navigate('/keranjang')}});
+    const done = () => toast(
+      <span className="flex items-center gap-3">
+        <img src={productPhoto(product.id)} alt="" width={40} height={50} className="h-12.5 w-10 shrink-0 rounded-tag bg-field object-cover"/>
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="type-label text-text-1">{t('product.addedTitle')}</span>
+          <span className="truncate type-body-sm text-text-2">{product.name} · {size}</span>
+        </span>
+      </span>,
+      {action: {label: t('product.viewCart'), onClick: () => navigate('/keranjang')}},
+    );
+    const img = photoRef.current?.querySelector('img');
+    if (!img) return done();
+    window.dispatchEvent(new CustomEvent<CartAddDetail>('brk:cart-add', {detail: {rect: img.getBoundingClientRect(), src: img.currentSrc || img.src, from: count, done}}));
   };
 
   return <div className="mx-auto flex max-w-288 flex-col gap-12 px-4 pt-6">
     <Breadcrumb>
-      <BreadcrumbList>
+      <BreadcrumbList className="flex-nowrap">
         <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
         <BreadcrumbItem><BreadcrumbLink render={<Link to={`/katalog?kategori=${product.category}`}/>}>{labels.category[product.category]}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
-        <BreadcrumbItem><BreadcrumbPage>{product.name}</BreadcrumbPage></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbPage><span className="truncate">{product.name}</span></BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
 
     <div className="grid gap-8 md:grid-cols-12 md:gap-14">
-      <ProductImage
-        id={product.id}
-        label={t('shop.photoOf', {name: product.name})}
-        motif={product.name}
-        className="self-start md:sticky md:top-20 md:col-span-7 [view-transition-name:product-photo]"
-      />
+      <div ref={photoRef} className="self-start max-md:-mx-4 md:sticky md:top-20 md:col-span-7">
+        <ProductImage
+          id={product.id}
+          label={t('shop.photoOf', {name: product.name})}
+          motif={product.name}
+          className="max-md:rounded-none [view-transition-name:product-photo]"
+        />
+      </div>
 
       <div className="flex flex-col gap-6 md:col-span-5">
         <div className="flex flex-col gap-2">
           <ProductBadges product={product}/>
-          <h1 className="type-title text-text-1">{product.name}</h1>
+          <h1 className="type-title text-balance text-text-1">{product.name}</h1>
           <Price price={product.price} size="lg"/>
         </div>
-
-        <p className="type-body-sm text-text-2">{t('product.colour')}: <span className="text-text-1">{colours}</span></p>
 
         {soldOut
           ? <Alert status="warn">
@@ -115,11 +136,15 @@ function ProductView({product}: {product: Product}) {
                 <p id="size-label" className="type-label text-text-1">{t('product.size')}</p>
                 {sizeChart && <SizeCheckDialog product={product} sizeChart={sizeChart} onPick={pickSize}/>}
               </div>
-              <SegmentedControl value={size ?? ''} onValueChange={v => pickSize(v as Size)} aria-labelledby="size-label">
-                {sizes.map(s => <SegmentedControlItem key={s} value={s} disabled={(product.stock[s] ?? 0) === 0} aria-label={(product.stock[s] ?? 0) === 0 ? t('product.sizeSoldOut', {size: s}) : s}>{s}</SegmentedControlItem>)}
-              </SegmentedControl>
-              {sizeError && !size && <p role="alert" className="type-caption text-fail-text">{t('product.sizeError')}</p>}
-              {size && <p className="type-caption text-text-2" role="status">{stock <= 2 ? t('product.lowStock', {stock, size}) : t('product.inStock', {size})}</p>}
+              <div ref={sizeRef}>
+                <SegmentedControl value={size ?? ''} onValueChange={v => pickSize(v as Size)} aria-labelledby="size-label">
+                  {sizes.map(s => <SegmentedControlItem key={s} value={s} disabled={(product.stock[s] ?? 0) === 0} aria-label={(product.stock[s] ?? 0) === 0 ? t('product.sizeSoldOut', {size: s}) : s}>{s}</SegmentedControlItem>)}
+                </SegmentedControl>
+              </div>
+              <div className="min-h-4">
+                {sizeError && !size && <p role="alert" className="type-caption text-fail-text">{t('product.sizeError')}</p>}
+                {size && <p className="type-caption text-text-2" role="status">{stock <= 2 ? t('product.lowStock', {stock, size}) : t('product.inStock', {size})}</p>}
+              </div>
             </div>}
 
         {soldOut
@@ -135,7 +160,7 @@ function ProductView({product}: {product: Product}) {
               <Button size="lg" className="flex-1" onClick={addToCart}>{t('product.addToCart')}</Button>
             </div>}
 
-        <ul aria-label={t('product.servicesAria')} className="flex flex-col gap-3 rounded-panel bg-shell p-4">
+        <ul aria-label={t('product.servicesAria')} className="flex flex-col gap-3">
           {services.map(s => <li key={s.text} className="flex items-center gap-2 type-body-sm text-text-2"><Icon icon={s.icon} size={16}/>{t(s.text)}</li>)}
         </ul>
 

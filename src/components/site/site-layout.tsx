@@ -27,6 +27,6 @@ export function SiteLayout() {
     </main>
     <SiteFooter/>
     <ChatLauncher/>
-    <Toaster className="pointer-events-none bottom-16 sm:bottom-16 *:pointer-events-auto"/>
+    <Toaster position="top" theme="dark" className="pointer-events-none *:pointer-events-auto"/>
   </div>;
 }
