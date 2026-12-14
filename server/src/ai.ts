@@ -33,9 +33,17 @@ export function httpAiClient(baseUrl: string): AiClient {
   };
 }
 
-type AiAnswer = {reply?: unknown; intent?: unknown; products?: unknown; quick_replies?: unknown; slots?: unknown};
+type AiAnswer = {reply?: unknown; intent?: unknown; products?: unknown; quick_replies?: unknown; slots?: unknown; fallback_reason?: unknown};
 
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+
+const SERVICE_REASONS: Record<string, ChatResult['reason']> = {llm_not_configured: 'not_configured', llm_timeout: 'timeout', guardrail_rejected: 'unverified'};
+
+function serviceFallback(reason: unknown): ChatResult['reason'] {
+  if (typeof reason !== 'string') return undefined;
+  if (reason in SERVICE_REASONS) return SERVICE_REASONS[reason];
+  return reason.startsWith('llm_') || reason === 'internal_error' ? 'error' : undefined;
+}
 
 export async function chat(opts: {
   message: string;
@@ -66,12 +74,14 @@ export async function chat(opts: {
     if (!pricesAreReal(text, products, message)) return fallback('unverified');
     const ids = Array.isArray(raw.products) ? raw.products.flatMap(p => isRecord(p) && typeof p.product_id === 'string' ? [p.product_id] : []) : [];
     const followUps = Array.isArray(raw.quick_replies) ? raw.quick_replies.filter((x): x is string => typeof x === 'string').slice(0, 4) : [];
+    const reason = serviceFallback(raw.fallback_reason);
     return {
       text,
       products: ids.flatMap(id => byId.get(id) ?? []).slice(0, 3),
       followUps,
       slots: isRecord(raw.slots) ? raw.slots : {},
-      source: 'ai',
+      source: reason ? 'fallback' : 'ai',
+      ...(reason ? {reason} : {}),
       ...(typeof raw.intent === 'string' ? {intent: raw.intent} : {}),
     };
   } catch (err) {

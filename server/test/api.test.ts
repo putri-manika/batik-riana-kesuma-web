@@ -174,6 +174,21 @@ describe('chat', () => {
     assert.match(res.body.text, /Rp 775\.000/);
   });
 
+  it('marks the AI service template answers as fallback and keeps their text', async () => {
+    for (const [serviceReason, reason] of [['llm_timeout', 'timeout'], ['llm_quota', 'error'], ['guardrail_rejected', 'unverified'], ['llm_not_configured', 'not_configured']] as const) {
+      const ai: AiClient = async () => ({reply: 'Kemeja ini harganya Rp 775.000.', source: 'template', fallback_reason: serviceReason, products: [{product_id: 'BRK-005'}]});
+      const res = await ask(appWith(ai), {message: 'harga kemeja ini', productId: 'BRK-005'}).expect(200);
+      assert.equal(res.body.source, 'fallback');
+      assert.equal(res.body.reason, reason);
+      assert.equal(res.body.text, 'Kemeja ini harganya Rp 775.000.');
+      assert.deepEqual(res.body.products.map((p: {id: string}) => p.id), ['BRK-005']);
+    }
+    const clarify: AiClient = async () => ({reply: 'Maksudnya yang mana?', source: 'template', fallback_reason: 'low_confidence'});
+    const res = await ask(appWith(clarify), {message: 'itu'}).expect(200);
+    assert.equal(res.body.source, 'ai');
+    assert.equal(res.body.reason, undefined);
+  });
+
   it('falls back on timeout, on an error status, and when the service is down', async () => {
     const slow: AiClient = (_b, signal) => new Promise((_r, reject) => signal.addEventListener('abort', () => reject(new Error('aborted'))));
     const quota: AiClient = async () => { throw Object.assign(new Error('429'), {status: 429}); };
