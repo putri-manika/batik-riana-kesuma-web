@@ -9,7 +9,7 @@ type CheckboxProps = CheckboxPrimitive.Root.Props & {'aria-invalid'?: boolean | 
 
 const base = [
   'peer relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-tag focus-sm [-webkit-tap-highlight-color:transparent]',
-  'after:absolute after:-inset-1.5',
+  'after:absolute after:-inset-1.5 pointer-coarse:after:-inset-3.5',
   'data-disabled:cursor-not-allowed data-readonly:cursor-default',
   'forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
 ].join(' ');

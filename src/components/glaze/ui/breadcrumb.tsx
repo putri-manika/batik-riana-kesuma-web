@@ -29,7 +29,7 @@ function BreadcrumbLink({className, render, ...props}: useRender.ComponentProps<
     defaultTagName: 'a',
     props: mergeProps<'a'>({
       className: cn(
-        'inline-flex min-w-0 items-center gap-1.5 rounded-tag text-text-2 decoration-line-strong underline-offset-4',
+        'inline-flex min-w-0 items-center gap-1.5 rounded-tag text-text-2 decoration-line-strong underline-offset-4 pointer-coarse:min-h-11',
         'transition-colors duration-(--dur-state) ease-out hover:text-text-1 hover:underline [&_svg]:shrink-0',
         className,
       ),

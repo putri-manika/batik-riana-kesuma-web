@@ -1,9 +1,7 @@
-import {useState, type FormEvent, type MouseEvent} from 'react';
-import {Link, useLocation, useNavigate, useSearchParams} from 'react-router';
+import {useEffect, useRef, useState, type MouseEvent} from 'react';
+import {Link, useLocation, useSearchParams} from 'react-router';
 import {Bag, Dark, Icon, Light, Menu, Search} from '@/components/glaze/icon';
-import {Badge} from '@/components/glaze/ui/badge';
 import {Button} from '@/components/glaze/ui/button';
-import {Input} from '@/components/glaze/ui/input';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
 import type {Category} from '@/data/products';
 import {useCart} from '@/lib/cart';
@@ -13,21 +11,23 @@ import {useLabels} from '@/lib/i18n/use-labels';
 import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
 import {BrandLogo} from '@/components/site/brand-logo';
+import {SiteSearch} from '@/components/site/site-search';
 
 export function SiteHeader() {
   const {count} = useCart();
   const {theme, toggleTheme} = useTheme();
   const {t, locale, toggleLocale} = useLocale();
   const labels = useLabels();
-  const navigate = useNavigate();
   const {pathname, search: locationSearch} = useLocation();
   const [params] = useSearchParams();
   const link = useNavLink();
   const [menuOpen, setMenuOpen] = useState(false);
-  const urlQuery = pathname === '/katalog' ? (params.get('q') ?? '') : '';
-  const [draft, setDraft] = useState<{base: string; value: string} | null>(null);
-  const query = draft && draft.base === urlQuery ? draft.value : urlQuery;
-  const setQuery = (value: string) => setDraft({base: urlQuery, value});
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [heroSearch, setHeroSearch] = useState(true);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [firstCount] = useState(count);
 
   const pageLinks = [
     {href: '/', label: t('nav.home')},
@@ -55,72 +55,104 @@ export function SiteHeader() {
     </Button>
   </>;
 
-  const submitSearch = (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = query.trim();
-    setDraft(null);
-    navigate(trimmed ? `/katalog?q=${encodeURIComponent(trimmed)}` : '/katalog');
-  };
-
   const currentHref = `${pathname}${locationSearch}`;
+  const searchAway = pathname === '/' && heroSearch && !searchOpen;
+
+  useEffect(() => {
+    const onHero = (e: Event) => setHeroSearch((e as CustomEvent<boolean>).detail);
+    window.addEventListener('brk:hero-search', onHero);
+    return () => window.removeEventListener('brk:hero-search', onHero);
+  }, []);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 0);
+      if (Math.abs(y - last) < 8) return;
+      setHidden(y > last && y > 96);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
     if (href === '/katalog') return pathname === '/katalog' && !params.get('kategori');
     return currentHref === href;
   };
 
-  return <header className="sticky top-0 z-(--z-sticky) border-b border-line-faint bg-page">
-    <div className="mx-auto flex max-w-288 items-center gap-2 px-4 py-2">
-      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={t('nav.openMenu')}/>}>
-          <Icon icon={Menu} size={16}/>
-        </SheetTrigger>
-        <SheetContent side="start" data-theme="dark" className="glaze data-[side=left]:w-full">
-          <SheetHeader className="md:px-10 md:pt-8">
-            <SheetTitle><BrandLogo variant="wordmark" className="h-8"/></SheetTitle>
-          </SheetHeader>
-          <SheetBody className="justify-between gap-12 pb-8 md:px-10">
-            <nav aria-label={t('nav.mainMenu')} className="pt-6 md:pt-16">
-              <ul className="border-t border-line">
-                {pageLinks.map(l => <li key={l.href} className="border-b border-line">
-                  <a
-                    {...menuLink(l.href)}
-                    className={cn('block py-3 md:py-4 type-menu text-text-2 transition-colors duration-(--dur-state) ease-out hover:text-text-1', isActive(l.href) && 'text-text-1 italic')}
-                  >{l.label}</a>
-                </li>)}
-              </ul>
-            </nav>
-            <div className="flex flex-wrap items-center justify-between gap-6">
-              <ul aria-label={t('nav.categories')} className="flex flex-wrap gap-x-6 gap-y-3">
-                {categoryLinks.map(l => <li key={l.href}>
-                  <a
-                    {...menuLink(l.href)}
-                    className={cn('type-label text-text-2 transition-colors duration-(--dur-state) ease-out hover:text-text-1', isActive(l.href) && 'text-text-1 underline underline-offset-4')}
-                  >{l.label}</a>
-                </li>)}
-              </ul>
-              <div className="flex items-center gap-2 md:hidden">{settings}</div>
-            </div>
-          </SheetBody>
-        </SheetContent>
-      </Sheet>
+  return <header
+    data-hidden={(hidden && !menuOpen && !searchOpen) || undefined}
+    data-scrolled={scrolled || undefined}
+    className="sticky top-0 z-(--z-sticky) border-b border-transparent bg-page transition-[translate,border-color] duration-(--dur-overlay) ease-out data-scrolled:border-line-faint data-hidden:not-focus-within:-translate-y-full motion-reduce:transition-none"
+  >
+    <div className="mx-auto flex max-w-288 items-center gap-2 px-4 py-2 md:gap-4 md:py-3">
+      <div className="flex shrink-0 items-center gap-1 md:gap-3">
+        <Link to="/" className="flex items-center rounded-tag"><BrandLogo variant="wordmark" className="h-7 md:h-8"/></Link>
+        <Button
+          render={<a {...link('/katalog')} aria-current={isActive('/katalog') ? 'page' : undefined}/>}
+          nativeButton={false}
+          variant="ghost"
+          size="sm"
+          className="type-nav hidden md:inline-flex"
+        >{t('nav.all')}</Button>
+      </div>
 
-      <Link to="/" className="me-auto flex items-center"><BrandLogo variant="wordmark" className="h-9"/></Link>
+      <div
+        data-away={searchAway || undefined}
+        className="flex min-w-0 flex-1 justify-center transition-[opacity,visibility] duration-(--dur-overlay) ease-out data-away:invisible data-away:opacity-0"
+      >
+        <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} inputRef={searchInput}/>
+      </div>
 
-      <form role="search" onSubmit={submitSearch} className="hidden w-full max-w-sm md:block">
-        <Input mode="search" size="sm" value={query} onValueChange={setQuery} placeholder={t('search.label')} aria-label={t('search.label')}/>
-      </form>
-
-      <Button render={<Link to="/katalog"/>} nativeButton={false} variant="ghost" size="icon" className="md:hidden" aria-label={t('search.label')}>
-        <Icon icon={Search} size={16}/>
-      </Button>
-
-      <div className="hidden items-center gap-2 md:flex">{settings}</div>
-
-      <Button render={<Link to="/keranjang"/>} nativeButton={false} variant="ghost" size="sm" aria-label={t('nav.cartAria', {count})}>
-        <Icon icon={Bag} size={16}/>
-        {count > 0 && <Badge count={count} size="sm"/>}
-      </Button>
+      <div className="flex shrink-0 items-center gap-1">
+        <Button
+          variant="ghost"
+          size="icon"
+          className={cn('md:hidden', searchAway && 'hidden')}
+          aria-label={t('search.label')}
+          onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
+        ><Icon icon={Search} size={16}/></Button>
+        <Button render={<Link to="/keranjang"/>} nativeButton={false} variant="ghost" size="sm" className="type-nav" aria-label={t('nav.cartAria', {count})}>
+          <Icon icon={Bag} size={16}/>
+          {count > 0 && <span key={count} className={cn('tabular-nums', count !== firstCount && 'count-in')}>{count}</span>}
+        </Button>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={t('nav.openMenu')}/>}>
+            <Icon icon={Menu} size={16}/>
+          </SheetTrigger>
+          <SheetContent side="end" data-theme="dark" className="glaze data-[side=right]:w-full">
+            <SheetHeader className="md:px-10 md:pt-8">
+              <SheetTitle><BrandLogo variant="wordmark" className="h-8"/></SheetTitle>
+            </SheetHeader>
+            <SheetBody className="justify-between gap-12 pb-8 md:px-10">
+              <nav aria-label={t('nav.mainMenu')} className="pt-6 md:pt-16">
+                <ul className="border-t border-line">
+                  {pageLinks.map(l => <li key={l.href} className="border-b border-line">
+                    <a
+                      {...menuLink(l.href)}
+                      className={cn('block py-3 md:py-4 type-menu text-text-2 transition-colors duration-(--dur-state) ease-out hover:text-text-1', isActive(l.href) && 'text-text-1')}
+                    >{l.label}</a>
+                  </li>)}
+                </ul>
+              </nav>
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <ul aria-label={t('nav.categories')} className="flex flex-wrap gap-x-6 gap-y-3">
+                  {categoryLinks.map(l => <li key={l.href}>
+                    <a
+                      {...menuLink(l.href)}
+                      className={cn('type-label text-text-2 transition-colors duration-(--dur-state) ease-out hover:text-text-1', isActive(l.href) && 'text-text-1 underline underline-offset-4')}
+                    >{l.label}</a>
+                  </li>)}
+                </ul>
+                <div className="flex items-center gap-2">{settings}</div>
+              </div>
+            </SheetBody>
+          </SheetContent>
+        </Sheet>
+      </div>
     </div>
   </header>;
 }

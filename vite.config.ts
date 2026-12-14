@@ -21,7 +21,7 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            {name: 'vendor-icons', test: /node_modules\/@phosphor-icons/},
+            {name: 'vendor-icons', test: /node_modules\/lucide-react/},
             {name: 'vendor-ui', test: /node_modules\/@base-ui/},
             {name: 'vendor-react', test: /node_modules\/(?:react|react-dom|react-router|scheduler)\//},
           ],

@@ -63,7 +63,7 @@ export function CartPage() {
             </ItemDescription>
           </ItemContent>
           <ItemActions className="ms-auto">
-            <NumberInput size="sm" className="w-28" value={r.quantity} min={1} max={r.product.stock[r.size] ?? 1} aria-label={t('cart.qtyAria', {name: r.product.name})} onValueChange={v => v && setQuantity(r.productId, r.size, v)}/>
+            <NumberInput size="sm" className="w-28 pointer-coarse:w-36" value={r.quantity} min={1} max={r.product.stock[r.size] ?? 1} aria-label={t('cart.qtyAria', {name: r.product.name})} onValueChange={v => v && setQuantity(r.productId, r.size, v)}/>
             <Button size="icon-sm" variant="ghost" aria-label={t('cart.removeAria', {name: r.product.name, size: r.size})} onClick={e => removeLine(e.currentTarget.closest<HTMLElement>('[data-slot="item"]'), r.productId, r.size)}>
               <Icon icon={TrashCan}/>
             </Button>

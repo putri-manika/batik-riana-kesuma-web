@@ -1,4 +1,4 @@
-import {Suspense, lazy, useRef, useState} from 'react';
+import {Suspense, lazy, useEffect, useRef, useState} from 'react';
 import {useMatch} from 'react-router';
 import {Icon, Sparkle} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
@@ -21,6 +21,12 @@ export function ChatLauncher() {
     setOpen(next);
     if (next) setHasOpened(true);
   };
+
+  useEffect(() => {
+    const open = () => { setOpen(true); setHasOpened(true); };
+    window.addEventListener('brk:chat', open);
+    return () => window.removeEventListener('brk:chat', open);
+  }, []);
 
   return <Sheet open={open} onOpenChange={handleOpenChange}>
     <div className="fixed end-4 bottom-4 z-(--z-sticky)">

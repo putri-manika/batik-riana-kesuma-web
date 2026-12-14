@@ -5,6 +5,7 @@ import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPa
 import {Button} from '@/components/glaze/ui/button';
 import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle} from '@/components/glaze/ui/empty-state';
 import {FilterBar, FilterBarClear, FilterBarSearch, FilterBarSelect, FilterToggle, useFilteredRows, type FacetField} from '@/components/glaze/ui/filter-bar';
+import {ScrollArea} from '@/components/glaze/ui/scroll-area';
 import {SegmentedControl, SegmentedControlItem} from '@/components/glaze/ui/segmented-control';
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/glaze/ui/select';
 import {ProductGrid} from '@/components/shop/product-card';
@@ -57,7 +58,8 @@ export function CatalogPage() {
   const search = params.get('q') ?? '';
   const inStock = params.get('stok') === '1';
 
-  const [acara, setAcara] = useState<string[]>([]);
+  const acaraKey = params.getAll('acara').join(',');
+  const acara = useMemo(() => (acaraKey ? acaraKey.split(',') : []), [acaraKey]);
   const [ukuran, setUkuran] = useState<string[]>([]);
   const [warna, setWarna] = useState<string[]>([]);
   const [harga, setHarga] = useState<string | null>(null);
@@ -66,6 +68,12 @@ export function CatalogPage() {
   const setSearch = (value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set('q', value); else next.delete('q');
+    setParams(next, {replace: true});
+  };
+  const setAcara = (values: string[]) => {
+    const next = new URLSearchParams(params);
+    next.delete('acara');
+    for (const v of values) next.append('acara', v);
     setParams(next, {replace: true});
   };
   const setInStock = (pressed: boolean) => {
@@ -86,8 +94,9 @@ export function CatalogPage() {
     const next = new URLSearchParams(params);
     next.delete('q');
     next.delete('stok');
+    next.delete('acara');
     setParams(next, {replace: true});
-    setAcara([]); setUkuran([]); setWarna([]); setHarga(null);
+    setUkuran([]); setWarna([]); setHarga(null);
   };
   const setCategory = (value: string) => {
     const next = new URLSearchParams(params);
@@ -115,14 +124,14 @@ export function CatalogPage() {
       <AlertDescription>{t('catalog.offlineText')}</AlertDescription>
     </Alert>}
 
-    <div className="-mx-4 overflow-x-auto px-4 py-1">
+    <ScrollArea orientation="horizontal" className="-mx-4" viewportClassName="px-4 pt-1 pb-1 pointer-fine:pb-3">
       <div className="w-max">
         <SegmentedControl value={category} onValueChange={setCategory} aria-label={t('catalog.categoryAria')}>
           <SegmentedControlItem value="semua">{t('catalog.all')}</SegmentedControlItem>
           {(Object.keys(labels.category) as Category[]).map(c => <SegmentedControlItem key={c} value={c}>{labels.category[c]}</SegmentedControlItem>)}
         </SegmentedControl>
       </div>
-    </div>
+    </ScrollArea>
 
     <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
       <FilterBar aria-label={t('catalog.filterAria')} className="min-w-0 flex-1">

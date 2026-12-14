@@ -1,10 +1,9 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Link, useNavigate, useParams} from 'react-router';
 import {Icon, Retry, Store, Truck} from '@/components/glaze/icon';
 import {Alert, AlertDescription, AlertTitle} from '@/components/glaze/ui/alert';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
 import {Button} from '@/components/glaze/ui/button';
-import {Collapsible, CollapsibleContent, CollapsibleGroup, CollapsibleTrigger} from '@/components/glaze/ui/collapsible';
 import {DataList, DataListItem, DataListLabel, DataListValue} from '@/components/glaze/ui/data-list';
 import {Field, FieldLabel} from '@/components/glaze/ui/field';
 import {NumberInput} from '@/components/glaze/ui/number-input';
@@ -20,6 +19,7 @@ import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
+import {pushRecent} from '@/lib/recent';
 import {useDocumentTitle} from '@/lib/use-title';
 import {NotFoundPage} from './not-found';
 
@@ -43,6 +43,7 @@ function ProductView({product}: {product: Product}) {
   const labels = useLabels();
   const {add} = useCart();
   const navigate = useNavigate();
+  useEffect(() => { pushRecent(product.id); }, [product.id]);
   const sizes = sizeOrder.filter(s => s in product.stock);
   const available = inStockSizes(product);
   const soldOut = totalStock(product) === 0;
@@ -127,9 +128,9 @@ function ProductView({product}: {product: Product}) {
               <Button variant={product.preorder ? 'secondary' : 'primary'} onClick={() => toast.success(t('product.notifyToast'))}>{t('product.notify')}</Button>
             </div>
           : <div className="flex flex-wrap items-end gap-2">
-              <Field className="w-32">
+              <Field className="w-32 pointer-coarse:w-40">
                 <FieldLabel>{t('product.quantity')}</FieldLabel>
-                <NumberInput value={quantity} onValueChange={setQuantity} min={1} max={Math.max(1, stock)}/>
+                <NumberInput size="lg" value={quantity} onValueChange={setQuantity} min={1} max={Math.max(1, stock)}/>
               </Field>
               <Button size="lg" className="flex-1" onClick={addToCart}>{t('product.addToCart')}</Button>
             </div>}
@@ -138,26 +139,24 @@ function ProductView({product}: {product: Product}) {
           {services.map(s => <li key={s.text} className="flex items-center gap-2 type-body-sm text-text-2"><Icon icon={s.icon} size={16}/>{t(s.text)}</li>)}
         </ul>
 
-        <CollapsibleGroup>
-          <Collapsible value="detail">
-            <CollapsibleTrigger>{t('product.details')}</CollapsibleTrigger>
-            <CollapsibleContent>
-              <DataList>
-                {product.technique && <DataListItem><DataListLabel>{t('product.technique')}</DataListLabel><DataListValue>{labels.technique[product.technique]}</DataListValue></DataListItem>}
-                <DataListItem><DataListLabel>{t('product.colour')}</DataListLabel><DataListValue>{colours}</DataListValue></DataListItem>
-                <DataListItem><DataListLabel>{t('product.suitableFor')}</DataListLabel><DataListValue>{product.occasions.map(o => labels.occasion[o]).join(', ')}</DataListValue></DataListItem>
-              </DataList>
-            </CollapsibleContent>
-          </Collapsible>
-          <Collapsible value="bahan">
-            <CollapsibleTrigger>{t('product.materialCare')}</CollapsibleTrigger>
-            <CollapsibleContent><p className="type-body-sm text-text-2">{product.material ? `${product.material}.` : t('product.materialUnknown')} {t('product.careGuide')}</p></CollapsibleContent>
-          </Collapsible>
-          <Collapsible value="kirim">
-            <CollapsibleTrigger>{t('product.shipping')}</CollapsibleTrigger>
-            <CollapsibleContent><p className="type-body-sm text-text-2">{t('product.shippingText')}</p></CollapsibleContent>
-          </Collapsible>
-        </CollapsibleGroup>
+        <div className="flex flex-col divide-y divide-line-faint border-y border-line-faint">
+          <section aria-labelledby="detail" className="flex flex-col gap-3 py-5">
+            <h2 id="detail" className="type-heading-sm text-text-1">{t('product.details')}</h2>
+            <DataList>
+              {product.technique && <DataListItem><DataListLabel>{t('product.technique')}</DataListLabel><DataListValue>{labels.technique[product.technique]}</DataListValue></DataListItem>}
+              <DataListItem><DataListLabel>{t('product.colour')}</DataListLabel><DataListValue>{colours}</DataListValue></DataListItem>
+              <DataListItem><DataListLabel>{t('product.suitableFor')}</DataListLabel><DataListValue>{product.occasions.map(o => labels.occasion[o]).join(', ')}</DataListValue></DataListItem>
+            </DataList>
+          </section>
+          <section aria-labelledby="bahan" className="flex flex-col gap-2 py-5">
+            <h2 id="bahan" className="type-heading-sm text-text-1">{t('product.materialCare')}</h2>
+            <p className="type-body-sm text-text-2">{product.material ? `${product.material}.` : t('product.materialUnknown')} {t('product.careGuide')}</p>
+          </section>
+          <section aria-labelledby="kirim" className="flex flex-col gap-2 py-5">
+            <h2 id="kirim" className="type-heading-sm text-text-1">{t('product.shipping')}</h2>
+            <p className="type-body-sm text-text-2">{t('product.shippingText')}</p>
+          </section>
+        </div>
       </div>
     </div>
 
