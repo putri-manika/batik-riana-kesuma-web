@@ -46,6 +46,24 @@ export const occasionLabels: Record<Occasion, string> = {
 export const categories = Object.keys(categoryLabels) as Category[];
 export const occasions = Object.keys(occasionLabels) as Occasion[];
 
+export const IFW_COLLECTION_SLUG = 'ifw-2026';
+
+// Curated silk, batik tulis, and runway-tier pieces featured under Indonesia Fashion Week 2026.
+export const ifwProductIds = new Set([
+  'BRK-019',
+  'BRK-017',
+  'BRK-024',
+  'BRK-016',
+  'BRK-015',
+  'BRK-021',
+  'BRK-022',
+  'BRK-023',
+  'BRK-013',
+  'BRK-018',
+]);
+
+export const isIfwProduct = (p: Product) => ifwProductIds.has(p.id);
+
 export const sizeOrder: Size[] = ['XS', 'S', 'M', 'L', 'XL', '3L', 'All size'];
 
 export const budgets = [

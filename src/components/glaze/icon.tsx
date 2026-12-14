@@ -1,8 +1,30 @@
+import {forwardRef} from 'react';
 import type {LucideIcon, LucideProps} from 'lucide-react';
 import {
   ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BrainIcon, CalendarIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronsUpDownIcon, CircleAlertIcon, CircleCheckIcon, CircleXIcon, ClockIcon, CodeIcon, Columns2Icon, CopyIcon, CornerDownLeftIcon, CornerDownRightIcon, DownloadIcon, EllipsisIcon, EyeIcon, EyeOffIcon, FileIcon, FileArchiveIcon, FileAudioIcon, FileCodeIcon, FileImageIcon, FileSpreadsheetIcon, FileTextIcon, FileVideoIcon, FoldVerticalIcon, FunnelIcon, GlobeIcon, HandIcon, HeartIcon, HourglassIcon, InboxIcon, InfoIcon, KeyIcon, LinkIcon, LoaderCircleIcon, LockIcon, MenuIcon, MessageCircleIcon, MicIcon, MicOffIcon, MinusIcon, MoonIcon, PaperclipIcon, PauseIcon, PencilIcon, PlayIcon, PlusIcon, RotateCwIcon, RulerIcon, SearchIcon, SendHorizontalIcon, SettingsIcon, ShieldOffIcon, ShoppingBagIcon, SparkleIcon, SquareIcon, SquareArrowOutUpRightIcon, SquareTerminalIcon, StarIcon, StoreIcon, SunIcon, TableIcon, Trash2Icon, TriangleAlertIcon, TruckIcon, Undo2Icon, UnfoldVerticalIcon, UploadIcon, UserIcon, WrapTextIcon, WrenchIcon, XIcon,
 } from 'lucide-react';
 import {cn} from '@/lib/glaze/utils';
+
+export const Instagram: LucideIcon = forwardRef<SVGSVGElement, LucideProps>(function Instagram(
+  {size = 24, strokeWidth = 2, ...props},
+  ref,
+) {
+  return <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+  </svg>;
+});
+
+export const WhatsApp: LucideIcon = forwardRef<SVGSVGElement, LucideProps>(function WhatsApp(
+  {size = 24, strokeWidth = 2, ...props},
+  ref,
+) {
+  return <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"/>
+    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+  </svg>;
+});
 
 export const Add = PlusIcon;
 export const Bag = ShoppingBagIcon;

@@ -4,7 +4,7 @@ import {FollowUps} from '@/components/glaze/ai/follow-ups';
 import {AgentTurn} from '@/components/glaze/ai/message';
 import {PromptInput} from '@/components/glaze/ai/prompt-input';
 import {Response} from '@/components/glaze/ai/response';
-import {Add, Chat, Icon} from '@/components/glaze/icon';
+import {Add, Icon, WhatsApp} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemLink, ItemMedia, ItemTitle} from '@/components/glaze/ui/item';
 import {toast} from '@/components/glaze/ui/toast';
@@ -15,12 +15,10 @@ import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
 import {useLocale, type LocaleValue} from '@/lib/i18n/locale-context';
+import {whatsappUrl} from '@/lib/social';
 import {useNavLink} from '@/lib/use-nav-link';
 
 type T = LocaleValue['t'];
-
-// Team test number for the "contact admin" button, digits only, e.g. 6281234567890.
-const ADMIN_WA = import.meta.env.VITE_ADMIN_WA as string | undefined;
 
 const greetingFor = (t: T, product?: Product): ChatReply => product
   ? {
@@ -145,10 +143,10 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
     />
     <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="type-caption text-text-3">{t('chat.disclaimer')}</p>
-      {ADMIN_WA && <Button
+      <Button
         variant="ghost" size="sm" nativeButton={false}
-        render={<a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(product ? t('chat.waProduct', {name: product.name}) : t('chat.waGeneral'))}`} target="_blank" rel="noreferrer"/>}
-      ><Icon icon={Chat}/>{t('chat.contactAdmin')}</Button>}
+        render={<a href={whatsappUrl(product ? t('chat.waProduct', {name: product.name}) : t('chat.waGeneral'))} target="_blank" rel="noreferrer"/>}
+      ><Icon icon={WhatsApp}/>{t('chat.contactAdmin')}</Button>
     </div>
   </div>;
 }

@@ -21,7 +21,7 @@ const fieldTriggerClass = cn(
 );
 
 const fieldTriggerSize: Record<SelectSize, string> = {
-  sm: `${controlHeight.sm} [--field-h:auto] px-2.5 type-caption [&_svg]:size-(--icon-sm)`,
+  sm: `${controlHeight.sm} [--field-h:auto] px-3 type-label-sm [&_svg]:size-(--icon-sm)`,
   default: `${controlHeight.default} [--field-h:auto] type-body-sm [&_svg]:size-(--icon)`,
   lg: `${controlHeight.lg} [--field-h:auto] px-3.5 type-body [&_svg]:size-(--icon-lg)`,
 };

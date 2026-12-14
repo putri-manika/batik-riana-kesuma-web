@@ -1,12 +1,15 @@
 import {useState, type FormEvent} from 'react';
-import {Link} from 'react-router';
-import {ArrowRight, ArrowUpRight, Icon} from '@/components/glaze/icon';
+import {Link, useLocation} from 'react-router';
+import {ArrowRight, ArrowUpRight, Icon, Instagram, WhatsApp} from '@/components/glaze/icon';
 import {InputAction, InputControl, InputRoot, InputTrailing} from '@/components/glaze/ui/input';
 import {toast} from '@/components/glaze/ui/toast';
-import type {Category} from '@/data/products';
+import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
+import {cn} from '@/lib/glaze/utils';
+import {INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, whatsappUrl} from '@/lib/social';
 import {BrandLogo} from '@/components/site/brand-logo';
+import {ParangFrieze} from '@/components/site/parang-frieze';
 
 const showrooms = [
   {city: 'Solo', place: 'Kepatihan'},
@@ -20,15 +23,23 @@ const mapsUrl = (place: string, city: string) => `https://www.google.com/maps/se
 export function SiteFooter() {
   const {t} = useLocale();
   const labels = useLabels();
+  const {pathname} = useLocation();
   const [email, setEmail] = useState('');
 
   const groups = [
-    {title: t('footer.shop'), links: (Object.keys(labels.category) as Category[]).map(c => ({to: `/katalog?kategori=${c}`, label: labels.category[c]}))},
+    {title: t('footer.shop'), links: [
+      {to: `/katalog?kategori=${IFW_COLLECTION_SLUG}`, label: t('catalog.ifwTab')},
+      ...(Object.keys(labels.category) as Category[]).map(c => ({to: `/katalog?kategori=${c}`, label: labels.category[c]})),
+    ]},
     {title: t('footer.help'), links: [
       {to: '/katalog', label: t('nav.all')},
       {to: '/katalog?stok=1', label: t('footer.inStock')},
       {to: '/keranjang', label: t('nav.cart')},
     ]},
+  ];
+  const socialLinks = [
+    {href: INSTAGRAM_URL, label: INSTAGRAM_HANDLE, aria: t('social.instagramAria'), icon: Instagram},
+    {href: whatsappUrl(t('social.waGreeting')), label: WHATSAPP_DISPLAY, aria: t('social.whatsappAria'), icon: WhatsApp},
   ];
 
   const subscribe = (e: FormEvent) => {
@@ -38,7 +49,8 @@ export function SiteFooter() {
     setEmail('');
   };
 
-  return <footer data-theme="dark" className="mt-16">
+  return <footer data-theme="dark" className={cn(pathname !== '/' && 'mt-16')}>
+    <ParangFrieze/>
     <div className="glaze bg-page text-text-1">
       <div className="mx-auto flex max-w-288 flex-col gap-14 px-4 pt-14 pb-20 sm:pb-16 md:gap-20 md:pt-20">
         <div className="grid gap-14 md:grid-cols-12 md:gap-16">
@@ -72,10 +84,18 @@ export function SiteFooter() {
             <p className="type-label text-text-2">{g.title}</p>
             {g.links.map(l => <Link key={l.to} to={l.to} className="type-body text-text-1 transition-colors duration-(--dur-state) ease-out hover:text-text-2 pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center">{l.label}</Link>)}
           </nav>)}
+          <nav aria-label={t('footer.connect')} className="col-span-2 flex flex-col gap-2 md:col-span-4">
+            <p className="type-label text-text-2">{t('footer.connect')}</p>
+            {socialLinks.map(s => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" aria-label={s.aria} className="group inline-flex items-center gap-2 type-body text-text-1 transition-colors duration-(--dur-state) ease-out hover:text-text-2 pointer-coarse:min-h-11">
+              <Icon icon={s.icon} size={16} className="text-text-2 transition-colors duration-(--dur-state) ease-out group-hover:text-text-1"/>
+              <span>{s.label}</span>
+              <Icon icon={ArrowUpRight} size={14} className="text-text-3 transition-[translate,color] duration-(--dur-state) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-1"/>
+            </a>)}
+          </nav>
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
-          <BrandLogo variant="wordmark" className="h-8"/>
+          <BrandLogo variant="full" className="h-10"/>
           <p className="type-caption text-text-3">{t('footer.legal')}</p>
         </div>
       </div>

@@ -95,7 +95,7 @@ for (const width of [390, 1280]) {
       assert.ok(tabBox && tabBox.width >= 60, `Kemeja wanita category tab should not be crushed (width=${tabBox?.width})`);
       await page.getByRole('searchbox', {name: 'Cari koleksi'}).fill('tidakadaprodukini');
       await page.getByText('Belum ada batik yang cocok').waitFor();
-      await page.getByRole('button', {name: 'Hapus semua saringan'}).click();
+      await page.getByRole('button', {name: 'Hapus semua filter'}).click();
       await page.getByRole('link', {name: 'Atasan Kemeja Kerja Pria Batik Katun Motif Parang'}).waitFor();
       assert.deepEqual(errors, []);
       await page.close();

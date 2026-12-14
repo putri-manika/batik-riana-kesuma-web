@@ -1,11 +1,12 @@
 import {Suspense, lazy, useEffect, useRef, useState} from 'react';
 import {useMatch} from 'react-router';
-import {Icon, Sparkle} from '@/components/glaze/icon';
+import {Icon, Sparkle, WhatsApp} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
 import {Skeleton, SkeletonText} from '@/components/glaze/ui/skeleton';
 import {coarsePointer} from '@/lib/glaze/portal';
 import {useLocale} from '@/lib/i18n/locale-context';
+import {whatsappUrl} from '@/lib/social';
 
 const ChatPanel = lazy(() => import('./chat-panel').then(m => ({default: m.ChatPanel})));
 
@@ -29,7 +30,16 @@ export function ChatLauncher() {
   }, []);
 
   return <Sheet open={open} onOpenChange={handleOpenChange}>
-    <div className="fixed end-4 bottom-4 z-(--z-sticky)">
+    <div className="fixed end-4 bottom-4 z-(--z-sticky) flex items-center gap-2">
+      <Button
+        render={<a href={whatsappUrl(t('social.waGreeting'))} target="_blank" rel="noreferrer"/>}
+        nativeButton={false}
+        variant="secondary"
+        size="icon"
+        aria-label={t('social.whatsappAria')}
+      >
+        <Icon icon={WhatsApp} size={16}/>
+      </Button>
       <SheetTrigger render={<Button/>}>
         <Icon icon={Sparkle}/>{t('chat.launcher')}
       </SheetTrigger>

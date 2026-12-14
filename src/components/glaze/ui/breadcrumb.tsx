@@ -15,7 +15,7 @@ function Breadcrumb({className, ...props}: React.ComponentProps<'nav'>) {
 function BreadcrumbList({className, ...props}: React.ComponentProps<'ol'>) {
   return <ol
     data-slot="breadcrumb-list"
-    className={cn('flex min-h-(--control-sm) min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 type-label text-text-2 wrap-break-word', className)}
+    className={cn('flex min-h-(--control-sm) min-w-0 flex-wrap items-center gap-x-2 gap-y-1 type-body-sm text-text-2 wrap-break-word', className)}
     {...props}
   />;
 }
@@ -43,7 +43,7 @@ function BreadcrumbPage({className, ...props}: React.ComponentProps<'span'>) {
   return <span
     data-slot="breadcrumb-page"
     aria-current="page"
-    className={cn('inline-flex min-w-0 items-center gap-1.5 text-text-1 [&_svg]:shrink-0', className)}
+    className={cn('inline-flex min-w-0 items-center gap-1.5 font-medium text-text-1 [&_svg]:shrink-0', className)}
     {...props}
   />;
 }

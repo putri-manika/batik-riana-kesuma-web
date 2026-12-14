@@ -98,14 +98,14 @@ function ProductView({product}: {product: Product}) {
     window.dispatchEvent(new CustomEvent<CartAddDetail>('brk:cart-add', {detail: {rect: img.getBoundingClientRect(), src: img.currentSrc || img.src, from: count, done}}));
   };
 
-  return <div className="mx-auto flex max-w-288 flex-col gap-12 px-4 pt-6">
+  return <div className="mx-auto flex max-w-288 flex-col gap-5 px-4 pt-4 md:gap-10 md:pt-6">
     <Breadcrumb>
-      <BreadcrumbList className="flex-nowrap">
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbList className="flex-nowrap gap-x-2 type-body-sm">
+        <BreadcrumbItem className="shrink-0"><BreadcrumbLink className="whitespace-nowrap" render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to={`/katalog?kategori=${product.category}`}/>}>{labels.category[product.category]}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem className="shrink-0"><BreadcrumbLink className="whitespace-nowrap" render={<Link to={`/katalog?kategori=${product.category}`}/>}>{labels.category[product.category]}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
-        <BreadcrumbItem><BreadcrumbPage><span className="truncate">{product.name}</span></BreadcrumbPage></BreadcrumbItem>
+        <BreadcrumbItem className="min-w-0 flex-1"><BreadcrumbPage className="min-w-0 font-medium"><span className="truncate">{product.name}</span></BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
 

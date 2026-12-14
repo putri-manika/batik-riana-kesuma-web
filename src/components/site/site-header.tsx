@@ -3,7 +3,7 @@ import {Link, useLocation, useSearchParams} from 'react-router';
 import {Bag, Dark, Icon, Light, Menu, Search} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
-import type {Category} from '@/data/products';
+import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
 import {useCart} from '@/lib/cart';
 import {cn} from '@/lib/glaze/utils';
 import {useLocale} from '@/lib/i18n/locale-context';
@@ -39,7 +39,10 @@ export function SiteHeader() {
     {href: '/katalog', label: t('nav.all')},
     {href: '/keranjang', label: t('nav.cart')},
   ];
-  const categoryLinks = (Object.keys(labels.category) as Category[]).map(c => ({href: `/katalog?kategori=${c}`, label: labels.category[c]}));
+  const categoryLinks = [
+    {href: `/katalog?kategori=${IFW_COLLECTION_SLUG}`, label: t('catalog.ifwTab')},
+    ...(Object.keys(labels.category) as Category[]).map(c => ({href: `/katalog?kategori=${c}`, label: labels.category[c]})),
+  ];
   const menuLink = (href: string) => ({
     ...link(href),
     onClick: (e: MouseEvent<HTMLAnchorElement>) => { link(href).onClick(e); setMenuOpen(false); },
