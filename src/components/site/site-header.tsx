@@ -12,6 +12,7 @@ import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
+import {BrandLogo} from '@/components/site/brand-logo';
 
 export function SiteHeader() {
   const {count} = useCart();
@@ -76,7 +77,7 @@ export function SiteHeader() {
         </SheetTrigger>
         <SheetContent side="start" data-theme="dark" className="glaze data-[side=left]:w-full">
           <SheetHeader className="md:px-10 md:pt-8">
-            <SheetTitle className="type-brand text-text-2">{t('brand')}</SheetTitle>
+            <SheetTitle><BrandLogo variant="wordmark" className="h-8"/></SheetTitle>
           </SheetHeader>
           <SheetBody className="justify-between gap-12 pb-8 md:px-10">
             <nav aria-label={t('nav.mainMenu')} className="pt-6 md:pt-16">
@@ -104,7 +105,7 @@ export function SiteHeader() {
         </SheetContent>
       </Sheet>
 
-      <Link to="/" className="me-auto type-brand text-text-1 whitespace-nowrap">{t('brand')}</Link>
+      <Link to="/" className="me-auto flex items-center"><BrandLogo variant="wordmark" className="h-9"/></Link>
 
       <form role="search" onSubmit={submitSearch} className="hidden w-full max-w-sm md:block">
         <Input mode="search" size="sm" value={query} onValueChange={setQuery} placeholder={t('search.label')} aria-label={t('search.label')}/>

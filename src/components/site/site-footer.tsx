@@ -7,6 +7,7 @@ import {toast} from '@/components/glaze/ui/toast';
 import type {Category} from '@/data/products';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
+import {BrandLogo} from '@/components/site/brand-logo';
 
 const showrooms = ['Bintaro Jaya, Tangerang', 'Kepatihan, Solo', 'Plaza Indonesia, Jakarta', 'Tunjungan Plaza, Surabaya'];
 
@@ -34,7 +35,7 @@ export function SiteFooter() {
   return <footer className="mt-16 border-t border-line-faint bg-paper">
     <div className="mx-auto grid max-w-288 gap-8 px-4 py-10 md:grid-cols-4">
       <div className="flex flex-col gap-2">
-        <p className="type-heading text-text-1">{t('brand')}</p>
+        <BrandLogo className="h-auto w-full max-w-61 self-start"/>
       </div>
       {groups.map(g => <nav key={g.title} aria-label={g.title} className="flex flex-col gap-2">
         <p className="type-label text-text-1">{g.title}</p>
