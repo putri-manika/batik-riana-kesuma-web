@@ -1,4 +1,4 @@
-import {categoryLabels, inStockSizes, occasionLabels, similarProducts, techniqueLabels, totalStock, type Category, type Occasion, type Product} from './catalog';
+import {categoryLabels, inStockSizes, occasionLabels, similarProducts, techniqueLabels, totalStock, variantPrices, type Category, type Occasion, type Product} from './catalog';
 import {formatRupiah} from './format';
 import {FREE_SHIPPING_MIN, PREORDER, SHIPPING_FEE} from './pricing';
 
@@ -29,6 +29,8 @@ const categoryWords: [RegExp, Category][] = [
   [/outer|blazer|kimono/, 'outer'],
   [/blouse|blus/, 'blouse'],
   [/kain batik|kain panjang|jarik|sarimbit/, 'kain'],
+  [/kebaya/, 'kebaya'],
+  [/shawl|selendang|syal/, 'shawl'],
 ];
 
 const occasionWords: [RegExp, Occasion][] = [
@@ -167,7 +169,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
 // the budget the shopper wrote in the question. Returns false when one is made up.
 export function pricesAreReal(text: string, all: Product[], question = '') {
   const budget = parseBudget(question.toLowerCase());
-  const known = new Set(all.map(p => p.price).concat([FREE_SHIPPING_MIN, SHIPPING_FEE], budget ? [budget] : []));
+  const known = new Set(all.map(p => p.price).concat(variantPrices, [FREE_SHIPPING_MIN, SHIPPING_FEE], budget ? [budget] : []));
   const amounts = [...text.matchAll(/rp\s?([\d.]+)/gi)].map(m => Number(m[1].replace(/\./g, '')));
   return amounts.every(a => known.has(a));
 }

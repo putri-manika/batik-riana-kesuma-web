@@ -18,7 +18,7 @@ export const labels: Record<Locale, Labels> = {
     colour: {},
   },
   en: {
-    category: {'kemeja-wanita': "Women's shirts", 'kemeja-pria': "Men's shirts", kain: 'Batik cloth', dress: 'Dresses', outer: 'Outers & blazers', blouse: 'Blouses'},
+    category: {'kemeja-wanita': "Women's shirts", 'kemeja-pria': "Men's shirts", kain: 'Batik cloth', dress: 'Dresses', outer: 'Outers & blazers', blouse: 'Blouses', kebaya: 'Kebaya', shawl: 'Shawls & selendang'},
     technique: {tulis: 'Hand-drawn batik'},
     occasion: {formal: 'Formal', 'semi-formal': 'Semi-formal', kasual: 'Casual'},
     budget: {'lt-1000': 'Under Rp 1.000.000', '1000-2000': 'Rp 1 to 2 million', 'gt-2000': 'Over 2 million'},

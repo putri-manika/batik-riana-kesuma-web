@@ -9,7 +9,7 @@ const byId = (id: string) => all.find(p => p.id === id)!;
 
 describe('dataset', () => {
   it('maps every Data Science product to a known category, occasion and size', () => {
-    assert.equal(all.length, 30);
+    assert.equal(all.length, 78);
     for (const p of all) {
       assert.ok(categories.includes(p.category), p.id);
       assert.ok(p.occasions.length === 1 && occasions.includes(p.occasions[0]), p.id);

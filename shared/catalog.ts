@@ -4,7 +4,7 @@
 // Names and prices follow the Figma file. The API seeds Postgres from this list.
 import dataset from './data/catalog.json';
 
-export type Category = 'kemeja-wanita' | 'kemeja-pria' | 'kain' | 'dress' | 'outer' | 'blouse';
+export type Category = 'kemeja-wanita' | 'kemeja-pria' | 'kain' | 'dress' | 'outer' | 'blouse' | 'kebaya' | 'shawl';
 export type Technique = 'tulis';
 export type Occasion = 'formal' | 'semi-formal' | 'kasual';
 export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | '3L' | 'All size';
@@ -31,6 +31,8 @@ export const categoryLabels: Record<Category, string> = {
   dress: 'Dress',
   outer: 'Outer & blazer',
   blouse: 'Blouse',
+  kebaya: 'Kebaya',
+  shawl: 'Shawl & selendang',
 };
 
 export const techniqueLabels: Record<Technique, string> = {
@@ -77,10 +79,11 @@ type DatasetProduct = (typeof dataset)[number];
 
 const categoryByName: Record<string, Category> = {
   'Kemeja Wanita': 'kemeja-wanita', 'Kemeja Pria': 'kemeja-pria', Kain: 'kain', Dress: 'dress', 'Outer / Blazer': 'outer', Blouse: 'blouse',
+  Kebaya: 'kebaya', 'Shawl / Selendang': 'shawl',
 };
 const occasionByName: Record<string, Occasion> = {Formal: 'formal', 'Semi-Formal': 'semi-formal', Kasual: 'kasual'};
 const sizeByName: Record<string, Size> = {
-  XS: 'XS', S: 'S', M: 'M', L: 'L', XL: 'XL', '3L': '3L', 'All Size': 'All size', 'Kain (200 x 105 cm)': 'All size',
+  XS: 'XS', S: 'S', M: 'M', L: 'L', XL: 'XL', '3L': '3L', 'All Size': 'All size', 'Kain (200 x 105 cm)': 'All size', 'Request by PO': 'All size',
 };
 
 function fromDataset(r: DatasetProduct): Product {
@@ -101,6 +104,8 @@ function fromDataset(r: DatasetProduct): Product {
 }
 
 export const seedProducts: Product[] = dataset.map(fromDataset);
+
+export const variantPrices = dataset.flatMap(r => ('variants' in r ? r.variants : []).map(v => v.price_idr));
 
 export const inStockSizes = (p: Product) => sizeOrder.filter(s => (p.stock[s] ?? 0) > 0);
 export const totalStock = (p: Product) => Object.values(p.stock).reduce((a, b) => a + (b ?? 0), 0);
