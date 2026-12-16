@@ -8,6 +8,18 @@
 | Browser, phone and desktop | `npm run e2e` | `e2e/flows.test.mjs` |
 | Types, Glaze lint, build | `npm run typecheck`, `npm run lint:glaze`, `npm run build` | |
 
+## Results, 15 December 2026
+
+Run on Node 26 after the chat work (messy messages, handoff to the admin). The Postgres suite ran against a local PostgreSQL 17.
+
+| Suite | Passed | Failed |
+|-|-|-|
+| Shared logic and ID/EN messages | 18 | 0 |
+| API, memory store | 28 | 0 |
+| API, Postgres store | 5 | 0 |
+| Browser at 390 px and 1280 px, plus chat at 390 px | 26 (8 + 8 + 10) | 0 |
+| Type check, oxlint, Glaze lint, build | pass (0 warnings) | |
+
 ## Results, 13 December 2026
 
 Run on Node 26 after the switch to the Data Science dataset. The Postgres suite ran against a local PostgreSQL 17. The browser suite ran again after the product photos were added.
@@ -37,6 +49,27 @@ Run on Node 26 after the switch to the Data Science dataset. The Postgres suite 
 | API down | Catalog notice, chat answers from the device with a note, order saved on the device with a note | Pass |
 | No browser errors in the console on these pages | None | Pass |
 
+### How people chat (browser, 390 px)
+
+The AI service is stubbed in the browser where a case needs it (slow, failing, template answer, `handoff`), so these runs do not depend on the FastAPI service.
+
+| Case | Expected | Result |
+|-|-|-|
+| Slang, typos, emoji only (`kak ukuran l ada ga?`, `kmeja cowo buat kondang brp gan`, `🙏🙏`) | Stock for that size, men's formal shirts, a friendly prompt | Pass |
+| Whitespace only, Enter while an IME is composing | Nothing sent, text stays | Pass |
+| Shift+Enter, then Enter | One question with a line break | Pass |
+| Double click on Kirim | One request | Pass |
+| Two quick messages while the first is loading | First request cancelled, both asked together, one answer after both bubbles | Pass |
+| Answer slower than 4 s, then the API falls back on timeout | "Asisten AI sedang lambat", then the template note and Tanya lagi; asking again replaces the answer | Pass |
+| API answers 500, then 429 | Error with Coba lagi, the question stays; quick replies and the product card's add button still work after an error | Pass |
+| Network down for the chat | Offline answer with Tanya lagi; asking again reaches the server | Pass |
+| Unsent text, then reload | The text is still in the box | Pass |
+| Close the panel while an answer loads, reopen | The answer is there; the next request carries the dialog `slots` | Pass |
+| Reload while an answer loads | "Pertanyaan ini belum dijawab" with Coba lagi | Pass |
+| "mau ngomong sama orang", a complaint, an AI answer with `handoff` | "Hubungi admin" opens `wa.me/6280000000000` with the message filled in; the AI's own WhatsApp link is used when it sends one | Pass |
+| 600 typed characters, a 700-character paste, a 300-character paste | Typed: not sent, text kept, limit shown. Long paste: refused with the limit. Short paste: sent whole | Pass |
+| Product page for `BRK-999`, "BRK-999 masih ada?", a question outside the shop | No product id sent; "Kode BRK-999 tidak ada di katalog"; the shop-only answer | Pass |
+
 ### Incomplete or wrong input (API)
 
 | Case | Expected | Result |
@@ -61,6 +94,9 @@ Run on Node 26 after the switch to the Data Science dataset. The Postgres suite 
 | AI service unreachable | Template answer, `reason: unreachable` | Pass |
 | AI answer with a made-up price | Template answer with the real price, `reason: unverified` | Pass |
 | AI answer with unknown product ids | Unknown ids dropped | Pass |
+| AI answer with `handoff` | Passed on as `{text, url}`; `url` kept only for a WhatsApp link | Pass |
+| Complaint or request for a person, no AI | Template answer with `handoff` | Pass |
+| Unknown `productId` with the question | Ignored, general answer | Pass |
 
 ### Language toggle (ID/EN)
 

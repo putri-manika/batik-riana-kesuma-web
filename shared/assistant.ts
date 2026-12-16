@@ -1,4 +1,4 @@
-import {categoryLabels, inStockSizes, occasionLabels, similarProducts, techniqueLabels, totalStock, variantPrices, type Category, type Occasion, type Product} from './catalog';
+import {categoryLabels, inStockSizes, occasionLabels, similarProducts, sizeOrder, techniqueLabels, totalStock, variantPrices, type Category, type Occasion, type Product, type Size} from './catalog';
 import {formatRupiah} from './format';
 import {FREE_SHIPPING_MIN, PREORDER, SHIPPING_FEE} from './pricing';
 
@@ -7,11 +7,65 @@ import {FREE_SHIPPING_MIN, PREORDER, SHIPPING_FEE} from './pricing';
 // The API uses this when the AI service is slow or down; the web app uses it when
 // the API itself cannot be reached.
 
+export type Handoff = {text: string; url?: string};
+
 export type AssistantAnswer = {
   text: string;
   productIds: string[];
   followUps: string[];
+  handoff?: Handoff;
 };
+
+const slang: Record<string, string> = {
+  brp: 'berapa', brapa: 'berapa', berapaan: 'berapa', hrg: 'harga', hrga: 'harga', price: 'harga', pricenya: 'harga', cost: 'harga',
+  bs: 'bisa', bsa: 'bisa', ga: 'tidak', gak: 'tidak', gk: 'tidak', nggak: 'tidak', ngga: 'tidak', enggak: 'tidak', engga: 'tidak', tdk: 'tidak', kagak: 'tidak',
+  ad: 'ada', ready: 'ada', available: 'ada', stock: 'stok', sz: 'size', uk: 'ukuran', yg: 'yang', utk: 'untuk', dgn: 'dengan', dg: 'dengan',
+  kmj: 'kemeja', kmeja: 'kemeja', shirt: 'kemeja', bju: 'baju', cwk: 'cewek', cwe: 'cewek', cowo: 'cowok', cwo: 'cowok', men: 'pria', women: 'wanita',
+  kondang: 'kondangan', wedding: 'nikah', nikahan: 'nikah', party: 'pesta', office: 'kantor', work: 'kerja',
+  under: 'bawah', below: 'bawah', shipping: 'ongkir', delivery: 'pengiriman', return: 'retur', exchange: 'tukar',
+  fabric: 'bahan', wash: 'cuci', krm: 'kirim', sampe: 'sampai', nyampe: 'sampai', dateng: 'datang', gw: 'saya', gue: 'saya', aq: 'aku',
+};
+
+const vocab = ['kemeja', 'kondangan', 'ukuran', 'harga', 'ongkir', 'pengiriman', 'bahan', 'dress', 'blouse', 'kebaya', 'selendang', 'outer', 'budget', 'formal', 'kasual', 'santai', 'retur', 'tukar', 'showroom', 'rekomendasi', 'admin', 'komplain', 'wanita', 'perempuan', 'batik', 'tersedia', 'pesta', 'kantor'];
+
+function nearWord(word: string) {
+  if (word.length < 5) return word;
+  for (const v of vocab) {
+    if (v[0] !== word[0] || Math.abs(v.length - word.length) > 1) continue;
+    let i = 0;
+    while (i < v.length && v[i] === word[i]) i++;
+    const a = v.slice(i), b = word.slice(i);
+    if (a.slice(1) === b.slice(1) || a.slice(1) === b || a === b.slice(1) || (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2))) return v;
+  }
+  return word;
+}
+
+export function normalizeQuestion(question: string) {
+  return question.toLowerCase().replace(/\s+/g, ' ').trim()
+    .replace(/(\p{L})\1{2,}/gu, '$1')
+    .replace(/how much/g, 'berapa')
+    .replace(/[\p{L}\p{N}]+/gu, w => slang[w] ?? nearWord(w));
+}
+
+const asksAdmin = /admin|\bcs\b|customer service|operator|(ngomong|bicara|chat|ngobrol|hubungi|sambungkan|tanya|telepon) (sama|dengan|ke|ama) (orang|manusia|admin|cs|pemilik|owner)|orang (asli|beneran)|\bhuman\b|real person|talk to (a )?(person|human|someone)/;
+const complains = /kecewa|komplain|complain|keluh|marah|kesel|kesal|nyesel|menyesal|ngecewain|penipu|nipu|ditipu|\bscam\b|refund|salah kirim|(belum|tidak) (sampai|datang|diterima|dikirim)|(barang|pesanan|paket)\w* (rusak|cacat|robek|sobek)|lama banget|lambat banget|\bparah\b|bangsat|anjing|goblok|tolol|\bbego\b|brengsek|sialan|\bwtf\b/;
+
+function handoffAnswer(question: string, text: string, product?: Product): AssistantAnswer {
+  const about = product ? ` soal ${product.name}` : '';
+  return {
+    text,
+    productIds: [],
+    followUps: [],
+    handoff: {text: `Halo admin Batik Riana Kesuma, saya butuh bantuan${about}: ${question.trim().slice(0, 300)}`},
+  };
+}
+
+function parseSize(text: string): Size | null {
+  const m = text.match(/(?:ukuran|size)\s*(xs|s|m|l|xl|3l|all size)\b/);
+  return m ? sizeOrder.find(s => s.toLowerCase() === m[1]) ?? null : null;
+}
+
+export const careGuide = 'Cuci manual atau dry clean dengan lerak, rendam terpisah, jangan diperas, dan jemur tanpa sinar matahari langsung.';
 
 export const faq: {id: string; keys: RegExp; answer: string}[] = [
   {id: 'ongkir', keys: /ongkir|kirim|pengiriman/, answer: 'Gratis ongkir untuk belanja minimal Rp 1.000.000. Di bawah itu ongkir dihitung saat checkout, sampai dalam 2 sampai 5 hari kerja.'},
@@ -19,6 +73,7 @@ export const faq: {id: string; keys: RegExp; answer: string}[] = [
   {id: 'showroom', keys: /showroom|toko|alamat|outlet/, answer: 'Showroom kami ada di Bintaro Jaya, Kepatihan Solo, Plaza Indonesia, dan Tunjungan Plaza Surabaya.'},
   {id: 'bayar', keys: /bayar|pembayaran|transfer|cod/, answer: 'Di prototipe ini kamu bisa coba checkout dengan transfer bank atau bayar di tempat. Belum ada pembayaran sungguhan.'},
   {id: 'teknik', keys: /tulis|cap|beda/, answer: 'Batik tulis digambar tangan dengan canting, jadi tiap helai sedikit berbeda. Batik cap memakai cap tembaga, lebih cepat dibuat dan lebih terjangkau.'},
+  {id: 'rawat', keys: /rawat|cuci|luntur|setrika/, answer: `Cara merawat batik: ${careGuide}`},
   {id: 'preorder', keys: /pre.?order|habis|kosong|restock/, answer: `Produk yang stoknya habis bisa dipesan lewat pre-order: ${PREORDER.days}, ${PREORDER.deposit}.`},
 ];
 
@@ -51,8 +106,6 @@ export function parseBudget(text: string): number | null {
 
 export const defaultFollowUps = ['Cari kemeja buat kondangan', 'Batik di bawah 1 juta', 'Bedanya batik tulis dan cap'];
 
-export const careGuide = 'Cuci manual atau dry clean dengan lerak, rendam terpisah, jangan diperas, dan jemur tanpa sinar matahari langsung.';
-
 // Answers about the product the shopper has open, when the question is about it.
 function answerAboutProduct(text: string, product: Product, all: Product[]): AssistantAnswer | null {
   const sizes = inStockSizes(product);
@@ -67,6 +120,16 @@ function answerAboutProduct(text: string, product: Product, all: Product[]): Ass
         ? `${product.name} belum ada stok siap kirim. Kamu bisa pre-order (${PREORDER.days}, ${PREORDER.deposit}), atau lihat ${alt.length} pilihan serupa yang masih ada stoknya.`
         : `${product.name} sedang habis dan belum bisa pre-order. Ini ${alt.length} pilihan serupa yang masih ada stoknya.`,
       productIds: alt.map(p => p.id), followUps,
+    };
+  }
+  const size = parseSize(text);
+  if (size && !soldOut) {
+    const left = product.stock[size] ?? 0;
+    return {
+      text: left > 0
+        ? `Ukuran ${size} ${product.name} masih ada ${left} potong.`
+        : `Ukuran ${size} ${product.name} sedang habis. Yang masih ada: ${sizes.join(', ')}.`,
+      productIds: [], followUps,
     };
   }
   if (/harga|berapa|price|diskon|mahal/.test(text)) {
@@ -101,10 +164,36 @@ function answerAboutProduct(text: string, product: Product, all: Product[]): Ass
 }
 
 export function answerFromCatalog(question: string, all: Product[], product?: Product): AssistantAnswer {
-  const text = question.toLowerCase();
+  const text = normalizeQuestion(question);
+
+  if (complains.test(text)) {
+    return handoffAnswer(question, 'Maaf ya, pengalamannya jadi tidak enak. Biar cepat beres, admin kami yang bantu langsung lewat WhatsApp. Tekan Hubungi admin, pesanmu sudah aku siapkan.', product);
+  }
+  if (asksAdmin.test(text)) {
+    return handoffAnswer(question, 'Bisa, admin kami bantu langsung lewat WhatsApp. Tekan Hubungi admin, pesanmu sudah aku siapkan.', product);
+  }
+
+  if (!/[\p{L}\p{N}]/u.test(text)) {
+    return {text: 'Halo! Ada yang bisa aku bantu? Ceritakan batik yang kamu cari, misalnya untuk kondangan atau kerja.', productIds: [], followUps: defaultFollowUps};
+  }
+
+  const code = text.match(/\bbrk[- ]?(\d{1,4})\b/)?.[1];
+  const coded = code ? all.find(p => p.id === `BRK-${code.padStart(3, '0')}`) : undefined;
+  if (code && !coded) {
+    return {text: `Kode BRK-${code.padStart(3, '0')} tidak ada di katalog kami. Cek lagi kodenya, atau sebut jenis batik yang kamu cari.`, productIds: [], followUps: defaultFollowUps};
+  }
+  if (coded && coded.id !== product?.id) {
+    const sizes = inStockSizes(coded);
+    return {
+      text: `${coded.name} harganya ${formatRupiah(coded.price)}. ${sizes.length ? `Ukuran yang masih ada: ${sizes.join(', ')}.` : 'Stoknya sedang habis.'}`,
+      productIds: [coded.id], followUps: defaultFollowUps,
+    };
+  }
+
   const category = categoryWords.find(([re]) => re.test(text))?.[1];
   const occasion = occasionWords.find(([re]) => re.test(text))?.[1];
   const budget = parseBudget(text);
+  const size = parseSize(text);
 
   if (product && !occasion && budget === null && (!category || category === product.category)) {
     const about = answerAboutProduct(text, product, all);
@@ -113,7 +202,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
 
   const faqHit = faq.find(f => f.keys.test(text));
 
-  if (/ukuran|size|muat/.test(text) && !/tukar|retur/.test(text) && !category && !occasion) {
+  if (/ukuran|size|muat/.test(text) && !/tukar|retur/.test(text) && !category && !occasion && !size) {
     return {
       text: 'Buka halaman produknya lalu tekan "Cek ukuran saya". Isi lingkar dada, aku sarankan ukuran dari size chart dan cek stoknya.',
       productIds: [], followUps: ['Cari kemeja buat kondangan', 'Kebijakan tukar ukuran'],
@@ -129,7 +218,13 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
     return {text: 'Ini tiga koleksi yang masih ada stoknya.', productIds: top.map(p => p.id), followUps: defaultFollowUps};
   }
 
-  if (!category && !occasion && budget === null) {
+  if (!category && !occasion && budget === null && !size) {
+    if (/makasih|terima ?kasih|thanks|thank you|\bthx\b|\btq\b|nuhun|suwun/.test(text)) {
+      return {text: 'Sama-sama! Kalau ada yang mau ditanya lagi, tulis aja ya.', productIds: [], followUps: defaultFollowUps};
+    }
+    if (/^(hai|hi|halo|hallo|hello|hey|p|pagi|siang|sore|malam|permisi|assalamualaikum|salam|kak|kakak|min|gan|sis|mba|mbak|mas)\b/.test(text) && text.split(' ').length <= 4) {
+      return {text: 'Halo! Mau cari batik untuk acara apa? Sebut juga ukuran atau budget kamu, nanti aku carikan dari katalog.', productIds: [], followUps: defaultFollowUps};
+    }
     return {
       text: 'Maaf, aku hanya bisa menjawab soal koleksi, ukuran, stok, pengiriman, dan retur Batik Riana Kesuma. Coba sebut acaranya, jenis bajunya, atau budget kamu.',
       productIds: [], followUps: defaultFollowUps,
@@ -141,12 +236,14 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
     .filter(p => !category || p.category === category)
     .filter(p => !occasion || p.occasions.includes(occasion))
     .filter(p => budget === null || p.price <= budget)
+    .filter(p => !size || (p.stock[size] ?? 0) > 0)
     .slice(0, 3);
 
   const asked = [
     category && categoryLabels[category].toLowerCase(),
     occasion && `untuk ${occasionLabels[occasion].toLowerCase()}`,
     budget !== null && `di bawah ${formatRupiah(budget)}`,
+    size && `ukuran ${size}`,
   ].filter(Boolean).join(' ');
 
   if (!matches.length) {

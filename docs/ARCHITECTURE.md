@@ -21,6 +21,8 @@
 - The cart lives in localStorage and checks quantities against the stock it knows. The server checks again at checkout.
 - The catalog page filters in the browser with Glaze's `useFilteredRows`, so each filter shows how many products it would leave. It uses the same match and sort as the API.
 - The chat sheet sends the open product's id when the shopper is on a product page.
+- The chat keeps each conversation, with the dialog `slots`, in sessionStorage per product and language (`src/lib/chat-session.ts`), so closing the sheet or reloading the page keeps it until the tab closes. The unsent text is kept as a draft in localStorage. A question cut off by a reload shows "belum dijawab" with Coba lagi.
+- Messages sent while an answer is loading cancel that request and go out again together as one question, so the shopper gets one answer, never two and never out of order. After 4 s the chat says the AI is slow; when the API answers from templates because the AI timed out, or the browser answers offline, the answer has a "Tanya lagi" button.
 
 ## API
 
@@ -68,6 +70,6 @@ Each reply says where it came from, and the chat shows a short note under templa
 - "Cek ukuran saya" uses the dataset's size chart (chest plus 4 cm ease, the AE team's assumption). Products in All size, kain, or "Request by PO" have no size check.
 - The flat Rp 25.000 shipping fee and the pre-order terms (14 to 21 working days, 50% deposit) are our guesses, waiting for the client to confirm.
 - "Kabari saat tersedia", "Pre-order" and the newsletter only show a confirmation; nothing is stored or sent.
-- The "Hubungi admin" button appears only when `VITE_ADMIN_WA` holds the team's test number.
+- The "Hubungi admin" buttons open WhatsApp to `VITE_ADMIN_WA`. Without it they use the fake placeholder `6280000000000`, which belongs to no one, so a test chat never reaches a real person.
 - The rate limit lives in memory, so it resets on restart and is per server instance.
 - The site is in Indonesian only. English (ID/EN) was an optional extra in the plan and is not built yet.

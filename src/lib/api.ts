@@ -1,5 +1,5 @@
 import axios, {isAxiosError} from 'axios';
-import type {AssistantAnswer} from '@shared/assistant';
+import type {AssistantAnswer, Handoff} from '@shared/assistant';
 import {answerFromCatalog} from '@shared/assistant';
 import type {Product, Size} from '@shared/catalog';
 import {shippingFor} from '@shared/pricing';
@@ -89,12 +89,14 @@ export type ChatReply = {
   source: 'ai' | 'fallback' | 'offline';
   reason?: string;
   slots?: Record<string, unknown>;
+  handoff?: Handoff;
 };
 
-export async function askAssistant(message: string, opts: {productId?: string; slots: Record<string, unknown>; products: Product[]; lang: Locale}): Promise<ChatReply> {
+export async function askAssistant(message: string, opts: {productId?: string; slots: Record<string, unknown>; products: Product[]; lang: Locale; signal?: AbortSignal}): Promise<ChatReply> {
   try {
-    const res = await api.post<ChatReply>('/chat', {message, lang: opts.lang, slots: opts.slots, ...(opts.productId ? {productId: opts.productId} : {})});    return res.data;
+    const res = await api.post<ChatReply>('/chat', {message, lang: opts.lang, slots: opts.slots, ...(opts.productId ? {productId: opts.productId} : {})}, {signal: opts.signal});    return res.data;
   } catch (err) {
+    if (opts.signal?.aborted) throw err;
     if (!unreachable(err)) throw toApiError(err);
     const product = opts.productId ? opts.products.find(p => p.id === opts.productId) : undefined;
     const a: AssistantAnswer = answerFromCatalog(message, opts.products, product);
@@ -103,6 +105,7 @@ export async function askAssistant(message: string, opts: {productId?: string; s
       products: a.productIds.flatMap(id => opts.products.find(p => p.id === id) ?? []),
       followUps: a.followUps,
       source: 'offline',
+      ...(a.handoff ? {handoff: a.handoff} : {}),
     };
   }
 }

@@ -4,6 +4,8 @@ Phone-friendly store prototype with an AI shopping assistant. Asah 2026 capstone
 
 Live: https://batik-riana-kesuma.netlify.app
 
+Mockup: [Batik Riana Kesuma - Asah Capstone](https://www.figma.com/design/tVhUhysNuLk4298juTd2YQ/Batik-Riana-Kesuma---Asah-Capstone) on Figma. The team designed the screens there before development: the file already held the landing, catalog, product, checkout and chat frames on 5 December 2026, two days before the first commit.
+
 - Web app: React 19, Vite, Tailwind 4, axios, and the [Glaze](https://design.how/systems/glaze) design system.
 - API (`server/`): Express 5, Joi, PostgreSQL on Neon, running as a Netlify Function next to the web app. It serves the catalog, takes test orders, and passes chat questions to the AI team's FastAPI service, with template answers when that service fails.
 

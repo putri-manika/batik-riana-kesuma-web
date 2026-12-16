@@ -189,6 +189,54 @@ describe('chat', () => {
     assert.equal(res.body.reason, undefined);
   });
 
+  it('passes the admin handoff from the AI service through, and only WhatsApp links', async () => {
+    const ai: AiClient = async () => ({
+      reply: 'Maaf atas ketidaknyamanannya. Admin kami siap bantu.', intent: 'komplain', products: [], quick_replies: [], slots: {},
+      handoff: {whatsapp_url: 'https://wa.me/6280000000000?text=Halo%20admin%2C%20paket%20saya%20belum%20sampai', reason: 'complaint'},
+    });
+    const res = await ask(appWith(ai), {message: 'paket saya belum sampai, kecewa'}).expect(200);
+    assert.equal(res.body.source, 'ai');
+    assert.deepEqual(res.body.handoff, {text: 'Halo admin, paket saya belum sampai', url: 'https://wa.me/6280000000000?text=Halo%20admin%2C%20paket%20saya%20belum%20sampai'});
+
+    const withText: AiClient = async () => ({reply: 'Aku sambungkan ke admin ya.', handoff: {url: 'https://evil.example/phish', message: 'Halo admin, saya mau bicara dengan orang.'}});
+    const other = await ask(appWith(withText), {message: 'mau ngomong sama admin'}).expect(200);
+    assert.deepEqual(other.body.handoff, {text: 'Halo admin, saya mau bicara dengan orang.'});
+
+    const none: AiClient = async () => ({reply: 'Ongkir gratis dari Rp 1.000.000.', handoff: null});
+    const plain = await ask(appWith(none), {message: 'ongkir'}).expect(200);
+    assert.equal(plain.body.handoff, undefined);
+  });
+
+  it('offers the admin in template answers to complaints and requests for a person', async () => {
+    for (const message of ['kecewa banget, pesanan saya belum sampe', 'mau ngomong sama orang aja kak', 'bisa hubungi admin?']) {
+      const res = await ask(appWith(), {message, productId: 'BRK-005'}).expect(200);
+      assert.equal(res.body.source, 'fallback');
+      assert.match(res.body.text, /Hubungi admin/);
+      assert.match(res.body.handoff.text, /^Halo admin Batik Riana Kesuma, saya butuh bantuan soal Atasan Kemeja Formal/);
+      assert.ok(res.body.handoff.text.includes(message));
+    }
+    const res = await ask(appWith(), {message: 'cari kemeja buat kondangan'}).expect(200);
+    assert.equal(res.body.handoff, undefined);
+  });
+
+  it('answers slang and typos from the templates', async () => {
+    const size = await ask(appWith(), {message: 'kak ukuran XL ada ga?', productId: 'BRK-005'}).expect(200);
+    assert.match(size.body.text, /Ukuran XL .* masih ada 1 potong/);
+    const search = await ask(appWith(), {message: 'kmeja cowo buat kondang brp ya gan, under 1 jt'}).expect(200);
+    assert.ok(search.body.products.length > 0);
+    assert.ok(search.body.products.every((p: {category: string; price: number}) => p.category === 'kemeja-pria' && p.price <= 1_000_000));
+    const emoji = await ask(appWith(), {message: '🙏🙏'}).expect(200);
+    assert.match(emoji.body.text, /Ada yang bisa aku bantu/);
+  });
+
+  it('ignores a product id that does not exist and says when a typed code is unknown', async () => {
+    const res = await ask(appWith(), {message: 'bahannya apa?', productId: 'BRK-999'}).expect(200);
+    assert.equal(res.body.source, 'fallback');
+    assert.doesNotMatch(res.body.text, /BRK-999/);
+    const code = await ask(appWith(), {message: 'BRK-999 masih ada?'}).expect(200);
+    assert.match(code.body.text, /Kode BRK-999 tidak ada di katalog/);
+  });
+
   it('falls back on timeout, on an error status, and when the service is down', async () => {
     const slow: AiClient = (_b, signal) => new Promise((_r, reject) => signal.addEventListener('abort', () => reject(new Error('aborted'))));
     const quota: AiClient = async () => { throw Object.assign(new Error('429'), {status: 429}); };

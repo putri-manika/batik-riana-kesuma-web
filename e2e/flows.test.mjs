@@ -183,3 +183,242 @@ for (const width of [390, 1280]) {
     });
   });
 }
+
+const chatReply = over => ({text: 'Siap, ini jawabannya.', products: [], followUps: [], slots: {}, source: 'ai', ...over});
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function openChat(path = '/') {
+  const {page, errors} = await open(390, path);
+  await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
+  const box = page.getByRole('textbox', {name: 'Pertanyaan untuk asisten'});
+  await box.waitFor();
+  return {page, errors, box, log: page.getByRole('log', {name: 'Percakapan dengan asisten'})};
+}
+
+async function ask(page, box, text) {
+  await box.click();
+  await box.fill(text);
+  await page.keyboard.press('Enter');
+}
+
+function recordChat(page, answer) {
+  const sent = [];
+  page.route('**/api/v1/chat', async route => {
+    const body = route.request().postDataJSON();
+    sent.push(body);
+    const out = await answer(body, sent.length);
+    try { await route.fulfill({status: out.status ?? 200, contentType: 'application/json', body: JSON.stringify(out.body ?? out)}); } catch {}
+  });
+  return sent;
+}
+
+describe('chat at 390px', () => {
+  it('answers slang, typos, size questions and emoji-only messages', async () => {
+    const {items} = await (await fetch(`${BASE}/api/v1/products?inStock=1`)).json();
+    const p = items.findLast(x => Object.entries(x.stock).some(([s, n]) => s !== 'All size' && n > 0));
+    const size = Object.keys(p.stock).find(s => s !== 'All size' && p.stock[s] > 0);
+    const {page, errors, box, log} = await openChat(`/produk/${p.id}`);
+    await ask(page, box, `kak ukuran ${size.toLowerCase()} ada ga?`);
+    await log.getByText(`Ukuran ${size} ${p.name} masih ada ${p.stock[size]} potong.`).waitFor();
+    await ask(page, box, '🙏🙏');
+    await log.getByText(/Ada yang bisa aku bantu/).waitFor();
+    await page.goto(`${BASE}/`, {waitUntil: 'networkidle'});
+    await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
+    await box.waitFor();
+    await ask(page, box, 'kmeja cowo buat kondang brp gan');
+    await log.getByText(/kemeja pria untuk formal/).waitFor();
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('sends on Enter only: Shift+Enter, IME composition, whitespace and double clicks do not send extra', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = recordChat(page, body => chatReply({text: `Jawaban untuk: ${body.message}`}));
+    await box.click();
+    await page.keyboard.type('   ');
+    await page.keyboard.press('Enter');
+    await box.fill('');
+    await page.keyboard.type('ka');
+    await box.evaluate(el => el.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', keyCode: 229, isComposing: true, bubbles: true, cancelable: true})));
+    await wait(300);
+    assert.equal(sent.length, 0, 'nothing is sent for whitespace or while composing');
+    assert.equal((await box.innerText()).trim(), 'ka');
+    await page.keyboard.press('Shift+Enter');
+    await page.keyboard.type('ukuran L ada?');
+    await page.keyboard.press('Enter');
+    await log.getByText('Jawaban untuk: ka\nukuran L ada?').waitFor();
+    assert.equal(sent.length, 1);
+    await box.click();
+    await page.keyboard.type('ongkir');
+    await page.getByRole('button', {name: 'Kirim'}).dblclick();
+    await log.getByText('Jawaban untuk: ongkir').waitFor();
+    await wait(300);
+    assert.equal(sent.length, 2, 'a double click sends once');
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('answers several quick messages once, in order', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = recordChat(page, async (body, n) => { if (n === 1) await wait(1500); return chatReply({text: `Jawaban untuk: ${body.message}`, followUps: ['Ongkir ke luar Jawa']}); });
+    await ask(page, box, 'kak');
+    await ask(page, box, 'ukuran L ada ga?');
+    await log.getByText('Jawaban untuk: kak\nukuran L ada ga?').waitFor();
+    await wait(1800);
+    assert.deepEqual(sent.map(b => b.message), ['kak', 'kak\nukuran L ada ga?']);
+    assert.equal(await log.getByText(/^Jawaban untuk:/).count(), 1);
+    const order = await log.locator('[data-row-type]').evaluateAll(rows => rows.map(r => r.dataset.rowType));
+    assert.deepEqual(order, ['assistant', 'user', 'user', 'assistant']);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('shows progress on a slow answer, the template note, and asks again', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = recordChat(page, async (_b, n) => {
+      if (n === 1) { await wait(5000); return chatReply({text: 'Gratis ongkir untuk belanja minimal Rp 1.000.000.', source: 'fallback', reason: 'timeout'}); }
+      return chatReply({text: 'Ongkir gratis mulai Rp 1.000.000, kak.'});
+    });
+    await ask(page, box, 'ongkir brp');
+    await log.getByText('Mencari di katalog').waitFor();
+    await log.getByText('Asisten AI sedang lambat, tunggu sebentar').waitFor();
+    await log.getByText('Asisten AI terlalu lama menjawab, jadi ini jawaban dari katalog.').waitFor();
+    await log.getByRole('button', {name: 'Tanya lagi'}).click();
+    await log.getByText('Ongkir gratis mulai Rp 1.000.000, kak.').waitFor();
+    assert.equal(await log.getByText('Gratis ongkir untuk belanja minimal').count(), 0);
+    assert.equal(await log.getByRole('button', {name: 'Tanya lagi'}).count(), 0);
+    assert.deepEqual(sent.map(b => b.message), ['ongkir brp', 'ongkir brp']);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('keeps the question through a 500 and a 429, and quick replies and product cards still work', async () => {
+    const {page, box, log} = await openChat();
+    const product = await (await fetch(`${BASE}/api/v1/products/BRK-021`)).json();
+    const sent = recordChat(page, (_b, n) => [
+      {status: 500, body: {error: 'server_error', message: 'Server sedang bermasalah. Coba lagi sebentar.'}},
+      {status: 429, body: {error: 'rate_limited', message: 'Terlalu banyak pertanyaan. Coba lagi sebentar.'}},
+      chatReply({text: 'Ini satu pilihan.', products: [product], followUps: ['Bahannya apa?']}),
+      {status: 500, body: {error: 'server_error', message: 'Server sedang bermasalah. Coba lagi sebentar.'}},
+      chatReply({text: 'Bahannya katun.'}),
+    ][n - 1]);
+    await ask(page, box, 'rekomendasi dong');
+    await log.getByText('Asisten sedang bermasalah').waitFor();
+    assert.equal(await log.getByText('rekomendasi dong').count(), 1);
+    await log.getByRole('button', {name: 'Coba lagi'}).click();
+    await log.getByText('Terlalu banyak pertanyaan, tunggu sebentar').waitFor();
+    await log.getByRole('button', {name: 'Coba lagi'}).click();
+    await log.getByText('Ini satu pilihan.').waitFor();
+    await log.getByRole('button', {name: 'Bahannya apa?'}).click();
+    await log.getByText('Asisten sedang bermasalah').waitFor();
+    await log.getByRole('button', {name: `Tambah ${product.name} ke keranjang`}).click();
+    await page.getByText(/masuk keranjang\./).first().waitFor();
+    await log.getByRole('button', {name: 'Bahannya apa?'}).click();
+    await log.getByText('Bahannya katun.').waitFor();
+    assert.deepEqual(sent.map(b => b.message), ['rekomendasi dong', 'rekomendasi dong', 'rekomendasi dong', 'Bahannya apa?', 'Bahannya apa?\nBahannya apa?']);
+    await page.close();
+  });
+
+  it('answers offline from the catalog, asks the server again, and keeps an unsent draft', async () => {
+    const {page, box, log} = await openChat();
+    await page.route('**/api/v1/chat', r => r.abort('internetdisconnected'));
+    await ask(page, box, 'cari kemeja buat kondangan');
+    await log.getByText(/Server belum terhubung, jadi jawaban ini/).waitFor();
+    await page.unroute('**/api/v1/chat');
+    await log.getByRole('button', {name: 'Tanya lagi'}).click();
+    await log.getByText(/Jawaban template dari katalog/).waitFor();
+    await box.click();
+    await page.keyboard.type('belum terkirim kak');
+    await wait(400);
+    await page.reload({waitUntil: 'networkidle'});
+    await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
+    await page.getByRole('textbox', {name: 'Pertanyaan untuk asisten'}).getByText('belum terkirim kak').waitFor();
+    await page.close();
+  });
+
+  it('keeps the conversation and dialog slots after closing the panel and after a reload', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = recordChat(page, async (body, n) => {
+      if (n === 1) return chatReply({text: 'Berapa budget maksimum kamu?', slots: {occasion: 'Formal', awaiting: 'budget_max'}});
+      if (n === 2) { await wait(1500); return chatReply({text: 'Ini pilihan di bawah 1 juta.', slots: {}}); }
+      if (n === 3) await wait(3000);
+      return chatReply({text: `Jawaban untuk: ${body.message}`});
+    });
+    await ask(page, box, 'cari batik buat kondangan');
+    await log.getByText('Berapa budget maksimum kamu?').waitFor();
+    await ask(page, box, 'di bawah 1 juta');
+    await page.keyboard.press('Escape');
+    await wait(1800);
+    await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
+    await log.getByText('Ini pilihan di bawah 1 juta.').waitFor();
+    assert.deepEqual(sent[1].slots, {occasion: 'Formal', awaiting: 'budget_max'});
+    await ask(page, box, 'yang warna biru ada?');
+    await log.getByText('Mencari di katalog').waitFor();
+    await page.reload({waitUntil: 'networkidle'});
+    await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
+    await log.getByText('Berapa budget maksimum kamu?').waitFor();
+    await log.getByText('Pertanyaan ini belum dijawab').waitFor();
+    await log.getByRole('button', {name: 'Coba lagi'}).click();
+    await log.getByText('Jawaban untuk: yang warna biru ada?').waitFor();
+    assert.deepEqual(sent.at(-1).slots, {});
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('hands complaints and requests for a person over to the admin', async () => {
+    const {page, errors, box, log} = await openChat();
+    await ask(page, box, 'mau ngomong sama orang aja kak');
+    const admin = log.getByRole('button', {name: 'Hubungi admin'});
+    await admin.waitFor();
+    const href = await admin.getAttribute('href');
+    assert.ok(href.startsWith('https://wa.me/6280000000000?text='), href);
+    assert.match(decodeURIComponent(href), /Halo admin Batik Riana Kesuma, saya butuh bantuan: mau ngomong sama orang aja kak/);
+    await ask(page, box, 'kecewa banget, pesanan saya belum sampe!!');
+    await log.getByText(/Maaf ya, pengalamannya jadi tidak enak/).waitFor();
+    assert.equal(await log.getByRole('button', {name: 'Hubungi admin'}).count(), 2);
+    const url = 'https://wa.me/6280000000000?text=Halo%20admin%2C%20batik%20saya%20robek';
+    recordChat(page, () => chatReply({text: 'Maaf atas ketidaknyamanannya.', intent: 'komplain', handoff: {text: 'Halo admin, batik saya robek', url}}));
+    await ask(page, box, 'batik saya robek pas dateng');
+    await log.getByText('Maaf atas ketidaknyamanannya.').waitFor();
+    assert.equal(await log.getByRole('button', {name: 'Hubungi admin'}).last().getAttribute('href'), url);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('refuses a question over 500 characters without losing it, and sends a pasted wall of text', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = recordChat(page, body => chatReply({text: `Diterima ${body.message.length} karakter.`}));
+    await box.click();
+    await box.fill('a'.repeat(600));
+    await page.keyboard.press('Enter');
+    await page.getByRole('alert').getByText('Pertanyaanmu 600 karakter, maksimal 500.', {exact: false}).waitFor();
+    await page.waitForFunction(() => document.querySelector('[data-slot="prompt-input-editor"]')?.textContent.length === 600);
+    assert.equal(sent.length, 0);
+    await box.fill('');
+    const paste = text => box.evaluate((el, t) => { const data = new DataTransfer(); data.setData('text/plain', t); el.dispatchEvent(new ClipboardEvent('paste', {clipboardData: data, bubbles: true, cancelable: true})); }, text);
+    await paste('x'.repeat(700));
+    await page.getByText('Teks yang ditempel 700 karakter, maksimal 500.', {exact: false}).waitFor();
+    const wall = `Kak saya mau tanya.\n${'Saya cari kemeja untuk kondangan sepupu. '.repeat(6)}\nAda ukuran L?`;
+    await paste(wall);
+    await box.getByText(`Teks tempelan ${wall.length} karakter`).waitFor();
+    await page.keyboard.press('Enter');
+    await log.getByText(`Diterima ${wall.length} karakter.`).waitFor();
+    assert.equal(sent[0].message, wall);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('handles a product id that does not exist and questions outside the shop', async () => {
+    const {page, errors, box, log} = await openChat('/produk/BRK-999');
+    let sent;
+    page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent = r.postDataJSON(); });
+    assert.equal(await page.getByText('Kamu bertanya soal').count(), 0);
+    await ask(page, box, 'BRK-999 masih ada?');
+    await log.getByText('Kode BRK-999 tidak ada di katalog kami.', {exact: false}).waitFor();
+    assert.equal(sent.productId, undefined);
+    await ask(page, box, 'siapa presiden indonesia?');
+    await log.getByText(/aku hanya bisa menjawab soal koleksi/).waitFor();
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});

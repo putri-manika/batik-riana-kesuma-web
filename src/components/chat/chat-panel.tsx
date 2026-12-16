@@ -1,17 +1,18 @@
 import {useRef, useState} from 'react';
-import {Conversation, ConversationContent, ConversationJump, ConversationTimeline, ConversationViewport, type ConversationRow, type ConversationStatus, type ErrorKind} from '@/components/glaze/ai/conversation';
+import {Conversation, ConversationContent, ConversationError, ConversationJump, ConversationTimeline, ConversationViewport, type ConversationRow, type ConversationStatus} from '@/components/glaze/ai/conversation';
 import {FollowUps} from '@/components/glaze/ai/follow-ups';
 import {AgentTurn} from '@/components/glaze/ai/message';
-import {PromptInput} from '@/components/glaze/ai/prompt-input';
+import {PromptInput, type PromptInputHandle} from '@/components/glaze/ai/prompt-input';
 import {Response} from '@/components/glaze/ai/response';
-import {Add, Icon, WhatsApp} from '@/components/glaze/icon';
+import {Add, Icon, Retry, WhatsApp} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemLink, ItemMedia, ItemTitle} from '@/components/glaze/ui/item';
 import {toast} from '@/components/glaze/ui/toast';
 import {ProductThumb} from '@/components/shop/product-image';
 import {inStockSizes, type Product} from '@/data/products';
-import {ApiError, askAssistant, type ChatReply} from '@/lib/api';
+import type {ChatReply} from '@/lib/api';
 import {useCart} from '@/lib/cart';
+import {askAgain, CHAT_MAX, retry, sendMessage, useChatSession} from '@/lib/chat-session';
 import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
 import {useLocale, type LocaleValue} from '@/lib/i18n/locale-context';
@@ -59,16 +60,31 @@ function ProductRows({items, onNavigate}: {items: Product[]; onNavigate: () => v
   </ItemGroup>;
 }
 
-function turn(reply: ChatReply, onNavigate: () => void, t: T) {
-  const note = reply.source === 'fallback' ? t('chat.noteFallback') : reply.source === 'offline' ? t('chat.noteOffline') : null;
+const retryable = (reply: ChatReply) => reply.source === 'offline' || ['timeout', 'unreachable', 'error'].includes(reply.reason ?? '');
+
+function noteFor(reply: ChatReply, t: T) {
+  if (reply.source === 'offline') return t('chat.noteOffline');
+  if (reply.source !== 'fallback') return null;
+  return reply.reason === 'timeout' ? t('chat.noteSlow') : t('chat.noteFallback');
+}
+
+function turn(reply: ChatReply, onNavigate: () => void, t: T, onAskAgain?: () => void) {
+  const note = noteFor(reply, t);
   return <AgentTurn name={t('chat.agent')} state="done">
     <Response>{reply.text}</Response>
     {reply.products.length > 0 && <ProductRows items={reply.products} onNavigate={onNavigate}/>}
-    {note && <p className="type-caption text-text-3">{note}</p>}
+    {reply.handoff && <div>
+      <Button
+        variant="secondary" size="sm" nativeButton={false}
+        render={<a href={reply.handoff.url ?? whatsappUrl(reply.handoff.text || t('chat.waGeneral'))} target="_blank" rel="noreferrer"/>}
+      ><Icon icon={WhatsApp}/>{t('chat.contactAdmin')}</Button>
+    </div>}
+    {note && <div className="flex flex-wrap items-center gap-x-2">
+      <p className="type-caption text-text-3">{note}</p>
+      {onAskAgain && <Button variant="ghost" size="sm" onClick={onAskAgain}><Icon icon={Retry}/>{t('chat.askAgain')}</Button>}
+    </div>}
   </AgentTurn>;
 }
-
-const errorKind = (err: unknown): ErrorKind => (err instanceof ApiError && err.status === 429 ? 'rate-limit' : err instanceof ApiError && err.status === 0 ? 'network' : 'server');
 
 export function ChatPanel({productId, onNavigate}: {productId?: string; onNavigate: () => void}) {
   const {t, locale} = useLocale();
@@ -76,39 +92,34 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
   const product = productId ? findProduct(productId) : undefined;
   const greeting = greetingFor(t, product);
   const agent = t('chat.agent');
-  const [status, setStatus] = useState<ConversationStatus>('idle');
-  const [followUps, setFollowUps] = useState(greeting.followUps);
-  const [rows, setRows] = useState<ConversationRow[]>(() => [{type: 'assistant', id: 'hello', content: turn(greeting, onNavigate, t)}]);
-  const [lastQuestion, setLastQuestion] = useState('');
-  const slots = useRef<Record<string, unknown>>({});
-  const run = useRef(0);
+  const key = `${product?.id ?? 'umum'}-${locale}`;
+  const {messages, pending, slow} = useChatSession(key);
+  const ctx = {productId: product?.id, products, lang: locale};
+  const input = useRef<PromptInputHandle>(null);
+  const [tooLong, setTooLong] = useState(0);
 
-  const send = async (text: string) => {
-    const question = text.trim();
-    if (!question || status === 'streaming') return;
-    const id = ++run.current;
-    setLastQuestion(question);
-    setFollowUps([]);
-    setStatus('streaming');
-    setRows(r => [...r.filter(x => x.type !== 'error'), {type: 'user', id: `u${id}`, text: question}, {type: 'thinking', id: `t${id}`, author: agent, label: t('chat.thinking')}]);
-    try {
-      const reply = await askAssistant(question, {productId: product?.id, slots: slots.current, products, lang: locale});
-      slots.current = reply.slots ?? {};
-      setRows(r => [...r.filter(x => x.id !== `t${id}`), {type: 'assistant', id: `a${id}`, content: turn(reply, onNavigate, t)}]);
-      setFollowUps(reply.followUps);
-      setStatus('idle');
-    } catch (err) {
-      // Server messages are Indonesian, so only show them in Indonesian; English uses the labels below.
-      const message = err instanceof ApiError && locale === 'id' ? err.message : undefined;
-      setRows(r => [...r.filter(x => x.id !== `t${id}`), {type: 'error', id: `e${id}`, kind: errorKind(err), message}]);
-      setStatus('error');
+  const last = messages.at(-1);
+  const lastReply = messages.findLast(m => m.role === 'assistant')?.reply;
+  const followUps = lastReply ? lastReply.followUps : greeting.followUps;
+  const status: ConversationStatus = pending ? 'streaming' : last?.role === 'error' ? 'error' : 'idle';
+
+  const rows: ConversationRow[] = [{type: 'assistant', id: 'hello', content: turn(greeting, onNavigate, t)}];
+  for (const m of messages) {
+    if (m.role === 'user') rows.push({type: 'user', id: m.id, text: m.text});
+    else if (m.role === 'assistant') rows.push({type: 'assistant', id: m.id, content: turn(m.reply, onNavigate, t, m === last && retryable(m.reply) ? () => askAgain(key, ctx) : undefined)});
+    else rows.push({type: 'error', id: m.id, kind: m.kind, message: locale === 'id' ? m.message : undefined});
+  }
+  if (pending) rows.push({type: 'thinking', id: 'thinking', author: agent, label: slow ? t('chat.thinkingSlow') : t('chat.thinking')});
+  else if (last?.role === 'user') rows.push({type: 'error', id: 'unanswered', kind: 'server'});
+
+  const submit = (text: string) => {
+    if (text.length > CHAT_MAX) {
+      setTooLong(text.length);
+      setTimeout(() => input.current?.insert(text));
+      return;
     }
-  };
-
-  const retry = () => {
-    setRows(r => r.filter(x => x.type !== 'error' && x.id !== `u${run.current}`));
-    setStatus('idle');
-    void send(lastQuestion);
+    setTooLong(0);
+    sendMessage(key, text, ctx);
   };
 
   return <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -121,26 +132,36 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
         <ConversationContent className="justify-start">
           <ConversationTimeline
             rows={rows}
-            onRetry={retry}
+            onRetry={() => retry(key, ctx)}
+            renderRow={row => (row.id === 'unanswered'
+              ? <ConversationError kind="server" onRetry={() => retry(key, ctx)} labels={{retry: t('chat.retry'), errors: {server: t('chat.unanswered')}}}/>
+              : undefined)}
             labels={{
               you: t('chat.you'), agent, thinking: t('chat.thinking'), retry: t('chat.retry'),
               errors: {network: t('chat.errNetwork'), server: t('chat.errServer'), 'rate-limit': t('chat.errRate')},
             }}
           />
-          {status !== 'streaming' && followUps.length > 0 && <FollowUps suggestions={followUps} onSelect={s => send(s)} labels={{group: t('chat.followUpsGroup')}}/>}
+          {!pending && followUps.length > 0 && <FollowUps suggestions={followUps} onSelect={s => submit(s)} labels={{group: t('chat.followUpsGroup')}}/>}
         </ConversationContent>
       </ConversationViewport>
       <ConversationJump labels={{latest: t('chat.latest')}}/>
     </Conversation>
     <PromptInput
+      ref={input}
       layout="inline"
+      draftKey={`brk-chat-${key}`}
+      maxLength={CHAT_MAX}
       placeholder={t('chat.placeholder')}
       label={t('chat.promptLabel')}
-      labels={{send: t('chat.send'), stop: t('chat.stop')}}
-      status={status === 'streaming' ? 'streaming' : 'ready'}
-      generation={run.current}
-      onSubmit={value => send(value.text)}
+      labels={{
+        send: t('chat.send'), undo: t('chat.undo'), clickToExpand: t('chat.clickToExpand'),
+        pasted: (_lines, count) => t('chat.pasted', {count}), expanded: () => t('chat.pasteExpanded'), removed: () => t('chat.pasteRemoved'),
+        tooLong: count => t('chat.pasteTooLong', {count, max: CHAT_MAX}),
+      }}
+      onValueChange={value => { if (value.text && value.text.length <= CHAT_MAX) setTooLong(0); }}
+      onSubmit={value => submit(value.text)}
     />
+    {tooLong > 0 && <p role="alert" className="type-caption text-fail-text">{t('chat.tooLong', {count: tooLong, max: CHAT_MAX})}</p>}
     <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="type-caption text-text-3">{t('chat.disclaimer')}</p>
       <Button

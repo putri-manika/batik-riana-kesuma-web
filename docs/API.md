@@ -131,6 +131,8 @@ The order in the shape above. `id` must look like `BRK-XXXXXXXX`.
 - `source: "fallback"`: the API answered from the catalog and FAQ templates. `reason` says why: `not_configured` (no `AI_SERVICE_URL`), `timeout` (slower than `AI_TIMEOUT_MS`, default 8 s), `unreachable`, `error` (the service answered with an error status, such as a spent quota, or an empty answer), or `unverified` (the answer held a rupiah amount that is not in the catalog).
 - `products` holds full product records, at most three, so the chat can show cards with an add-to-cart button.
 - `slots` is the AI service's dialog state, for example `{"occasion": "Formal", "awaiting": "budget_max"}` after "cari batik buat kondangan". Template answers reset it to `{}`.
+- `handoff` appears when the shopper should talk to a person, for example after a complaint or "mau ngomong sama admin": `{"text": "Halo admin ...", "url": "https://wa.me/..."}`. `text` is the WhatsApp message to prefill. `url` is the AI service's WhatsApp link, kept only when it points to `wa.me` or `api.whatsapp.com`; without it the web app builds the link to `VITE_ADMIN_WA`. Template answers set `handoff` too, with `text` only. The chat shows it as a "Hubungi admin" button under the answer.
+- Template answers read informal Indonesian: slang and short forms (`brp`, `bs`, `ga`, `kak`, `gan`), common typos of shop words (`kmeja`, `kondangn`), a few English words (`price`, `shirt`, `how much`), a size (`ukuran L ada ga?`), a product code (`BRK-005`), greetings, thanks and emoji-only messages.
 - Every question and answer is saved to the `chat_messages` table (in memory without a database). If saving fails the shopper still gets the answer.
 
 ### What the API sends to the AI service
@@ -147,4 +149,4 @@ and reads from the answer
 {"reply": "...", "intent": "info_produk", "products": [{"product_id": "BRK-005"}], "quick_replies": ["..."], "slots": {}}
 ```
 
-Only `reply` is required. Product ids not in the catalog are dropped. The other fields of their answer (`confidence`, `intent_source`, `handoff`, `source`, `fallback_reason`) are not used yet.
+Only `reply` is required. Product ids not in the catalog are dropped. A `fallback_reason` such as `llm_timeout` marks the answer as `source: "fallback"`. `handoff` is read as an object: the first string field holding a WhatsApp link becomes `url`, and `text`, `message` or `wa_text` (or the link's `text` parameter) becomes `text`. Their exact `handoff` field names are not confirmed yet. `confidence`, `intent_source` and `source` are not used.

@@ -31,7 +31,7 @@ Set these in the Netlify project (Project configuration, Environment variables, 
 - `DATABASE_URL`: the Neon connection string (set).
 - `AI_SERVICE_URL`: the AI service address, when it is online. Until then the chat uses template answers.
 - `AI_TIMEOUT_MS`: optional, default 8000.
-- `VITE_ADMIN_WA`: shows the "Hubungi admin" button; read at build time.
+- `VITE_ADMIN_WA`: the WhatsApp number behind the "Hubungi admin" buttons and the footer, digits only; read at build time. Without it the site uses the fake placeholder `6280000000000`.
 
 ## Fallback: Render
 
