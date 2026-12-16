@@ -15,6 +15,7 @@ import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
+import {useNavLink} from '@/lib/use-nav-link';
 import {useDocumentTitle} from '@/lib/use-title';
 import {CartPage} from './cart';
 
@@ -35,6 +36,7 @@ export function CheckoutPage() {
   const {t} = useLocale();
   useDocumentTitle(t('checkout.title'));
   const {rows, clear} = useCart();
+  const link = useNavLink();
   const {findProduct, refresh} = useCatalog();
   const [shipping, setShipping] = useState<CheckoutPayload['shipping']>('kirim');
   const [payment, setPayment] = useState<CheckoutPayload['payment']>('transfer');
@@ -98,9 +100,9 @@ export function CheckoutPage() {
   return <div className="mx-auto flex max-w-288 flex-col gap-6 px-4 pt-6">
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<a {...link('/', {viewTransition: true})}/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/keranjang"/>}>{t('nav.cart')}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<a {...link('/keranjang', {viewTransition: true})}/>}>{t('nav.cart')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
         <BreadcrumbItem><BreadcrumbPage>{t('checkout.title')}</BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>

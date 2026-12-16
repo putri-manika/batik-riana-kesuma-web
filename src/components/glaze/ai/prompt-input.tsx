@@ -773,7 +773,7 @@ function PromptInput({
       {inline
         ? <div data-slot="prompt-input-body" className="@container/prompt-toolbar flex min-w-0 items-end gap-1 p-1">
             {attachEl}
-            <div className="flex min-h-(--control-sm) min-w-0 flex-1 items-center gap-1.5 px-1.5">{shellPrompt}{editorEl}</div>
+            <div className="flex min-h-(--control-sm) min-w-0 flex-1 items-center gap-1.5 py-1.5 ps-2.5 pe-1">{shellPrompt}{editorEl}</div>
             {toolsEl('h-(--control-sm) shrink-0')}
             {meta && <div data-slot="prompt-input-meta" className="flex h-(--control-sm) shrink-0 items-center">{meta}</div>}
             {voice && <PromptInputMic size="sm" {...voice} disabled={disabled || voice.disabled}/>}

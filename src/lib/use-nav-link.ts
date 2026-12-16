@@ -1,8 +1,13 @@
 import type {MouseEvent} from 'react';
-import {useNavigate} from 'react-router';
+import {useNavigate, type NavigateFunction} from 'react-router';
+
+export function navigateWithViewTransition(navigate: NavigateFunction, href: string) {
+  navigate(href);
+}
 
 // Lets a plain <a href> (such as Glaze's CardLink) navigate inside the app
 // without a full reload, while keeping cmd/ctrl-click for a new tab.
+// View transitions run centrally in ViewTransitionRouter on pathname changes.
 export function useNavLink() {
   const navigate = useNavigate();
   return (href: string, opts?: {viewTransition?: boolean; before?: (e: MouseEvent<HTMLAnchorElement>) => void}) => ({
@@ -11,7 +16,7 @@ export function useNavLink() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       opts?.before?.(e);
-      navigate(href, opts?.viewTransition ? {viewTransition: true} : undefined);
+      navigate(href);
     },
   });
 }

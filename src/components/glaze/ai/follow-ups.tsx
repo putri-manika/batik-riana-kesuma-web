@@ -21,7 +21,7 @@ const followUpVariants = cva(
     variants: {
       layout: {
         chips: [
-          'h-(--control-sm) max-w-full rounded-pill border border-line-control bg-paper px-2.5 type-label-sm whitespace-nowrap focus-sm',
+          'h-(--control-sm) max-w-full rounded-pill border border-line-control bg-paper px-3.5 type-label-sm whitespace-nowrap focus-sm',
           'hover:not-disabled:border-line-focus active:not-disabled:scale-(--scale-press) active:duration-(--dur-press)',
           'disabled:border-line-faint forced-colors:border-[ButtonText]',
         ],

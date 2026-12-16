@@ -1,6 +1,6 @@
 'use client';
 
-import {createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {createContext, useContext, useId, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react';
 import {Radio as RadioPrimitive} from '@base-ui/react/radio';
 import {RadioGroup as RadioGroupPrimitive} from '@base-ui/react/radio-group';
 import {Toggle as TogglePrimitive} from '@base-ui/react/toggle';
@@ -57,6 +57,41 @@ function useThumb() {
   return {track, thumb, ready};
 }
 
+function useHoverPill() {
+  const pill = useRef<HTMLSpanElement | null>(null);
+  const visible = useRef(false);
+
+  const hide = () => {
+    const el = pill.current;
+    if (!el || !visible.current) return;
+    visible.current = false;
+    delete el.dataset.visible;
+  };
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const el = pill.current;
+    if (!el) return;
+    const item = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-slot="segmented-control-item"]');
+    if (!item || item.hasAttribute('data-checked') || item.hasAttribute('data-pressed') || item.hasAttribute('data-disabled')) {
+      hide();
+      return;
+    }
+    const entering = !visible.current;
+    if (entering) el.style.transition = 'none';
+    el.style.transform = `translateX(${item.offsetLeft}px)`;
+    el.style.width = `${item.offsetWidth}px`;
+    if (entering) {
+      void el.offsetWidth;
+      el.style.transition = '';
+      visible.current = true;
+      el.dataset.visible = '';
+    }
+  };
+
+  return {pill, onPointerMove, onPointerLeave: hide};
+}
+
 type Common = VariantProps<typeof segmentedVariants> & {
   className?: string;
   children?: ReactNode;
@@ -86,15 +121,24 @@ function SegmentedControl(props: SegmentedControlProps) {
   const {className, size = 'default', fill = false, children} = props;
   const classes = cn(segmentedVariants({size, fill}), className);
   const {track, thumb, ready} = useThumb();
+  const hover = useHoverPill();
   const ctx: Mode = {size: size ?? 'default', countMax: props.countMax, multiple: !!props.multiple, sliding: ready};
+  const hoverPill = <span
+    ref={hover.pill}
+    aria-hidden
+    data-slot="segmented-control-hover"
+    className="segmented-hover-pill pointer-events-none absolute inset-y-0.5 left-0 rounded-pill bg-hover opacity-0"
+  />;
   if (props.multiple) {
     const {multiple: _m, onValueChange, size: _s, fill: _f, className: _c, children: _ch, countMax: _cm, ...rest} = props;
-    return <ToggleGroupPrimitive data-slot="segmented-control" data-size={size} data-multiple="" multiple onValueChange={value => onValueChange?.(value as string[])} className={classes} {...rest}>
+    return <ToggleGroupPrimitive data-slot="segmented-control" data-size={size} data-multiple="" multiple onPointerMove={hover.onPointerMove} onPointerLeave={hover.onPointerLeave} onValueChange={value => onValueChange?.(value as string[])} className={cn('relative', classes)} {...rest}>
+      {hoverPill}
       <ModeContext.Provider value={ctx}>{children}</ModeContext.Provider>
     </ToggleGroupPrimitive>;
   }
   const {multiple: _m, onValueChange, size: _s, fill: _f, className: _c, children: _ch, countMax: _cm, ...rest} = props;
-  return <RadioGroupPrimitive ref={track} data-slot="segmented-control" data-size={size} onValueChange={value => onValueChange?.(value as string)} className={cn('relative', classes)} {...rest}>
+  return <RadioGroupPrimitive ref={track} data-slot="segmented-control" data-size={size} onPointerMove={hover.onPointerMove} onPointerLeave={hover.onPointerLeave} onValueChange={value => { hover.onPointerLeave(); onValueChange?.(value as string); }} className={cn('relative', classes)} {...rest}>
+    {hoverPill}
     <span
       ref={thumb}
       aria-hidden
@@ -123,7 +167,7 @@ const fmt = new Intl.NumberFormat('en-US');
 
 const itemBase = [
   'relative inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-pill focus-sm border border-transparent whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]',
-  'transition-[color,background-color] duration-(--dur-slide) ease-out motion-reduce:transition-none',
+  'transition-[color,scale] duration-(--dur-press) ease-out motion-reduce:transition-none',
   '[&_svg]:pointer-events-none [&_svg]:shrink-0',
   'data-disabled:cursor-not-allowed',
 ].join(' ');
@@ -134,7 +178,7 @@ const itemSize: Record<Size, string> = {
 };
 const on = 'glaze-sm forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]';
 const onThumb = 'text-(--glaze-sm-text) data-disabled:text-text-disabled forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]';
-const off = 'text-text-2 hover:not-data-disabled:text-text-1 active:not-data-disabled:bg-hover data-disabled:text-text-disabled forced-colors:data-disabled:text-[GrayText]';
+const off = 'text-text-2 hover:not-data-disabled:text-text-1 active:not-data-disabled:scale-(--scale-press) data-disabled:text-text-disabled forced-colors:data-disabled:text-[GrayText]';
 
 function SegmentedControlItem({className, children, count, countMax: itemMax, ...props}: SegmentedControlItemProps) {
   const {size, countMax: groupMax, multiple, sliding} = useContext(ModeContext);

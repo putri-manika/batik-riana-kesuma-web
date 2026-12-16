@@ -31,7 +31,7 @@ function HeroSearch() {
     const tell = (shown: boolean) => window.dispatchEvent(new CustomEvent('brk:hero-search', {detail: shown}));
     const io = new IntersectionObserver(([entry]) => tell(entry.isIntersecting), {rootMargin: '-64px 0px 0px 0px'});
     io.observe(el);
-    return () => { io.disconnect(); tell(false); };
+    return () => { io.disconnect(); };
   }, []);
   return <div ref={box} className="w-full max-w-xl">
     <SiteSearch hero open={open} onOpenChange={setOpen} inputRef={input}/>
@@ -162,7 +162,7 @@ export function HomePage() {
           <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-6">
             {categoryCovers.map(({category, cover}) => <li key={category}>
               <Link to={`/katalog?kategori=${category}`} className="group flex flex-col items-center gap-2 rounded-panel type-label text-text-1">
-                <span className="size-20 overflow-hidden rounded-pill bg-field md:size-24">
+                <span data-product-photo={cover.id} className="size-20 overflow-hidden rounded-pill bg-field md:size-24">
                   <img src={productPhoto(cover.id)} alt="" width={720} height={720} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 motion-safe:group-hover:scale-105"/>
                 </span>
                 {labels.category[category]}
@@ -175,7 +175,7 @@ export function HomePage() {
 
     <section aria-label={t('home.promisesAria')} className={fullBleed}>
       <ul className="grid grid-cols-2 border-y border-line-faint md:grid-cols-4">
-        {promises.map((p, i) => <li key={p.title} className={cn('flex flex-col gap-1.5 px-4 py-6 md:px-6', i % 2 === 1 && 'border-s border-line-faint', i > 1 && 'border-t border-line-faint md:border-t-0', i === 2 && 'md:border-s')}>
+        {promises.map((p, i) => <li key={p.title} className={cn('row-span-3 grid grid-rows-subgrid gap-y-1.5 px-4 py-6 md:px-6', i % 2 === 1 && 'border-s border-line-faint', i > 1 && 'border-t border-line-faint md:border-t-0', i === 2 && 'md:border-s')}>
           <Icon icon={p.icon} size={20} weight="light" className="brand-sogan mb-1"/>
           <p className="type-heading-sm text-text-1">{t(p.title)}</p>
           <p className="type-body-sm text-text-2">{t(p.text)}</p>

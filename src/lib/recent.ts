@@ -14,3 +14,9 @@ export function pushRecent(id: string) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([id, ...readRecent().filter(x => x !== id)].slice(0, 8)));
   } catch {}
 }
+
+export function clearRecent() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {}
+}

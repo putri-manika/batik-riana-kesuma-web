@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import {Link, useSearchParams} from 'react-router';
+import {useSearchParams} from 'react-router';
 import {Filter, Icon} from '@/components/glaze/icon';
 import {Alert, AlertDescription, AlertTitle} from '@/components/glaze/ui/alert';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
@@ -17,6 +17,7 @@ import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import type {MessageKey} from '@/lib/i18n/messages';
 import {useLabels} from '@/lib/i18n/use-labels';
+import {useNavLink} from '@/lib/use-nav-link';
 import {useDocumentTitle} from '@/lib/use-title';
 
 type Sort = SortKey;
@@ -53,6 +54,7 @@ function CatalogCount({shown, total}: {shown: number; total: number}) {
 export function CatalogPage() {
   const {t} = useLocale();
   const labels = useLabels();
+  const link = useNavLink();
   const {products, status} = useCatalog();
   const allColours = useMemo(() => [...new Set(products.flatMap(p => p.colours))].sort(), [products]);
   const [params, setParams] = useSearchParams();
@@ -129,7 +131,7 @@ export function CatalogPage() {
   return <div className="mx-auto flex max-w-288 flex-col gap-5 px-4 pt-6">
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<a {...link('/', {viewTransition: true})}/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
         <BreadcrumbItem><BreadcrumbPage>{title}</BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>
@@ -185,6 +187,26 @@ export function CatalogPage() {
           </Select>
         </div>
       </div>
+
+      {activeFilterCount > 0 && <ChipGroup className="gap-1.5 md:hidden">
+        {acara.map(v => {
+          const label = labels.occasion[v as keyof typeof labels.occasion] ?? v;
+          return <Chip key={`acara-${v}`} onRemove={() => setAcara(toggleItem(acara, v))} removeLabel={t('catalog.removeFilter', {label})}>{label}</Chip>;
+        })}
+        {harga && <Chip
+          onRemove={() => setHarga(null)}
+          removeLabel={t('catalog.removeFilter', {label: labels.budget[harga as keyof typeof labels.budget] ?? harga})}
+        >{labels.budget[harga as keyof typeof labels.budget] ?? harga}</Chip>}
+        {ukuran.map(v => {
+          const label = `${t('catalog.size')} ${v}`;
+          return <Chip key={`ukuran-${v}`} onRemove={() => setUkuran(toggleItem(ukuran, v))} removeLabel={t('catalog.removeFilter', {label})}>{label}</Chip>;
+        })}
+        {warna.map(v => {
+          const label = labels.colour[v] ?? v;
+          return <Chip key={`warna-${v}`} onRemove={() => setWarna(toggleItem(warna, v))} removeLabel={t('catalog.removeFilter', {label})}>{label}</Chip>;
+        })}
+        {inStock && <Chip onRemove={() => setInStock(false)} removeLabel={t('catalog.removeFilter', {label: t('catalog.inStock')})}>{t('catalog.inStock')}</Chip>}
+      </ChipGroup>}
     </div>
 
     <Sheet open={filterOpen} onOpenChange={setFilterOpen}>

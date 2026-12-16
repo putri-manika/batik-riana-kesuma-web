@@ -13,7 +13,9 @@ export type ChatMessage =
   | {id: string; role: 'assistant'; reply: ChatReply}
   | {id: string; role: 'error'; kind: ErrorKind; message?: string};
 
-export type ChatState = {messages: ChatMessage[]; slots: Record<string, unknown>; pending: boolean; slow: boolean};
+export type ChatState = {messages: ChatMessage[]; slots: Record<string, unknown>; pending: boolean; slow: boolean; startedAt: number | null};
+
+export type ChatSnapshot = {messages: ChatMessage[]; slots: Record<string, unknown>};
 
 export type AskContext = {productId?: string; products: Product[]; lang: Locale};
 
@@ -29,7 +31,7 @@ function session(key: string) {
   if (s) return s;
   let saved: Partial<ChatState> = {};
   try { saved = JSON.parse(sessionStorage.getItem(storageKey(key)) ?? '{}') as Partial<ChatState>; } catch {}
-  s = {state: {messages: Array.isArray(saved.messages) ? saved.messages : [], slots: saved.slots ?? {}, pending: false, slow: false}, run: 0, listeners: new Set()};
+  s = {state: {messages: Array.isArray(saved.messages) ? saved.messages : [], slots: saved.slots ?? {}, pending: false, slow: false, startedAt: null}, run: 0, listeners: new Set()};
   sessions.set(key, s);
   return s;
 }
@@ -65,14 +67,14 @@ async function ask(key: string, ctx: AskContext) {
   const run = ++s.run;
   const controller = new AbortController();
   s.controller = controller;
-  set(key, {messages: s.state.messages.filter(m => m.role !== 'error'), pending: true, slow: false});
+  set(key, {messages: s.state.messages.filter(m => m.role !== 'error'), pending: true, slow: false, startedAt: Date.now()});
   const question = questionFrom(unanswered(s.state.messages));
   s.timer = setTimeout(() => { if (s.run === run) set(key, {slow: true}); }, SLOW_MS);
   const finish = (patch: Partial<ChatState>) => {
     if (s.run !== run) return;
     clearTimeout(s.timer);
     s.controller = undefined;
-    set(key, {...patch, pending: false, slow: false});
+    set(key, {...patch, pending: false, slow: false, startedAt: null});
   };
   try {
     const reply = await askAssistant(question, {...ctx, slots: s.state.slots, signal: controller.signal});
@@ -101,6 +103,40 @@ export function askAgain(key: string, ctx: AskContext) {
   if (messages.at(-1)?.role !== 'assistant') return;
   set(key, {messages: messages.slice(0, -1)});
   void ask(key, ctx);
+}
+
+export function stopRequest(key: string) {
+  const s = session(key);
+  if (!s.state.pending) return;
+  s.run += 1;
+  s.controller?.abort();
+  s.controller = undefined;
+  clearTimeout(s.timer);
+  s.timer = undefined;
+  set(key, {pending: false, slow: false, startedAt: null});
+}
+
+export function clearChat(key: string): ChatSnapshot {
+  const s = session(key);
+  const snapshot: ChatSnapshot = {messages: s.state.messages, slots: s.state.slots};
+  s.run += 1;
+  s.controller?.abort();
+  s.controller = undefined;
+  clearTimeout(s.timer);
+  s.timer = undefined;
+  set(key, {messages: [], slots: {}, pending: false, slow: false, startedAt: null});
+  try { sessionStorage.removeItem(storageKey(key)); } catch {}
+  return snapshot;
+}
+
+export function restoreChat(key: string, snapshot: ChatSnapshot) {
+  const s = session(key);
+  s.run += 1;
+  s.controller?.abort();
+  s.controller = undefined;
+  clearTimeout(s.timer);
+  s.timer = undefined;
+  set(key, {messages: snapshot.messages, slots: snapshot.slots, pending: false, slow: false, startedAt: null});
 }
 
 export function useChatSession(key: string) {

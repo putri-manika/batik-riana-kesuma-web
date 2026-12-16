@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {Link, useLocation, useSearchParams} from 'react-router';
+import {useLocation, useSearchParams} from 'react-router';
 import {Bag, Dark, Icon, Light, Menu, Search} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
@@ -12,6 +12,7 @@ import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
 import {BrandLogo} from '@/components/site/brand-logo';
 import {SiteSearch} from '@/components/site/site-search';
+import {FloatingCart} from '@/components/shop/floating-cart';
 import {flyToCart, type CartAddDetail} from '@/lib/fly-to-cart';
 
 export function SiteHeader() {
@@ -25,14 +26,16 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
-  const [heroSearch, setHeroSearch] = useState(true);
+  const [heroSearch, setHeroSearch] = useState<{path: string; shown: boolean}>({path: '/', shown: true});
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [firstCount] = useState(count);
   const [held, setHeld] = useState<number | null>(null);
+  const [bouncing, setBouncing] = useState(false);
   const shown = held ?? count;
   const headerRef = useRef<HTMLElement>(null);
   const bagRef = useRef<HTMLSpanElement>(null);
+  const floatingBagRef = useRef<HTMLAnchorElement>(null);
 
   const pageLinks = [
     {href: '/', label: t('nav.home')},
@@ -43,11 +46,14 @@ export function SiteHeader() {
     {href: `/katalog?kategori=${IFW_COLLECTION_SLUG}`, label: t('catalog.ifwTab')},
     ...(Object.keys(labels.category) as Category[]).map(c => ({href: `/katalog?kategori=${c}`, label: labels.category[c]})),
   ];
-  const menuLink = (href: string) => ({
-    ...link(href),
-    onClick: (e: MouseEvent<HTMLAnchorElement>) => { link(href).onClick(e); setMenuOpen(false); },
-    'aria-current': isActive(href) ? 'page' as const : undefined,
-  });
+  const menuLink = (href: string) => {
+    const props = link(href, href === '/' || href === '/keranjang' || href === '/katalog' ? {viewTransition: true} : undefined);
+    return {
+      ...props,
+      onClick: (e: MouseEvent<HTMLAnchorElement>) => { setMenuOpen(false); props.onClick(e); },
+      'aria-current': isActive(href) ? 'page' as const : undefined,
+    };
+  };
 
   const settings = <>
     <Button
@@ -64,18 +70,29 @@ export function SiteHeader() {
   </>;
 
   const currentHref = `${pathname}${locationSearch}`;
-  const searchAway = pathname === '/' && heroSearch && !searchOpen;
+  const heroSearchVisible = heroSearch.path === pathname ? heroSearch.shown : true;
+  const searchAway = pathname === '/' && heroSearchVisible && !searchOpen;
+  const mobileSearchAway = searchAway || pathname === '/katalog';
+  const floatingCartHidden = pathname === '/keranjang' || pathname === '/checkout' || menuOpen || searchOpen;
 
   useEffect(() => {
     const onAdd = (e: Event) => {
       const {rect, src, from, done} = (e as CustomEvent<CartAddDetail>).detail;
-      const bag = bagRef.current;
-      setHidden(false);
-      if (!bag || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+      const floating = floatingBagRef.current;
+      const floatingVisible = Boolean(floating && floating.getBoundingClientRect().width > 0 && !floating.closest('[data-hidden]'));
+      const desktopBag = bagRef.current;
+      const desktopVisible = Boolean(desktopBag && desktopBag.getBoundingClientRect().width > 0);
+      const target = floatingVisible ? floating : desktopVisible ? desktopBag : null;
+      if (!floatingVisible) setHidden(false);
+      if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
       setHeld(from);
-      flyToCart(rect, src, bag, headerRef.current).then(() => {
+      flyToCart(rect, src, target, floatingVisible ? null : headerRef.current).then(() => {
         setHeld(null);
-        bag.animate([{scale: '1'}, {scale: '1.2'}, {scale: '1'}], {duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'});
+        if (floatingVisible) {
+          setBouncing(true);
+        } else {
+          target.animate([{scale: '1'}, {scale: '1.2'}, {scale: '1'}], {duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'});
+        }
         done();
       });
     };
@@ -84,7 +101,7 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const onHero = (e: Event) => setHeroSearch((e as CustomEvent<boolean>).detail);
+    const onHero = (e: Event) => setHeroSearch({path: '/', shown: (e as CustomEvent<boolean>).detail});
     window.addEventListener('brk:hero-search', onHero);
     return () => window.removeEventListener('brk:hero-search', onHero);
   }, []);
@@ -94,6 +111,7 @@ export function SiteHeader() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 0);
+      if (y <= 16) { setHidden(false); last = y; return; }
       if (Math.abs(y - last) < 8) return;
       setHidden(y > last && y > 96);
       last = y;
@@ -108,15 +126,16 @@ export function SiteHeader() {
     return currentHref === href;
   };
 
-  return <header
-    ref={headerRef}
-    data-hidden={(hidden && !menuOpen && !searchOpen) || undefined}
-    data-scrolled={scrolled || undefined}
-    className="sticky top-0 z-(--z-sticky) border-b border-transparent bg-page transition-[translate,border-color] duration-(--dur-overlay) ease-out data-scrolled:border-line-faint data-hidden:not-focus-within:-translate-y-full motion-reduce:transition-none"
-  >
+  return <>
+    <header
+      ref={headerRef}
+      data-hidden={(hidden && !menuOpen && !searchOpen) || undefined}
+      data-scrolled={scrolled || undefined}
+      className="sticky top-0 z-(--z-sticky) border-b border-transparent bg-page [view-transition-name:top-navigation] transition-[translate,border-color] duration-(--dur-overlay) ease-out data-scrolled:border-line-faint data-hidden:not-focus-within:-translate-y-full motion-reduce:transition-none"
+    >
     <div className="mx-auto flex max-w-288 items-center gap-2 px-4 py-2 md:gap-4 md:py-3">
       <div className="flex shrink-0 items-center gap-1 md:gap-3">
-        <Link to="/" className="flex items-center rounded-tag"><BrandLogo variant="wordmark" className="h-7 md:h-8"/></Link>
+        <a {...link('/', {viewTransition: true})} className="flex items-center rounded-tag"><BrandLogo variant="wordmark" className="h-7 md:h-8"/></a>
         <Button
           render={<a {...link('/katalog')} aria-current={isActive('/katalog') ? 'page' : undefined}/>}
           nativeButton={false}
@@ -130,18 +149,18 @@ export function SiteHeader() {
         data-away={searchAway || undefined}
         className="flex min-w-0 flex-1 justify-center transition-[opacity,visibility] duration-(--dur-overlay) ease-out data-away:invisible data-away:opacity-0"
       >
-        <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} inputRef={searchInput}/>
+        <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} inputRef={searchInput} paused={searchAway}/>
       </div>
 
       <div className="flex shrink-0 items-center gap-1">
         <Button
           variant="ghost"
           size="icon"
-          className={cn('md:hidden', searchAway && 'hidden')}
+          className={cn('md:hidden', mobileSearchAway && 'hidden')}
           aria-label={t('search.label')}
           onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
         ><Icon icon={Search} size={16}/></Button>
-        <Button render={<Link to="/keranjang"/>} nativeButton={false} variant="ghost" size="icon" aria-label={t('nav.cartAria', {count})}>
+        <Button render={<a {...link('/keranjang', {viewTransition: true})}/>} nativeButton={false} variant="ghost" size="icon" className="hidden md:inline-flex" aria-label={t('nav.cartAria', {count})}>
           <span ref={bagRef} className="relative inline-flex">
             <Icon icon={Bag} size={16}/>
             {shown > 0 && <span
@@ -186,5 +205,15 @@ export function SiteHeader() {
         </Sheet>
       </div>
     </div>
-  </header>;
+    </header>
+    <FloatingCart
+      count={count}
+      shown={shown}
+      animateCount={shown !== firstCount}
+      hidden={floatingCartHidden}
+      bouncing={bouncing}
+      onBounceEnd={() => setBouncing(false)}
+      targetRef={floatingBagRef}
+    />
+  </>;
 }

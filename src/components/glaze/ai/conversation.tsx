@@ -321,9 +321,10 @@ type ConversationJumpLabels = {
 
 const jumpLabels: Required<ConversationJumpLabels> = {latest: 'Latest', waitingOnYou: statusLabels.waiting};
 
-function ConversationJump({className, children, onClick, waiting: watchWaiting = true, labels, ref, ...props}: Omit<React.ComponentProps<typeof Button>, 'onClick'> & {
+function ConversationJump({className, children, onClick, waiting: watchWaiting = true, threshold, labels, ref, ...props}: Omit<React.ComponentProps<typeof Button>, 'onClick'> & {
   onClick?: () => void;
   waiting?: boolean;
+  threshold?: number;
   labels?: ConversationJumpLabels;
 }) {
   const {distance, viewportRef, contentRef, scrollToEnd, detach} = useConversation();
@@ -346,7 +347,7 @@ function ConversationJump({className, children, onClick, waiting: watchWaiting =
     return () => { cancelAnimationFrame(frame); mo.disconnect(); viewport.removeEventListener('scroll', read); };
   }, [watchWaiting, viewportRef, contentRef]);
   const toWaiting = watchWaiting && waiting.away;
-  const far = distance > Math.max(400, viewportRef.current?.clientHeight ?? 0);
+  const far = distance > (threshold ?? Math.max(400, viewportRef.current?.clientHeight ?? 0));
   const active = far || toWaiting;
   const button = useRef<HTMLButtonElement>(null);
   const buttonRefs = useMemo(() => mergeRefs(button, ref), [ref]);
@@ -461,10 +462,12 @@ function ConversationRetry({attempt, next, message, onRetry, labels, className, 
 
 function ConversationError({kind, message, onRetry, labels, className, ...props}: Omit<React.ComponentProps<'div'>, 'children'> & {kind: ErrorKind; message?: string; onRetry?: () => void; labels?: ConversationLabels}) {
   const words = conversationWords(labels);
-  return <div data-slot="conversation-error" data-status="fail" data-error={kind} className={cn('relative mx-4 flex min-h-(--row) min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-overlay bg-fail-tint py-1 ps-3 pe-1', className)} {...props}>
-    <Status status="fail" size="sm">{words.errors[kind]}</Status>
-    {message && <span className="min-w-0 grow basis-48 type-body-sm text-text-2 [overflow-wrap:anywhere] [contain:inline-size]">{message}</span>}
-    {onRetry && kind !== 'gone' && <Button variant="secondary" size="sm" onClick={onRetry} className="ms-auto">{words.retry}</Button>}
+  return <div data-slot="conversation-error" data-status="fail" data-error={kind} className={cn('relative mx-4 flex min-h-(--row) min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-overlay bg-fail-tint px-3 py-2.5', className)} {...props}>
+    <div className="flex min-w-0 flex-1 basis-48 flex-col gap-0.5">
+      <Status status="fail" size="sm">{words.errors[kind]}</Status>
+      {message && <span className="min-w-0 type-body-sm text-text-2 [overflow-wrap:anywhere]">{message}</span>}
+    </div>
+    {onRetry && kind !== 'gone' && <Button variant="secondary" size="sm" onClick={onRetry} className="ms-auto shrink-0">{words.retry}</Button>}
   </div>;
 }
 

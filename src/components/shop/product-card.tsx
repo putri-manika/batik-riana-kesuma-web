@@ -14,7 +14,9 @@ export function ProductCard({product}: {product: Product}) {
   const onProductPage = useMatch('/produk/:id') !== null;
   return <article className="group relative flex w-full flex-col gap-3">
     <div className="relative">
-      <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
+      <div data-product-photo={product.id}>
+        <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
+      </div>
       <ProductBadges product={product} className="absolute start-2 top-2"/>
     </div>
     <div className="flex flex-col gap-1">
@@ -23,7 +25,7 @@ export function ProductCard({product}: {product: Product}) {
           {...link(`/produk/${product.id}`, onProductPage ? undefined : {
             viewTransition: true,
             before: e => {
-              const frame = e.currentTarget.closest('article')?.querySelector('img')?.parentElement;
+              const frame = e.currentTarget.closest('article')?.querySelector<HTMLElement>('[data-product-photo]');
               if (frame) frame.style.viewTransitionName = 'product-photo';
             },
           })}

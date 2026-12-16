@@ -1,5 +1,5 @@
-import {Suspense, useEffect} from 'react';
-import {Outlet, useLocation} from 'react-router';
+import {Suspense} from 'react';
+import {Outlet} from 'react-router';
 import {Toaster} from '@/components/glaze/ui/toast';
 import {ChatLauncher} from '@/components/chat/chat-launcher';
 import {SiteFooter} from './site-footer';
@@ -10,8 +10,6 @@ const RouteFallback = <div className="mx-auto max-w-288 px-4 py-16"/>;
 
 export function SiteLayout() {
   const {t} = useLocale();
-  const {pathname} = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return <div className="flex min-h-dvh flex-col bg-page text-text-1">
     <a
       href="#main-content"

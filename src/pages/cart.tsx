@@ -1,3 +1,4 @@
+import {useLayoutEffect, useRef} from 'react';
 import {Link} from 'react-router';
 import {Icon, TrashCan} from '@/components/glaze/icon';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
@@ -13,6 +14,52 @@ import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useNavLink} from '@/lib/use-nav-link';
 import {useDocumentTitle} from '@/lib/use-title';
+import {shippingFor} from '@shared/pricing';
+
+function MobileCheckoutSheet() {
+  const {t} = useLocale();
+  const {subtotal, count} = useCart();
+  const link = useNavLink();
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const shipping = shippingFor(subtotal, false);
+
+  useLayoutEffect(() => {
+    const el = sheetRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const sync = () => root.style.setProperty('--cart-sheet-clearance', `${el.offsetHeight}px`);
+    sync();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(sync);
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      root.style.removeProperty('--cart-sheet-clearance');
+    };
+  }, []);
+
+  return <div
+    ref={sheetRef}
+    data-cart-fixed-checkout=""
+    role="region"
+    aria-label={t('summary.title')}
+    className="cart-sheet fixed inset-x-0 bottom-0 z-(--z-sticky) flex flex-col gap-3 rounded-t-shell border-t border-line bg-paper px-4 pt-3 md:hidden"
+  >
+    <dl className="flex flex-col gap-1">
+      <div className="flex items-baseline justify-between gap-4">
+        <dt className="type-body-sm text-text-2">{t('summary.shipping')}</dt>
+        <dd className="type-label-sm tabular-nums text-text-1">{shipping === 0 ? t('summary.free') : formatRupiah(shipping)}</dd>
+      </div>
+      <div className="flex items-baseline justify-between gap-4">
+        <dt className="type-label text-text-1">{t('summary.subtotal', {count})}</dt>
+        <dd className="type-heading-sm tabular-nums text-text-1">{formatRupiah(subtotal + shipping)}</dd>
+      </div>
+    </dl>
+    <div className="flex items-center gap-2">
+      <Button render={<a {...link('/katalog', {viewTransition: true})}/>} nativeButton={false} size="lg" variant="secondary">{t('cart.continue')}</Button>
+      <Button render={<Link to="/checkout"/>} nativeButton={false} size="lg" className="flex-1">{t('cart.checkout')}</Button>
+    </div>
+  </div>;
+}
 
 export function CartPage() {
   const {t} = useLocale();
@@ -31,26 +78,26 @@ export function CartPage() {
     setTimeout(finish, 400);
   };
 
-  if (!rows.length) return <div className="mx-auto max-w-xl px-4 py-16">
+  if (!rows.length) return <div className="cart-screen mx-auto max-w-xl px-4 py-16">
     <Empty>
       <EmptyHeader>
         <EmptyTitle>{t('cart.emptyTitle')}</EmptyTitle>
         <EmptyDescription>{t('cart.emptyText')}</EmptyDescription>
       </EmptyHeader>
-      <EmptyContent><Button render={<Link to="/katalog"/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button></EmptyContent>
+      <EmptyContent><Button render={<a {...link('/katalog', {viewTransition: true})}/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button></EmptyContent>
     </Empty>
   </div>;
 
-  return <div className="mx-auto flex max-w-288 flex-col gap-6 px-4 pt-6">
+  return <div className="cart-screen mx-auto flex max-w-288 flex-col gap-6 px-4 pt-6">
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem><BreadcrumbLink render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem><BreadcrumbLink render={<a {...link('/', {viewTransition: true})}/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
         <BreadcrumbItem><BreadcrumbPage>{t('nav.cart')}</BreadcrumbPage></BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
     <h1 className="type-title text-text-1">{t('nav.cart')}</h1>
-    <div className="grid items-start gap-6 md:grid-cols-3">
+    <div className="cart-content grid items-start gap-6 md:grid-cols-3">
       <ItemGroup aria-label={t('cart.itemsAria')} className="md:col-span-2">
         {rows.map(r => <Item key={`${r.productId}-${r.size}`} className="flex-wrap overflow-hidden transition-[height,padding-block,opacity] duration-(--dur-state) ease-out data-leaving:h-0! data-leaving:py-0 data-leaving:opacity-0">
           <ItemMedia variant="image"><ProductThumb id={r.productId} motif={r.product.name}/></ItemMedia>
@@ -70,10 +117,13 @@ export function CartPage() {
           </ItemActions>
         </Item>)}
       </ItemGroup>
-      <OrderSummary footer={<>
-        <Button render={<Link to="/katalog"/>} nativeButton={false} size="sm" variant="secondary">{t('cart.continue')}</Button>
-        <Button render={<Link to="/checkout"/>} nativeButton={false} size="sm">{t('cart.checkout')}</Button>
-      </>}/>
+      <div className="hidden md:block">
+        <OrderSummary footer={<>
+          <Button render={<Link to="/katalog"/>} nativeButton={false} size="sm" variant="secondary">{t('cart.continue')}</Button>
+          <Button render={<Link to="/checkout"/>} nativeButton={false} size="sm">{t('cart.checkout')}</Button>
+        </>}/>
+      </div>
     </div>
+    <MobileCheckoutSheet/>
   </div>;
 }

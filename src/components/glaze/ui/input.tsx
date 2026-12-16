@@ -293,7 +293,7 @@ function SearchMode({mode: _mode, size = 'default', leading: _leading, trailing:
       ? <InputTrailing>
           <InputAction aria-label={clearLabel} onClick={() => { set(''); inner.current?.focus(); }}><Icon icon={Close}/></InputAction>
         </InputTrailing>
-      : shortcut && <InputTrailing aria-hidden className="pointer-coarse:hidden"><Kbd>{shortcut}</Kbd></InputTrailing>}
+      : shortcut && <InputTrailing aria-hidden className="max-md:hidden pointer-coarse:hidden"><Kbd>{shortcut}</Kbd></InputTrailing>}
   </InputRoot>;
 }
 

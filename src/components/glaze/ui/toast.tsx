@@ -112,8 +112,8 @@ function Toaster({inline, limit = 3, manager = toastManager, position = 'bottom'
       theme && 'glaze',
       position === 'top' ? 'flex-col' : 'flex-col-reverse',
       inline ? 'relative' : position === 'top'
-        ? 'fixed inset-x-0 top-16 z-(--z-overlay) px-3 pt-2 sm:inset-x-auto sm:end-6 sm:top-20 sm:w-(--toast) sm:p-0'
-        : 'fixed z-(--z-overlay) end-0 bottom-0 p-4 pb-[max(var(--space-4),env(safe-area-inset-bottom))] sm:end-6 sm:bottom-6 sm:w-(--toast) sm:p-0',
+        ? 'fixed inset-x-0 top-16 z-[calc(var(--z-overlay)+1)] px-3 pt-2 sm:inset-x-auto sm:end-6 sm:top-20 sm:w-(--toast) sm:p-0'
+        : 'fixed z-[calc(var(--z-overlay)+1)] end-0 bottom-0 p-4 pb-[max(var(--space-4),env(safe-area-inset-bottom))] sm:end-6 sm:bottom-6 sm:w-(--toast) sm:p-0',
       className,
     )}
   >

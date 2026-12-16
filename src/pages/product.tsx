@@ -22,6 +22,7 @@ import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {pushRecent} from '@/lib/recent';
 import type {CartAddDetail} from '@/lib/fly-to-cart';
+import {navigateWithViewTransition, useNavLink} from '@/lib/use-nav-link';
 import {useDocumentTitle} from '@/lib/use-title';
 import {NotFoundPage} from './not-found';
 
@@ -45,6 +46,7 @@ function ProductView({product}: {product: Product}) {
   const labels = useLabels();
   const {add, count} = useCart();
   const navigate = useNavigate();
+  const link = useNavLink();
   useEffect(() => { pushRecent(product.id); }, [product.id]);
   const sizes = sizeOrder.filter(s => s in product.stock);
   const available = inStockSizes(product);
@@ -84,7 +86,7 @@ function ProductView({product}: {product: Product}) {
       toast.warn(t('product.stockLimit', {size, max}));
       return;
     }
-    const done = () => addedToast({product, size, title: t('product.addedTitle'), viewCart: t('product.viewCart'), onViewCart: () => navigate('/keranjang')});
+    const done = () => addedToast({product, size, title: t('product.addedTitle'), viewCart: t('product.viewCart'), onViewCart: () => navigateWithViewTransition(navigate, '/keranjang')});
     const img = photoRef.current?.querySelector('img');
     if (!img) return done();
     window.dispatchEvent(new CustomEvent<CartAddDetail>('brk:cart-add', {detail: {rect: img.getBoundingClientRect(), src: img.currentSrc || img.src, from: count, done}}));
@@ -93,7 +95,7 @@ function ProductView({product}: {product: Product}) {
   return <div className="mx-auto flex max-w-288 flex-col gap-5 px-4 pt-4 md:gap-10 md:pt-6">
     <Breadcrumb>
       <BreadcrumbList className="flex-nowrap gap-x-2 type-body-sm">
-        <BreadcrumbItem className="shrink-0"><BreadcrumbLink className="whitespace-nowrap" render={<Link to="/"/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbItem className="shrink-0"><BreadcrumbLink className="whitespace-nowrap" render={<a {...link('/', {viewTransition: true})}/>}>{t('nav.home')}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
         <BreadcrumbItem className="shrink-0"><BreadcrumbLink className="whitespace-nowrap" render={<Link to={`/katalog?kategori=${product.category}`}/>}>{labels.category[product.category]}</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator/>
