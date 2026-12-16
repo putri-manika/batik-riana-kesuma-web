@@ -1,11 +1,12 @@
 import {ScrollArea as ScrollAreaPrimitive} from '@base-ui/react/scroll-area';
+import type {Ref, UIEvent} from 'react';
 import {cn} from '@/lib/glaze/utils';
 
 type Orientation = 'vertical' | 'horizontal';
 
-function ScrollArea({className, viewportClassName, orientation = 'vertical', children, ...props}: ScrollAreaPrimitive.Root.Props & {viewportClassName?: string; orientation?: Orientation}) {
+function ScrollArea({className, viewportClassName, viewportRef, onViewportScroll, orientation = 'vertical', children, ...props}: ScrollAreaPrimitive.Root.Props & {viewportClassName?: string; viewportRef?: Ref<HTMLDivElement>; onViewportScroll?: (e: UIEvent<HTMLDivElement>) => void; orientation?: Orientation}) {
   return <ScrollAreaPrimitive.Root data-slot="scroll-area" className={cn('relative min-h-0 min-w-0 overflow-hidden', className)} {...props}>
-    <ScrollAreaPrimitive.Viewport data-slot="scroll-area-viewport" className={cn('size-full overscroll-contain rounded-[inherit] focus-visible:focus-ring-inset', viewportClassName)}>
+    <ScrollAreaPrimitive.Viewport ref={viewportRef} onScroll={onViewportScroll} data-slot="scroll-area-viewport" className={cn('size-full overscroll-contain rounded-[inherit] focus-visible:focus-ring-inset', viewportClassName)}>
       {children}
     </ScrollAreaPrimitive.Viewport>
     <ScrollBar orientation={orientation}/>

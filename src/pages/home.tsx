@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type CSSProperties, type TouchEvent} from '
 import {Link} from 'react-router';
 import {ArrowRight, ChevronLeft, ChevronRight, Handmade, Icon, Pause, Play, Retry, Store, Truck} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
-import {ProductGrid} from '@/components/shop/product-card';
+import {ProductRail} from '@/components/shop/product-rail';
 import {KawungHeroWeave, ParangFrieze} from '@/components/site/parang-frieze';
 import {SiteSearch} from '@/components/site/site-search';
 import {IFW_COLLECTION_SLUG, productPhoto, totalStock, type Category} from '@/data/products';
@@ -139,21 +139,14 @@ function CampaignPair({names, alt, flip = false}: {names: [string, string]; alt:
   </div>;
 }
 
-function SectionHead({id, title, href, linkLabel}: {id: string; title: string; href: string; linkLabel: string}) {
-  return <div className="flex items-end justify-between gap-3">
-    <h2 id={id} className="type-heading text-text-1">{title}</h2>
-    <Button render={<Link to={href}/>} nativeButton={false} variant="ghost" size="sm">{linkLabel}<Icon icon={ArrowRight}/></Button>
-  </div>;
-}
-
 export function HomePage() {
   useDocumentTitle();
   const {t} = useLocale();
   const labels = useLabels();
-  const {products} = useCatalog();
+  const {products, status} = useCatalog();
   const inStock = products.filter(p => totalStock(p) > 0);
-  const formal = inStock.filter(p => p.occasions.includes('formal')).slice(0, 4);
-  const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 4);
+  const formal = inStock.filter(p => p.occasions.includes('formal')).slice(0, 8);
+  const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 8);
   const categoryCovers = (Object.keys(labels.category) as Category[]).flatMap(c => {
     const cover = products.find(p => p.category === c);
     return cover ? [{category: c, cover}] : [];
@@ -190,10 +183,7 @@ export function HomePage() {
       </ul>
     </section>
 
-    <section aria-labelledby="formal" className={`${fullBleed} flex flex-col gap-6`}>
-      <SectionHead id="formal" title={t('home.formal')} href="/katalog?acara=formal" linkLabel={t('home.seeAll')}/>
-      <ProductGrid products={formal} label={t('home.formal')}/>
-    </section>
+    <ProductRail id="formal" title={t('home.formal')} products={formal} href="/katalog?acara=formal" loading={status === 'loading'}/>
 
     <section data-theme="dark">
       <ParangFrieze/>
@@ -211,10 +201,7 @@ export function HomePage() {
       </div>
     </section>
 
-    <section aria-labelledby="kasual" className={`${fullBleed} flex flex-col gap-6`}>
-      <SectionHead id="kasual" title={t('home.casual')} href="/katalog?acara=kasual" linkLabel={t('home.seeAll')}/>
-      <ProductGrid products={casual} label={t('home.casual')}/>
-    </section>
+    <ProductRail id="kasual" title={t('home.casual')} products={casual} href="/katalog?acara=kasual" loading={status === 'loading'}/>
 
     <section className="bg-shell">
       <div className={`${fullBleed} grid items-center gap-8 py-12 md:grid-cols-12 md:gap-12 md:py-16`}>

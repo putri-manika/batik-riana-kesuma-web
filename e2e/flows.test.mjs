@@ -311,8 +311,10 @@ describe('chat at 390px', () => {
     await log.getByText('Ini satu pilihan.').waitFor();
     await log.getByRole('button', {name: 'Bahannya apa?'}).click();
     await log.getByText('Asisten sedang bermasalah').waitFor();
-    await log.getByRole('button', {name: `Tambah ${product.name} ke keranjang`}).click();
-    await page.getByText(/masuk keranjang\./).first().waitFor();
+    const sizes = Object.entries(product.stock).filter(([, n]) => n > 0).map(([size]) => size);
+    await log.getByRole('button', {name: 'Tambah', exact: true}).first().click();
+    if (sizes.length > 1) await log.getByRole('button', {name: `Tambah ${product.name} ukuran ${sizes[0]}`}).click();
+    await page.getByText('Masuk keranjang').first().waitFor();
     await log.getByRole('button', {name: 'Bahannya apa?'}).click();
     await log.getByText('Bahannya katun.').waitFor();
     assert.deepEqual(sent.map(b => b.message), ['rekomendasi dong', 'rekomendasi dong', 'rekomendasi dong', 'Bahannya apa?', 'Bahannya apa?\nBahannya apa?']);

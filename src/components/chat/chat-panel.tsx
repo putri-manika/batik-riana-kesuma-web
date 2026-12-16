@@ -1,4 +1,5 @@
-import {useRef, useState} from 'react';
+import {useRef, useState, type MouseEvent} from 'react';
+import {useNavigate} from 'react-router';
 import {Conversation, ConversationContent, ConversationError, ConversationJump, ConversationTimeline, ConversationViewport, type ConversationRow, type ConversationStatus} from '@/components/glaze/ai/conversation';
 import {FollowUps} from '@/components/glaze/ai/follow-ups';
 import {AgentTurn} from '@/components/glaze/ai/message';
@@ -6,15 +7,16 @@ import {PromptInput, type PromptInputHandle} from '@/components/glaze/ai/prompt-
 import {Response} from '@/components/glaze/ai/response';
 import {Add, Icon, Retry, WhatsApp} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
-import {Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemLink, ItemMedia, ItemTitle} from '@/components/glaze/ui/item';
+import {ScrollArea} from '@/components/glaze/ui/scroll-area';
 import {toast} from '@/components/glaze/ui/toast';
+import {addedToast} from '@/components/shop/added-toast';
 import {ProductThumb} from '@/components/shop/product-image';
-import {inStockSizes, type Product} from '@/data/products';
+import {Price} from '@/components/shop/price';
+import {inStockSizes, type Product, type Size} from '@/data/products';
 import type {ChatReply} from '@/lib/api';
 import {useCart} from '@/lib/cart';
 import {askAgain, CHAT_MAX, retry, sendMessage, useChatSession} from '@/lib/chat-session';
 import {useCatalog} from '@/lib/catalog';
-import {formatRupiah} from '@/lib/format';
 import {useLocale, type LocaleValue} from '@/lib/i18n/locale-context';
 import {whatsappUrl} from '@/lib/social';
 import {useNavLink} from '@/lib/use-nav-link';
@@ -33,31 +35,48 @@ const greetingFor = (t: T, product?: Product): ChatReply => product
       followUps: [t('chat.fg1'), t('chat.fg2'), t('chat.fg3')],
     };
 
-function ProductRows({items, onNavigate}: {items: Product[]; onNavigate: () => void}) {
+function ChatProductCard({product, onNavigate}: {product: Product; onNavigate: () => void}) {
   const {t} = useLocale();
   const {add} = useCart();
+  const navigate = useNavigate();
   const link = useNavLink();
-  const addFirstSize = (p: Product) => {
-    const size = inStockSizes(p)[0];
-    if (!size) return toast.warn(t('chat.soldOutToast', {name: p.name}));
-    const {added, max} = add(p.id, size);
-    if (added === 0) return toast.warn(t('chat.stockLimitToast', {name: p.name, size, max}));
-    toast.success(t('product.added', {name: p.name, size}), {description: t('chat.addedNote')});
+  const [picking, setPicking] = useState(false);
+  const sizes = inStockSizes(product);
+  const href = `/produk/${product.id}`;
+  const open = (e: MouseEvent<HTMLAnchorElement>) => { link(href).onClick(e); onNavigate(); };
+  const addSize = (size: Size) => {
+    const {added, max} = add(product.id, size);
+    setPicking(false);
+    if (added === 0) return toast.warn(t('chat.stockLimitToast', {name: product.name, size, max}));
+    addedToast({product, size, title: t('product.addedTitle'), viewCart: t('product.viewCart'), onViewCart: () => { onNavigate(); navigate('/keranjang'); }});
   };
-  return <ItemGroup aria-label={t('chat.rowsAria')}>
-    {items.map(p => <Item key={p.id}>
-      <ItemMedia variant="image"><ProductThumb id={p.id} motif={p.name}/></ItemMedia>
-      <ItemContent>
-        <ItemTitle><ItemLink {...link(`/produk/${p.id}`)} onClick={e => { link(`/produk/${p.id}`).onClick(e); onNavigate(); }}>{p.name}</ItemLink></ItemTitle>
-        <ItemDescription>{t('chat.rowDesc', {price: formatRupiah(p.price), sizes: inStockSizes(p).join(', ') || t('chat.sizesNone')})}</ItemDescription>
-      </ItemContent>
-      <ItemActions>
-        <Button size="icon-sm" variant="ghost" aria-label={t('chat.addAria', {name: p.name})} onClick={() => addFirstSize(p)}>
-          <Icon icon={Add}/>
-        </Button>
-      </ItemActions>
-    </Item>)}
-  </ItemGroup>;
+  return <li className="flex w-40 shrink-0 snap-start flex-col gap-2">
+    <a {...link(href)} onClick={open} tabIndex={-1} aria-hidden className="block aspect-4/5 overflow-hidden rounded-panel bg-field">
+      <ProductThumb id={product.id} motif={product.name}/>
+    </a>
+    <div className="flex flex-col gap-0.5">
+      <a {...link(href)} onClick={open} className="line-clamp-2 min-h-10 type-body-sm text-text-1 hover:underline hover:decoration-1 hover:underline-offset-2">{product.name}</a>
+      <Price price={product.price}/>
+    </div>
+    {sizes.length === 0
+      ? <p className="type-caption text-text-3">{product.preorder ? t('shop.preorder') : t('shop.soldOut')}</p>
+      : picking
+        ? <div role="group" aria-label={t('chat.pickSize', {name: product.name})} className="flex flex-wrap gap-1">
+            {sizes.map(size => <Button key={size} size="sm" variant="secondary" aria-label={t('chat.addSize', {name: product.name, size})} onClick={() => addSize(size)}>{size}</Button>)}
+          </div>
+        : <Button size="sm" variant="secondary" className="self-start" onClick={() => (sizes.length === 1 ? addSize(sizes[0]) : setPicking(true))}>
+            <Icon icon={Add}/>{t('chat.add')}
+          </Button>}
+  </li>;
+}
+
+function ProductRail({items, onNavigate}: {items: Product[]; onNavigate: () => void}) {
+  const {t} = useLocale();
+  return <ScrollArea orientation="horizontal" className="-mx-4" viewportClassName="snap-x snap-mandatory scroll-px-4 px-4 pb-1 pointer-fine:pb-3">
+    <ul aria-label={t('chat.rowsAria')} className="flex gap-3">
+      {items.map(p => <ChatProductCard key={p.id} product={p} onNavigate={onNavigate}/>)}
+    </ul>
+  </ScrollArea>;
 }
 
 const retryable = (reply: ChatReply) => reply.source === 'offline' || ['timeout', 'unreachable', 'error'].includes(reply.reason ?? '');
@@ -72,7 +91,7 @@ function turn(reply: ChatReply, onNavigate: () => void, t: T, onAskAgain?: () =>
   const note = noteFor(reply, t);
   return <AgentTurn name={t('chat.agent')} state="done">
     <Response>{reply.text}</Response>
-    {reply.products.length > 0 && <ProductRows items={reply.products} onNavigate={onNavigate}/>}
+    {reply.products.length > 0 && <ProductRail items={reply.products} onNavigate={onNavigate}/>}
     {reply.handoff && <div>
       <Button
         variant="secondary" size="sm" nativeButton={false}
@@ -123,7 +142,13 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
   };
 
   return <div className="flex min-h-0 flex-1 flex-col gap-3">
-    {product && <p className="type-caption text-text-2">{t('chat.askingAbout')} <span className="text-text-1">{product.name}</span>.</p>}
+    {product && <div className="flex items-center gap-3 border-b border-line-faint pb-3">
+      <span className="h-12.5 w-10 shrink-0 overflow-hidden rounded-tag bg-field"><ProductThumb id={product.id} motif={product.name}/></span>
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="truncate type-label text-text-1">{product.name}</span>
+        <Price price={product.price}/>
+      </span>
+    </div>}
     <Conversation status={status} className="min-h-0 flex-1">
       <ConversationViewport
         aria-label={t('chat.conversationAria')}

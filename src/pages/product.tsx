@@ -10,11 +10,12 @@ import {NumberInput} from '@/components/glaze/ui/number-input';
 import {SegmentedControl, SegmentedControlItem} from '@/components/glaze/ui/segmented-control';
 import {toast} from '@/components/glaze/ui/toast';
 import {Price} from '@/components/shop/price';
+import {addedToast} from '@/components/shop/added-toast';
 import {ProductBadges} from '@/components/shop/product-badges';
 import {ProductGrid} from '@/components/shop/product-card';
 import {ProductImage} from '@/components/shop/product-image';
 import {SizeCheckDialog} from '@/components/shop/size-check-dialog';
-import {inStockSizes, productPhoto, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
+import {inStockSizes, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
@@ -83,16 +84,7 @@ function ProductView({product}: {product: Product}) {
       toast.warn(t('product.stockLimit', {size, max}));
       return;
     }
-    const done = () => toast(
-      <span className="flex items-center gap-3">
-        <img src={productPhoto(product.id)} alt="" width={40} height={50} className="h-12.5 w-10 shrink-0 rounded-tag bg-field object-cover"/>
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="type-label text-text-1">{t('product.addedTitle')}</span>
-          <span className="truncate type-body-sm text-text-2">{product.name} · {size}</span>
-        </span>
-      </span>,
-      {action: {label: t('product.viewCart'), onClick: () => navigate('/keranjang')}},
-    );
+    const done = () => addedToast({product, size, title: t('product.addedTitle'), viewCart: t('product.viewCart'), onViewCart: () => navigate('/keranjang')});
     const img = photoRef.current?.querySelector('img');
     if (!img) return done();
     window.dispatchEvent(new CustomEvent<CartAddDetail>('brk:cart-add', {detail: {rect: img.getBoundingClientRect(), src: img.currentSrc || img.src, from: count, done}}));
