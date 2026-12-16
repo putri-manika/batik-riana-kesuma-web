@@ -105,7 +105,7 @@ function MotifPatternPaths({kind, size}: {kind: MotifKey; size: number}) {
 
 export function ProductImage({id, label, motif, className}: {id: string; label: string; motif?: string; className?: string}) {
   const [failed, setFailed] = useState(false);
-  return <div className={cn('relative aspect-4/5 w-full overflow-hidden rounded-panel bg-field', className)}>
+  return <div className={cn('relative aspect-4/5 w-full overflow-hidden rounded-panel border border-line-faint bg-field', className)}>
     {failed
       ? <MotifArt label={label} motif={motif}/>
       : <img
@@ -117,7 +117,7 @@ export function ProductImage({id, label, motif, className}: {id: string; label: 
           decoding="async"
           onError={() => setFailed(true)}
           onLoad={e => { e.currentTarget.dataset.loaded = ''; }}
-          className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 motion-safe:group-hover:scale-103"
+          className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 pointer-fine:motion-safe:group-hover:scale-103"
         />}
   </div>;
 }

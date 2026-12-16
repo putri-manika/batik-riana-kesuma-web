@@ -12,15 +12,16 @@ export function ProductCard({product}: {product: Product}) {
   const {t} = useLocale();
   const labels = useLabels();
   const onProductPage = useMatch('/produk/:id') !== null;
-  return <article className="group relative flex w-full flex-col gap-3">
+  const meta = [labels.category[product.category], product.technique && labels.technique[product.technique]].filter(Boolean).join(' · ');
+  return <article className="group relative flex w-full flex-col gap-2.5">
     <div className="relative">
       <div data-product-photo={product.id}>
         <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
       </div>
       <ProductBadges product={product} className="absolute start-2 top-2"/>
     </div>
-    <div className="flex flex-col gap-1">
-      <h3 className="line-clamp-2 min-h-12 type-body text-text-1">
+    <div className="flex flex-1 flex-col gap-1">
+      <h3 className="line-clamp-2 type-label text-text-1">
         <a
           {...link(`/produk/${product.id}`, onProductPage ? undefined : {
             viewTransition: true,
@@ -30,17 +31,17 @@ export function ProductCard({product}: {product: Product}) {
             },
           })}
           data-control=""
-          className='after:absolute after:inset-0 after:rounded-panel after:content-[""] hover:underline hover:decoration-1 hover:underline-offset-2'
+          className='after:absolute after:inset-0 after:rounded-panel after:content-[""] pointer-fine:group-hover:underline pointer-fine:group-hover:decoration-line-strong pointer-fine:group-hover:underline-offset-2'
         >{product.name}</a>
       </h3>
-      <p className="type-caption text-text-3">{[labels.category[product.category], product.technique && labels.technique[product.technique]].filter(Boolean).join(' · ')}</p>
-      <Price price={product.price} className="pt-1"/>
+      <p className="truncate type-caption text-text-2">{meta}</p>
+      <Price price={product.price} size="sm" className="mt-auto pt-1"/>
     </div>
   </article>;
 }
 
 export function ProductGrid({products, label}: {products: Product[]; label: string}) {
-  return <ul aria-label={label} className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-12 lg:grid-cols-4">
+  return <ul aria-label={label} className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9 lg:grid-cols-4">
     {products.map(p => <li key={p.id} className="flex"><ProductCard product={p}/></li>)}
   </ul>;
 }

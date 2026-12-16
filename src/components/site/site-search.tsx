@@ -109,8 +109,8 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
     <div
       className={cn(
         'relative z-(--z-overlay) w-full',
-        !hero && 'transition-[width] duration-(--dur-overlay) ease-out md:w-96 lg:w-112',
-        !hero && (open ? 'max-md:fixed max-md:inset-x-3 max-md:top-2 max-md:w-auto md:w-128 lg:w-144' : 'max-md:hidden'),
+        !hero && 'transition-[width] duration-(--dur-overlay) ease-out md:w-64 lg:w-112',
+        !hero && (open ? 'max-md:fixed max-md:inset-x-3 max-md:top-2 max-md:w-auto md:w-96 lg:w-144' : 'max-md:hidden'),
       )}
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onOpenChange(false); }}
       onKeyDown={onKeyDown}

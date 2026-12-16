@@ -133,26 +133,26 @@ export function SiteHeader() {
       data-scrolled={scrolled || undefined}
       className="sticky top-0 z-(--z-sticky) border-b border-transparent bg-page [view-transition-name:top-navigation] transition-[translate,border-color] duration-(--dur-overlay) ease-out data-scrolled:border-line-faint data-hidden:not-focus-within:-translate-y-full motion-reduce:transition-none"
     >
-    <div className="mx-auto flex max-w-288 items-center gap-2 px-4 py-2 md:gap-4 md:py-3">
-      <div className="flex shrink-0 items-center gap-1 md:gap-3">
+    <div className="mx-auto flex max-w-288 items-center justify-between gap-2 px-4 py-2 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-4 md:py-3">
+      <div className="flex shrink-0 items-center md:justify-self-start">
         <a {...link('/', {viewTransition: true})} className="flex items-center rounded-tag"><BrandLogo variant="wordmark" className="h-7 md:h-8"/></a>
+      </div>
+
+      <div
+        data-away={searchAway || undefined}
+        className="flex min-w-0 flex-1 justify-center transition-[opacity,visibility] duration-(--dur-overlay) ease-out data-away:invisible data-away:opacity-0 md:flex-none md:justify-self-center"
+      >
+        <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} inputRef={searchInput} paused={searchAway}/>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-1 md:justify-self-end">
         <Button
           render={<a {...link('/katalog')} aria-current={isActive('/katalog') ? 'page' : undefined}/>}
           nativeButton={false}
           variant="ghost"
           size="sm"
-          className="type-nav hidden md:inline-flex"
+          className="type-nav me-1 hidden md:inline-flex"
         >{t('nav.all')}</Button>
-      </div>
-
-      <div
-        data-away={searchAway || undefined}
-        className="flex min-w-0 flex-1 justify-center transition-[opacity,visibility] duration-(--dur-overlay) ease-out data-away:invisible data-away:opacity-0"
-      >
-        <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} inputRef={searchInput} paused={searchAway}/>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-1">
         <Button
           variant="ghost"
           size="icon"
