@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /_seo/
 Disallow: /keranjang
 Disallow: /checkout
 

@@ -99,13 +99,20 @@ function seoStaticArtifactsPlugin(): Plugin {
       // 1. Enrich index.html with Home JSON-LD and canonical for the configured site URL
       writeRouteHtml('index.html', buildHomeSeo('id', siteUrl));
 
-      // 2. Static route snapshots for crawlers & social scrapers (WhatsApp, X, IG, Facebook)
+      // 2. Static route snapshots under /_seo/ + Netlify _redirects so uppercase product IDs
+      //    serve HTTP 200 directly without Netlify's case-normalization 301 redirect.
+      const redirectLines: string[] = [
+        '/katalog /_seo/katalog.html 200',
+        '/keranjang /_seo/keranjang.html 200',
+        '/checkout /_seo/checkout.html 200',
+      ];
+
       writeRouteHtml(
-        'katalog.html',
+        '_seo/katalog.html',
         buildCatalogSeo({title: 'Semua koleksi', totalCount: rawCatalog.length, locale: 'id'}, siteUrl),
       );
-      writeRouteHtml('keranjang.html', buildNoIndexSeo('Keranjang', '/keranjang', 'id'));
-      writeRouteHtml('checkout.html', buildNoIndexSeo('Checkout', '/checkout', 'id'));
+      writeRouteHtml('_seo/keranjang.html', buildNoIndexSeo('Keranjang', '/keranjang', 'id'));
+      writeRouteHtml('_seo/checkout.html', buildNoIndexSeo('Checkout', '/checkout', 'id'));
 
       const today = new Date().toISOString().slice(0, 10);
       const sitemapEntries: string[] = [
@@ -146,7 +153,12 @@ function seoStaticArtifactsPlugin(): Plugin {
           siteUrl,
         );
 
-        writeRouteHtml(`produk/${item.product_id}.html`, seo);
+        const slug = item.product_id.toLowerCase();
+        writeRouteHtml(`_seo/produk/${slug}.html`, seo);
+        redirectLines.push(`/produk/${item.product_id} /_seo/produk/${slug}.html 200`);
+        if (slug !== item.product_id) {
+          redirectLines.push(`/produk/${slug} /_seo/produk/${slug}.html 200`);
+        }
 
         sitemapEntries.push(
           [
@@ -164,7 +176,11 @@ function seoStaticArtifactsPlugin(): Plugin {
         );
       }
 
-      // 3. Sitemap XML
+      // 3. Netlify _redirects for static SEO snapshots + SPA fallback
+      redirectLines.push('/* /index.html 200');
+      fs.writeFileSync(path.join(outDir, '_redirects'), `${redirectLines.join('\n')}\n`, 'utf8');
+
+      // 4. Sitemap XML
       const sitemapXml = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',

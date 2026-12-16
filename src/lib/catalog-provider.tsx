@@ -34,11 +34,11 @@ export function CatalogProvider({children}: {children: ReactNode}) {
   }, []);
 
   const value = useMemo<CatalogValue>(() => {
-    const byId = new Map(products.map(p => [p.id, p]));
+    const byId = new Map(products.map(p => [p.id.toUpperCase(), p]));
     return {
       products,
       status,
-      findProduct: id => byId.get(id),
+      findProduct: id => byId.get(id.toUpperCase()),
       // Sold out: at most three alternatives, as the plan asks. Otherwise four.
       similarTo: p => similarProducts(p, products, totalStock(p) === 0 ? 3 : 4),
       refresh,
