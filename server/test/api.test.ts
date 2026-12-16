@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
 import request from 'supertest';
 import {seedProducts} from '../../shared/catalog';
-import type {AiClient} from '../src/ai';
+import {httpAiClient, type AiClient} from '../src/ai';
 import {createApp} from '../src/app';
 import {createMemoryStore} from '../src/store/memory';
 
@@ -280,5 +280,25 @@ describe('health', () => {
   it('reports the store and AI setup', async () => {
     const res = await request(appWith()).get('/api/v1/health').expect(200);
     assert.deepEqual(res.body, {status: 'ok', store: 'memory', database: 'not_used', ai: 'not_configured'});
+  });
+});
+
+describe('AI service client', () => {
+  it('sends the service token only when one is set', async () => {
+    const realFetch = globalThis.fetch;
+    const sent: Record<string, string>[] = [];
+    globalThis.fetch = (async (_url: string, init: RequestInit) => {
+      sent.push(init.headers as Record<string, string>);
+      return new Response('{}', {status: 200});
+    }) as typeof fetch;
+    try {
+      const body = {text: 'halo', slots: {}, lang: 'id'};
+      await httpAiClient('https://ai.example', 'rahasia')(body, new AbortController().signal);
+      await httpAiClient('https://ai.example')(body, new AbortController().signal);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+    assert.equal(sent[0]['x-service-token'], 'rahasia');
+    assert.equal('x-service-token' in sent[1], false);
   });
 });

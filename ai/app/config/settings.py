@@ -45,6 +45,7 @@ class Settings:
 
     # Handoff admin -- nomor uji tim, BUKAN nomor resmi UMKM
     admin_whatsapp: str = os.getenv("ADMIN_WHATSAPP_TEST_NUMBER", "")
+    service_token: str = os.getenv("AI_SERVICE_TOKEN", "")
 
     max_text_len: int = 500
     cors_origins: list[str] = field(

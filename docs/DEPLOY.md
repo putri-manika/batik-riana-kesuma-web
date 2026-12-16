@@ -31,20 +31,30 @@ Set these in the Netlify project (Project configuration, Environment variables, 
 - `DATABASE_URL`: the Neon connection string (set).
 - `AI_SERVICE_URL`: the AI service address, when it is online. Until then the chat uses template answers.
 - `AI_TIMEOUT_MS`: optional, default 8000.
+- `AI_SERVICE_TOKEN`: the shared secret the API sends to the AI service as `x-service-token` (set).
 - `VITE_ADMIN_WA`: the WhatsApp number behind the "Hubungi admin" buttons and the footer, digits only; read at build time. Without it the site uses the fake placeholder `6280000000000`.
 
-## AI service (Render)
+## AI service (Railway)
 
-The AI team's FastAPI service lives in `ai/`. On Render, create a Web Service from this repository with:
+The AI team's FastAPI service lives in `ai/` and runs on Railway's free plan from `ai/Dockerfile`, which listens on Railway's `PORT`. Deploy from `ai/` with the Railway CLI (log in once with `railway login`):
 
-- Root Directory: `ai`
-- Runtime: Python, Build command `pip install -r requirements.txt`, Start command `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- Health check path: `/health`
-- Environment: `PYTHON_VERSION=3.13`, `LLM_PROVIDER=gemini`, `LLM_API_KEY`, `LLM_MODEL=gemini-3.5-flash-lite`, `ADMIN_WHATSAPP_TEST_NUMBER=6280000000000`. Type the key into Render only, never into a file or chat.
+```bash
+cd ai
+railway link        # once per checkout, pick the steadfast-alignment project
+railway up --service batik-riana-ai --detach
+```
 
-Render only redeploys when `ai/` changes. Netlify skips builds whose changes are all inside `ai/` (`ignore` in `netlify.toml`). Once the service is up, set `AI_SERVICE_URL` on Netlify to its address, such as `https://<service>.onrender.com`, and deploy the web app again.
+Variables (Railway service, Variables tab): `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, `LLM_TIMEOUT_S=5`, `ADMIN_WHATSAPP_TEST_NUMBER=6280000000000`, and `LLM_API_KEY`, typed into Railway only, never into a file or chat.
 
-The free plan sleeps after 15 minutes idle and takes about a minute to wake, so the first chat after a quiet spell gets a template answer.
+`AI_SERVICE_TOKEN` keeps the public Railway address from being used to drain the Gemini quota: with it set, `/api/*` answers 401 unless the request carries the same value in `x-service-token`, and only `/health` stays open. Set the same value on Railway and Netlify without printing it:
+
+```bash
+T=$(openssl rand -hex 32) && printf %s "$T" | (cd ai && railway variables --service batik-riana-ai --skip-deploys --set-from-stdin AI_SERVICE_TOKEN) >/dev/null && npx netlify-cli env:set AI_SERVICE_TOKEN "$T" >/dev/null && echo "token set"; unset T
+```
+
+Live at https://batik-riana-ai-production.up.railway.app (service `batik-riana-ai` in the Railway project `steadfast-alignment`, the one project the free plan allows). Check `/health`: `llm_enabled` should be `true`. Then set `AI_SERVICE_URL` on Netlify to that address and deploy the web app again. Netlify skips builds whose changes are all inside `ai/` (`ignore` in `netlify.toml`).
+
+The free plan has a small monthly usage credit and sleeps the service when it is idle; the first chat after a quiet spell gets a template answer while it wakes.
 
 ## Fallback: Render
 

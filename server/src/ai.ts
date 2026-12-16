@@ -21,11 +21,11 @@ export type AiClient = (body: AiRequest, signal: AbortSignal) => Promise<unknown
 // Calls the FastAPI service (intent classifier + LLM) at AI_SERVICE_URL/chat.
 // Expected answer (to confirm with the AE team's contract):
 //   {answer: string, intent?: string, product_ids?: string[], follow_ups?: string[]}
-export function httpAiClient(baseUrl: string): AiClient {
+export function httpAiClient(baseUrl: string, token?: string): AiClient {
   return async (body, signal) => {
     const res = await fetch(`${baseUrl.replace(/\/$/, '')}/api/v1/chat`, {
       method: 'POST',
-      headers: {'content-type': 'application/json'},
+      headers: {'content-type': 'application/json', ...(token ? {'x-service-token': token} : {})},
       body: JSON.stringify(body),
       signal,
     });

@@ -6,7 +6,7 @@ from main import create_app
 
 @pytest.fixture(scope="module")
 def client(container):
-    return TestClient(create_app(container))
+    return TestClient(create_app(container, service_token=""))
 
 
 def test_health(client):
@@ -44,3 +44,12 @@ def test_tool_endpoints(client):
 
 def test_swagger_available(client):
     assert client.get("/openapi.json").status_code == 200
+
+
+def test_service_token_guards_api_but_not_health(container):
+    c = TestClient(create_app(container, service_token="rahasia"))
+    body = {"text": "halo"}
+    assert c.get("/health").status_code == 200
+    assert c.post("/api/v1/chat", json=body).status_code == 401
+    assert c.post("/api/v1/chat", json=body, headers={"x-service-token": "salah"}).status_code == 401
+    assert c.post("/api/v1/chat", json=body, headers={"x-service-token": "rahasia"}).status_code == 200
