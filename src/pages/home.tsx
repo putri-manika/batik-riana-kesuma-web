@@ -157,12 +157,12 @@ export function HomePage() {
         <h1 className="type-display text-text-1">{t('home.title')}</h1>
         <HeroSearch/>
         <nav aria-label={t('home.categoriesAria')} className="w-full pt-4">
-          <ul className="-mx-4 flex gap-x-6 gap-y-4 overflow-x-auto px-4 pt-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-            {categories.map((category, i) => <li key={category} className="shrink-0">
-              <Link to={`/katalog?kategori=${category}`} className="group flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">
-                <span className="relative size-14 shrink-0 transition-[scale] duration-(--dur-press) ease-out group-active:scale-97 md:size-16">
-                  <span className="absolute inset-0 rounded-pill bg-field transition-[scale] duration-(--dur-slide) ease-out motion-safe:pointer-fine:group-hover:scale-104 motion-safe:pointer-fine:group-hover:duration-(--dur-spring) motion-safe:pointer-fine:group-hover:ease-(--ease-spring)"/>
-                  <img src={`/images/categories/${category}.webp`} alt="" decoding="async" className={cn('absolute -top-[16%] left-[8%] h-[110%] w-[84%] origin-bottom object-contain object-bottom transition-[scale,rotate,translate] duration-(--dur-slide) ease-out motion-safe:pointer-fine:group-hover:-translate-y-1.5 motion-safe:pointer-fine:group-hover:scale-108 motion-safe:pointer-fine:group-hover:duration-(--dur-spring) motion-safe:pointer-fine:group-hover:ease-(--ease-spring)', i % 2 ? 'motion-safe:pointer-fine:group-hover:rotate-4' : 'motion-safe:pointer-fine:group-hover:-rotate-4')}/>
+          <ul className="category-list -mx-4 flex gap-x-6 gap-y-5 overflow-x-auto px-4 pt-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
+            {categories.map(category => <li key={category} className="shrink-0">
+              <Link to={`/katalog?kategori=${category}`} className="category-chip flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">
+                <span className="category-badge relative size-14 shrink-0 md:size-16">
+                  <span className="category-disc absolute inset-0 rounded-pill bg-field"/>
+                  <img src={`/images/categories/${category}.webp`} alt="" decoding="async" className="category-subject absolute -top-[16%] left-[8%] h-[110%] w-[84%] object-contain object-bottom"/>
                 </span>
                 {labels.category[category]}
               </Link>
