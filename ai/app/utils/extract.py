@@ -111,6 +111,16 @@ def extract_hip_cm(text: str) -> float | None:
     return _measure(_HIP, text)
 
 
+_BARE_CM = re.compile(r"(?<![\d.,])(\d{2,3}(?:[.,]\d)?)(?!\d)")
+
+
+def extract_bare_cm(text: str) -> float | None:
+    if extract_product_id(text):
+        return None
+    nums = _BARE_CM.findall(text or "")
+    return float(nums[0].replace(",", ".")) if len(nums) == 1 else None
+
+
 def extract_size_label(text: str) -> str | None:
     """Label ukuran ditulis sebagai kata tersendiri, mis. 'ukuran L' / 'size XL'."""
     for tok in re.findall(r"\b[0-9]?[A-Za-z]{1,4}\b", text or ""):

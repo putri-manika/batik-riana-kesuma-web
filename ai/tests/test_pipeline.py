@@ -248,3 +248,21 @@ def test_admin_handoff_without_number_keeps_message(container):
 def test_graduation_means_wisuda(container, text):
     r = chat(container, text)
     assert ROUTE[r["intent"]] == "recommend" and r["slots"]["occasion"] == "Formal"
+
+
+@pytest.mark.parametrize("answer,chest", [("90cm", 90.0), ("90", 90.0), ("96 cm kak", 96.0), ("kira2 92,5", 92.5)])
+def test_size_question_takes_a_bare_number(container, answer, chest):
+    first = chat(container, "Cek ukuran saya")
+    assert first["slots"]["awaiting"] == "chest_cm"
+    r = chat(container, answer, slots=first["slots"])
+    assert r["intent"] == "size_helper" and r["slots"].get("chest_cm") == chest and "awaiting" not in r["slots"]
+
+
+@pytest.mark.parametrize("answer", ["90", "90cm"])
+def test_bare_number_without_size_question_is_not_a_chest(container, answer):
+    assert "chest_cm" not in chat(container, answer)["slots"]
+
+
+def test_size_question_ignores_product_codes(container):
+    first = chat(container, "Cek ukuran saya")
+    assert "chest_cm" not in chat(container, "BRK-005", slots=first["slots"])["slots"]

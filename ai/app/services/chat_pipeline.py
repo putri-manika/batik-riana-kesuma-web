@@ -22,7 +22,7 @@ from app.services.product_service import (ProductService, card, display_name, fo
 from app.services.recommender import Recommender, extract_motifs
 from app.services.size_helper import SizeHelper, SizeInputError
 from app.services.templates import QR_DEFAULT_INTENTS, T, t
-from app.utils.extract import extract_size_label, extract_slots
+from app.utils.extract import extract_bare_cm, extract_size_label, extract_slots
 from app.utils.guardrails import EventLog, strip_opening_greeting, validate_reply
 from app.utils.text import normalize
 
@@ -117,6 +117,8 @@ class ChatPipeline:
         if motifs:
             found["motifs"] = motifs
         awaiting = slots.pop("awaiting", None)
+        if awaiting == "chest_cm" and "chest_cm" not in found and (cm := extract_bare_cm(text)) is not None:
+            found["chest_cm"] = cm
         merged = {**slots, **found}
 
         # Lanjutan dialog: bila sistem sedang menunggu slot tertentu dan pesan ini mengisinya
