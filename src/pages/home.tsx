@@ -5,7 +5,7 @@ import {Button} from '@/components/glaze/ui/button';
 import {ProductRail} from '@/components/shop/product-rail';
 import {KawungHeroWeave, ParangFrieze} from '@/components/site/parang-frieze';
 import {SiteSearch} from '@/components/site/site-search';
-import {IFW_COLLECTION_SLUG, productPhoto, totalStock, type Category} from '@/data/products';
+import {IFW_COLLECTION_SLUG, totalStock, type Category} from '@/data/products';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
@@ -147,10 +147,7 @@ export function HomePage() {
   const inStock = products.filter(p => totalStock(p) > 0);
   const formal = inStock.filter(p => p.occasions.includes('formal')).slice(0, 8);
   const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 8);
-  const categoryCovers = (Object.keys(labels.category) as Category[]).flatMap(c => {
-    const cover = products.find(p => p.category === c);
-    return cover ? [{category: c, cover}] : [];
-  });
+  const categories = Object.keys(labels.category) as Category[];
 
   return <div className="flex flex-col gap-16 md:gap-20">
     <section className="relative">
@@ -159,11 +156,12 @@ export function HomePage() {
         <h1 className="type-display text-text-1">{t('home.title')}</h1>
         <HeroSearch/>
         <nav aria-label={t('home.categoriesAria')} className="w-full pt-4">
-          <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-6">
-            {categoryCovers.map(({category, cover}) => <li key={category}>
-              <Link to={`/katalog?kategori=${category}`} className="group flex flex-col items-center gap-2 rounded-panel type-label text-text-1">
-                <span data-product-photo={cover.id} className="size-20 overflow-hidden rounded-pill bg-field md:size-24">
-                  <img src={productPhoto(cover.id)} alt="" width={720} height={720} loading="lazy" decoding="async" onLoad={e => { e.currentTarget.dataset.loaded = ''; }} className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 motion-safe:group-hover:scale-105"/>
+          <ul className="-mx-4 flex gap-x-6 gap-y-4 overflow-x-auto px-4 pt-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
+            {categories.map((category, i) => <li key={category} className="shrink-0">
+              <Link to={`/katalog?kategori=${category}`} className="group flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">
+                <span className="relative size-14 shrink-0 transition-[scale] duration-(--dur-press) ease-out group-active:scale-97 md:size-16">
+                  <span className="absolute inset-0 rounded-pill bg-field transition-[scale] duration-(--dur-slide) ease-out motion-safe:pointer-fine:group-hover:scale-104 motion-safe:pointer-fine:group-hover:duration-(--dur-spring) motion-safe:pointer-fine:group-hover:ease-(--ease-spring)"/>
+                  <img src={`/images/categories/${category}.webp`} alt="" decoding="async" className={cn('absolute -top-[16%] left-[8%] h-[110%] w-[84%] origin-bottom object-contain object-bottom transition-[scale,rotate,translate] duration-(--dur-slide) ease-out motion-safe:pointer-fine:group-hover:-translate-y-1.5 motion-safe:pointer-fine:group-hover:scale-108 motion-safe:pointer-fine:group-hover:duration-(--dur-spring) motion-safe:pointer-fine:group-hover:ease-(--ease-spring)', i % 2 ? 'motion-safe:pointer-fine:group-hover:rotate-4' : 'motion-safe:pointer-fine:group-hover:-rotate-4')}/>
                 </span>
                 {labels.category[category]}
               </Link>
