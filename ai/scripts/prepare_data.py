@@ -1,8 +1,11 @@
+# TODO-UPDATE-COMMENT: the script now also writes ../shared/data/catalog.json and size_chart.json, and adds team-derived display_name, description (description_source "tim") and a .webp image_url fix
+# ---
 """Siapkan data kerja untuk layanan AI dari salinan dataset asli.
 
 Membaca  : data/raw/  (salinan apa adanya dari folder Drive "Data Capstone"; tidak diubah)
            katalog: catalog_clean_v3.json + catalog_variants_v3.csv
-Menulis  : data/processed/catalog.json, faq.json, size_chart.json, prepare_report.json
+Menulis  : data/processed/catalog.json, faq.json, size_chart.json, prepare_report.json,
+           dan ../shared/data/faq.json (FAQ berstatus 'siap' untuk jawaban template web)
 
 Prinsip:
 - Tidak ada nilai produk yang dikarang. Kolom turunan (gender, size_mode, chart_ref)
@@ -22,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed"
+SHARED = ROOT.parent / "shared" / "data"
 
 STANDARD_SIZES = {"XS", "S", "M", "L", "XL", "3L", "4L", "5L"}
 
@@ -33,6 +37,82 @@ DEFAULT_GENDER = "Perempuan"
 # size_helper_category (kolom katalog dari tim DS) -> size_mode yang dipakai layanan
 HELPER_TO_MODE = {"by_po": "request_po", "all_size": "all_size", "single_size": "single",
                   "multi_size": "standard_range", "fabric": "fabric"}
+
+DISPLAY_NAMES = {
+    "BRK-031": "Set Blazer Outer dan Celana Sogan",
+    "BRK-032": "Set Blazer Outer dan Celana",
+    "BRK-033": "Set Blus Janggan dan Rok Batik Hibiscus (Seri 1)",
+    "BRK-034": "Set Blus Janggan dan Rok Batik Hibiscus (Seri 2)",
+    "BRK-036": "Set Blus Janggan dan Jeans Kasual",
+    "BRK-037": "Set Jaket Outer dan Jeans Kasual",
+    "BRK-038": "Set Outer dan Rok Hibiscus Hijau",
+    "BRK-039": "Set Kebaya Janggan dan Rok Biru Navy",
+    "BRK-040": "Set Outer Panjang dan Celana",
+    "BRK-062": "Kain Batik Hokokai Buatan Tangan",
+    "BRK-063": "Stola Batik",
+    "BRK-064": "Kain Batik",
+    "BRK-065": "Stola Batik Viskos",
+    "BRK-066": "Selendang Batik Sutra Crepe",
+    "BRK-067": "Syal Batik Sutra (Seri 1)",
+    "BRK-068": "Syal Batik Sutra (Seri 2)",
+    "BRK-069": "Kemeja Batik Katun Pria Lengan Panjang Pewarna Alami",
+    "BRK-070": "Kemeja Batik Katun Pria Indigo Pewarna Alami",
+    "BRK-071": "Selendang Batik Tenun Tangan",
+    "BRK-072": "Selendang Batik Katun",
+    "BRK-073": "Selendang Batik Sutra Bambu",
+    "BRK-074": "Selendang Batik Sutra",
+    "BRK-078": "Kemeja Pria Katun Lengan Pendek",
+    "BRK-087": "Dress Batik Katun Kasual",
+    "BRK-089": "Dress Kasual Batik Katun",
+    "BRK-091": "Set Dress dan Outer Batik",
+    "BRK-093": "Outer Panjang Batik Katun Wanita",
+    "BRK-094": "Outer Sutra Tradisional Wanita",
+    "BRK-095": "Outer Panjang Batik Muslim Wanita",
+    "BRK-096": "Outer Kasual Batik Muslim Wanita",
+}
+MOTIFS = ["Parang", "Truntum Gurdo", "Wahyu Tumurun", "Encim", "Hibiscus", "Wayang", "Hokokai", "Stripe"]
+CATEGORY_NOUN = {"Kemeja Wanita": "Kemeja wanita", "Kemeja Pria": "Kemeja pria", "Kain": "Kain batik",
+                 "Dress": "Dress", "Outer / Blazer": "Outer", "Blouse": "Blus", "Kebaya": "Kebaya",
+                 "Shawl / Selendang": "Selendang"}
+OCCASION_TEXT = {"Formal": "acara formal", "Semi-Formal": "acara semi-formal", "Kasual": "suasana kasual"}
+CHART_TEXT = {"women_standard": "size chart wanita", "men_standard": "size chart pria"}
+
+
+def join_id(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " dan " + items[-1]
+
+
+def describe(p: dict) -> str:
+    noun = CATEGORY_NOUN[p["category"]]
+    if p["is_set"]:
+        noun = "Set " + noun.lower()
+    motifs = [m for m in MOTIFS if m.lower() in p["product_name"].lower()]
+    colour_text = p["color_detail"].lower()
+    for m in motifs:
+        colour_text = colour_text.replace(f" motif {m.lower()}", "")
+    colours = list(dict.fromkeys(c.strip() for c in re.split(r",|&", colour_text) if c.strip()))
+    first = f"{noun} dengan warna {join_id(colours)}"
+    if motifs:
+        first += f", bermotif {join_id(motifs)}"
+    material = re.sub(r"\s*\(Batik Tulis\)", "", p["material"] or "").replace(" / Handwoven", "").lower()
+    if material:
+        first += f", dari bahan {material}"
+    tulis = "batik tulis" in f"{p['product_name']} {p['material'] or ''}".lower()
+    second = ("Dibuat dengan teknik batik tulis dan cocok untuk " if tulis else "Cocok untuk ") + OCCASION_TEXT[p["occasion"]]
+    mode, sizes, detail, chart = p["size_mode"], p["sizes_available"], p["size_detail"], CHART_TEXT.get(p["chart_ref"])
+    if mode == "request_po":
+        third = (f"Dibuat sesuai pesanan (PO) dengan ukuran mengikuti {chart}" if chart
+                 else "Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma")
+    elif mode == "fabric":
+        third = f"Berupa lembaran kain berukuran {detail}"
+    elif mode == "all_size":
+        cm = re.sub(r"\s*\(All Size\)", "", detail).replace("LD ", "lingkar dada ")
+        third = f"Ukurannya all size ({cm})" if "cm" in cm else "Ukurannya all size"
+    elif chart:
+        third = f"Tersedia ukuran {join_id(sizes)} mengikuti {chart}"
+    else:
+        third = f"Tersedia ukuran {detail.replace(' | ', ', ')}"
+    return f"{first}. {second}. {third}."
 
 
 def fail(msg: str) -> None:
@@ -110,6 +190,7 @@ def load_catalog() -> tuple[list[dict], dict]:
         out.append({
             "product_id": pid,
             "product_name": it["product_name"],
+            "display_name": DISPLAY_NAMES.get(pid) or it["product_name"].split("|")[0].strip(),
             "category": it["category"],
             "occasion": it["occasion"],
             "model_group": it["model_group"],
@@ -135,7 +216,7 @@ def load_catalog() -> tuple[list[dict], dict]:
             "stock_status": it["stock_status"],
             "is_stock_dummy": bool(it["is_stock_dummy"]),
             "is_preorder_available": bool(it["is_preorder_available"]),
-            "image_url": it["image_url"],
+            "image_url": it["image_url"] if it["image_url"].endswith(".webp") else f"/images/products/{pid}.webp",
             "image_license_status": it["image_license_status"],
             "source_url": url,
             "data_source": it["data_source"],
@@ -144,6 +225,9 @@ def load_catalog() -> tuple[list[dict], dict]:
             # description_clean sengaja TIDAK disalin: isinya boilerplate toko Shopee dan
             # memuat klaim "berdiri sejak 1994" yang bertentangan dengan materi Clinic (1997).
         })
+    for p in out:
+        p["description"] = describe(p)
+        p["description_source"] = "tim"
     return out, report
 
 
@@ -196,6 +280,13 @@ def load_faq() -> list[dict]:
     return out
 
 
+def write_faq(faq: list[dict]) -> None:
+    (OUT / "faq.json").write_text(json.dumps(faq, ensure_ascii=False, indent=2), encoding="utf-8")
+    if SHARED.is_dir():
+        ready = [f for f in faq if f["status"] == "siap"]
+        (SHARED / "faq.json").write_text(json.dumps(ready, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def _num(v: str):
     v = (v or "").strip()
     return float(v) if v else None
@@ -245,8 +336,11 @@ def main() -> None:
     faq = load_faq()
     charts = load_size_chart()
 
-    for name, obj in [("catalog.json", catalog), ("faq.json", faq), ("size_chart.json", charts)]:
+    for name, obj in [("catalog.json", catalog), ("size_chart.json", charts)]:
         (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+        if SHARED.is_dir():
+            (SHARED / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_faq(faq)
 
     report = {
         "n_products_raw": n_raw,

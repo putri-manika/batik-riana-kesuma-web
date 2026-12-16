@@ -284,3 +284,57 @@ Kompatibilitas dengan kode chatbot **belum diperiksa** karena kodenya belum ters
 4. **BRK-003** tercatat All Size dengan `is_preorder_available = TRUE`, dan `size_detail`-nya hanya "All Size". Polanya mirip keempat produk Shopee, tetapi produk ini tidak termasuk temuan, sehingga tetap `all_size`.
 5. **Stok BRK-074 dan BRK-070** di dataset adalah simulasi, sedangkan Store API menyatakan semua varian in stock. Stok seluruh dataset memang dummy (`is_stock_dummy = TRUE`), jadi tidak diubah.
 6. **Kolom kosong**: `care_instructions` kosong di 100 produk dan `material` kosong di 33 produk. Ini di luar ruang lingkup.
+
+## 14. Revisi 3 (2026-12-16): data turunan untuk website dan chatbot
+
+File mentah di `data/raw/` tidak diubah. Semua perubahan di bawah dibuat oleh `scripts/prepare_data.py` saat menulis `data/processed/catalog.json`, dan skrip yang sama menyalin hasilnya ke `shared/data/catalog.json` dan `shared/data/size_chart.json`. Tes `tests/data-sync.test.ts` memastikan salinan web dan salinan AI sama persis.
+
+### 14.1 Bahan (material)
+
+Bahan dicari ulang pada 2026-12-16 untuk 31 produk katalog yang kolom `material`-nya kosong. Hanya nilai yang tertulis di sumber yang boleh diisi.
+
+| Product ID | Sumber yang diperiksa | Hasil |
+|---|---|---|
+| BRK-031 | https://batikrianakesuma.com/product/sogan-outer-blazer-pants-set/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-032 | https://batikrianakesuma.com/product/outer-blazer-pants-set-with-obi-belt/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-033 | https://batikrianakesuma.com/product/janggan-blouse-hibiscus-batik-sarong-set-2/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-034 | https://batikrianakesuma.com/product/janggan-blouse-hibiscus-batik-sarong-set/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-036 | https://batikrianakesuma.com/product/casual-janggan-blouse-jeans-set/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-037 | https://batikrianakesuma.com/product/casual-outer-jacket-jeans-set/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-038 | https://batikrianakesuma.com/product/green-hibiscus-outer-skirt-set/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-039 | https://batikrianakesuma.com/product/navy-janggan-kebaya-skirt-set/ | Deskripsi kosong, bahan tidak tercantum |
+| BRK-040 | https://batikrianakesuma.com/product/one-set-long-outer-pants/ | Deskripsi menyebut motif Tumpal Monas, bahan tidak tercantum |
+| BRK-062 | https://batikrianakesuma.com/product/handmade-hokokai-batik-fabric/ | Deskripsi umum, bahan tidak tercantum |
+| BRK-064 | https://batikrianakesuma.com/product/batik-fabric/ | Deskripsi umum ("light and airy texture"), jenis bahan tidak tercantum |
+| BRK-016, BRK-020, BRK-021, BRK-028, BRK-029, BRK-030, BRK-076, BRK-077, BRK-079, BRK-086, BRK-088, BRK-091, BRK-092, BRK-095, BRK-096, BRK-100 | `source_url` Shopee masing-masing produk, dan `description_clean` di file mentah | Halaman Shopee tidak dapat dibaca tanpa JavaScript (pengambilan kosong). `description_clean` hasil salinan Shopee tidak menyebut bahan |
+| BRK-001, BRK-003, BRK-004, BRK-022 | `source_url` kosong; `description_clean` di file mentah | `description_clean` tidak menyebut bahan |
+
+Halaman website diperiksa lewat WooCommerce Store API publik (`/wp-json/wc/store/v1/products`), yang memuat teks deskripsi lengkap tiap produk.
+
+**Hasil: tidak ada bahan yang bisa diisi.** Bahan masih kosong untuk 31 produk: BRK-001, BRK-003, BRK-004, BRK-016, BRK-020, BRK-021, BRK-022, BRK-028, BRK-029, BRK-030, BRK-031, BRK-032, BRK-033, BRK-034, BRK-036, BRK-037, BRK-038, BRK-039, BRK-040, BRK-062, BRK-064, BRK-076, BRK-077, BRK-079, BRK-086, BRK-088, BRK-091, BRK-092, BRK-095, BRK-096, BRK-100. Bahan untuk produk ini perlu ditanyakan ke UMKM.
+
+### 14.2 Koleksi Indonesia Fashion Week 2026
+
+Kategori "Indonesia Fashion Week 2026" di website resmi (Store API, diperiksa 2026-12-16) berisi 10 produk. Sembilan ada di katalog: BRK-031, BRK-032, BRK-033, BRK-034, BRK-036, BRK-037, BRK-038, BRK-039, BRK-040. Produk kesepuluh, "Kebaya Janggan Puspa & Sarong Set", tidak termasuk katalog web. Daftar `ifwProductIds` di `shared/catalog.ts` sekarang mengikuti kategori ini, menggantikan daftar pilihan tim sebelumnya yang tidak punya sumber.
+
+### 14.3 Kolom turunan baru
+
+| Kolom | Isi | Sumber |
+|---|---|---|
+| `display_name` | Nama tampilan berbahasa Indonesia. Untuk 30 produk nama sumbernya berbahasa Inggris atau berupa tumpukan judul Shopee, jadi tim menerjemahkan atau memilih segmen judulnya sendiri (daftar `DISPLAY_NAMES` di `prepare_data.py`). Produk lain memakai segmen pertama `product_name`. `product_name` tetap disimpan apa adanya | Asumsi tim (terjemahan nama sumber, tanpa menambah fakta) |
+| `description` | Deskripsi 3 kalimat yang dirangkai oleh aturan tetap dari kolom produk itu sendiri: kategori, `is_set`, `color_detail`, motif yang tertulis di `product_name`, `material`, teknik batik tulis bila tertulis di nama atau bahan, `occasion`, `size_mode`, `size_detail`, `chart_ref` | Ditulis tim, `description_source = "tim"` |
+| `image_url` | Sembilan nilai lama menunjuk ke file .jpg atau .png yang tidak ada (BRK-031, 032, 033, 034, 036, 037, 038, 039, 040). Nilainya diganti ke `/images/products/{id}.webp`, file yang memang ada di `public/images/products` | Perbaikan tim |
+
+`description_clean` dari file mentah tetap tidak dipakai karena isinya boilerplate toko (lihat komentar di `prepare_data.py`).
+
+### 14.4 Stok
+
+Stok di seluruh dataset adalah simulasi (`is_stock_dummy = TRUE`), sehingga hampir semua produk tampil "tinggal 1 potong". Tim memilih **menandai** stok sebagai simulasi, bukan mengisi angka stok baru. Website menerima tanda ini sebagai `Product.stockSimulated`. Alasannya: tes API dan POS memakai stok 1 untuk memeriksa bahwa pesanan mengurangi stok sampai habis dan pembatalan mengembalikannya, dan angka stok buatan baru tidak lebih benar daripada angka 1.
+
+### 14.5 Ukuran dan pre-order
+
+`size_mode = request_po` (35 produk) dibawa ke website sebagai `Product.sizeMode = 'request_po'` bersama `sizeChart` dari `chart_ref`, sehingga produk ini tidak lagi tampil sebagai barang "All size" biasa. Sesuai FAQ-024, produk ini dibuat sesuai pesanan dengan ukuran mengikuti size chart. `size_detail` yang memuat ukuran dalam cm dibawa sebagai `Product.sizeDetail`, dan harga varian (BRK-070, BRK-074) sebagai `Product.variants` dan `Product.priceFrom`.
+
+### 14.6 Perawatan
+
+`care_instructions` tetap kosong karena tidak ada sumber perawatan per produk. Website memakai satu teks perawatan untuk semua produk (`careGuide` di `shared/catalog.ts`), dirangkum dari FAQ-018, FAQ-019, dan FAQ-020 (kartu "Cara Perawatan Batik", Capstone Clinic). Sumber itu tidak membedakan perawatan katun, sutra, brokat, atau tenun, jadi tim tidak membuat teks per jenis bahan.

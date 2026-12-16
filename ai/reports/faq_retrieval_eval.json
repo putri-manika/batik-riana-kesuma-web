@@ -1,17 +1,17 @@
 {
   "summary": {
     "type": "PROXY leave-one-variant-out (variasi tulisan tim, bukan pertanyaan pelanggan asli)",
-    "n_queries": 82,
-    "faq_indexed": 23,
+    "n_queries": 105,
+    "faq_indexed": 27,
     "faq_excluded": [
       "FAQ-003",
       "FAQ-004"
     ],
     "threshold": 0.3,
-    "hit_at_1": 0.6707,
-    "hit_at_3": 0.8659,
-    "answered_and_correct_top1": 0.5976,
-    "answered_but_wrong_top1": 20,
+    "hit_at_1": 0.6381,
+    "hit_at_3": 0.8381,
+    "answered_and_correct_top1": 0.5714,
+    "answered_but_wrong_top1": 29,
     "misses_at_3": [
       {
         "faq_id": "FAQ-005",
@@ -21,7 +21,7 @@
           "FAQ-013",
           "FAQ-020"
         ],
-        "top_score": 0.4864,
+        "top_score": 0.4901,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -34,7 +34,20 @@
           "FAQ-015",
           "FAQ-024"
         ],
-        "top_score": 0.4158,
+        "top_score": 0.4149,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-009",
+        "query": "PO kapan dikerjakan?",
+        "top3": [
+          "FAQ-007",
+          "FAQ-008",
+          "FAQ-029"
+        ],
+        "top_score": 0.7612,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -44,10 +57,10 @@
         "query": "When is a pre-order processed?",
         "top3": [
           "FAQ-007",
-          "FAQ-008",
-          "FAQ-024"
+          "FAQ-029",
+          "FAQ-008"
         ],
-        "top_score": 0.926,
+        "top_score": 0.9181,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -57,10 +70,23 @@
         "query": "Kok cepat habis?",
         "top3": [
           "FAQ-007",
-          "FAQ-008",
-          "FAQ-013"
+          "FAQ-027",
+          "FAQ-008"
         ],
-        "top_score": 0.5147,
+        "top_score": 0.5048,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-012",
+        "query": "Bisa pesan untuk acara keluarga?",
+        "top3": [
+          "FAQ-015",
+          "FAQ-024",
+          "FAQ-027"
+        ],
+        "top_score": 0.3849,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -73,7 +99,7 @@
           "FAQ-020",
           "FAQ-023"
         ],
-        "top_score": 0.5062,
+        "top_score": 0.5177,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -86,7 +112,7 @@
           "FAQ-006",
           "FAQ-018"
         ],
-        "top_score": 0.1184,
+        "top_score": 0.1148,
         "hit1": false,
         "hit3": false,
         "answerable": false
@@ -97,22 +123,48 @@
         "top3": [
           "FAQ-013",
           "FAQ-010",
-          "FAQ-017"
+          "FAQ-029"
         ],
-        "top_score": 0.2907,
+        "top_score": 0.2944,
         "hit1": false,
         "hit3": false,
         "answerable": false
       },
       {
+        "faq_id": "FAQ-016",
+        "query": "Bisa tukar ukuran?",
+        "top3": [
+          "FAQ-022",
+          "FAQ-025",
+          "FAQ-023"
+        ],
+        "top_score": 0.8684,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-016",
+        "query": "Can I exchange the size?",
+        "top3": [
+          "FAQ-022",
+          "FAQ-025",
+          "FAQ-023"
+        ],
+        "top_score": 0.9137,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
         "faq_id": "FAQ-019",
         "query": "Bisa laundry kiloan?",
         "top3": [
-          "FAQ-014",
-          "FAQ-005",
-          "FAQ-002"
+          "FAQ-028",
+          "FAQ-026",
+          "FAQ-029"
         ],
-        "top_score": 0.067,
+        "top_score": 0.0549,
         "hit1": false,
         "hit3": false,
         "answerable": false
@@ -122,10 +174,10 @@
         "query": "Can I machine-wash it?",
         "top3": [
           "FAQ-021",
-          "FAQ-013",
-          "FAQ-006"
+          "FAQ-028",
+          "FAQ-013"
         ],
-        "top_score": 0.0796,
+        "top_score": 0.0728,
         "hit1": false,
         "hit3": false,
         "answerable": false
@@ -138,7 +190,20 @@
           "FAQ-019",
           "FAQ-025"
         ],
-        "top_score": 0.6806,
+        "top_score": 0.6787,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-022",
+        "query": "Saya pakai ukuran apa?",
+        "top3": [
+          "FAQ-025",
+          "FAQ-023",
+          "FAQ-016"
+        ],
+        "top_score": 0.5127,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -151,7 +216,20 @@
           "FAQ-015",
           "FAQ-016"
         ],
-        "top_score": 0.5048,
+        "top_score": 0.5064,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-027",
+        "query": "Can I pick up my order?",
+        "top3": [
+          "FAQ-015",
+          "FAQ-024",
+          "FAQ-012"
+        ],
+        "top_score": 0.4148,
         "hit1": false,
         "hit3": false,
         "answerable": true
@@ -167,7 +245,7 @@
         "FAQ-021",
         "FAQ-002"
       ],
-      "top_score": 0.7406,
+      "top_score": 0.7513,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -180,7 +258,7 @@
         "FAQ-021",
         "FAQ-002"
       ],
-      "top_score": 0.6982,
+      "top_score": 0.6803,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -206,7 +284,7 @@
         "FAQ-021",
         "FAQ-002"
       ],
-      "top_score": 0.9615,
+      "top_score": 0.918,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -216,10 +294,10 @@
       "query": "Jual apa saja?",
       "top3": [
         "FAQ-002",
-        "FAQ-019",
-        "FAQ-015"
+        "FAQ-028",
+        "FAQ-026"
       ],
-      "top_score": 0.4375,
+      "top_score": 0.4566,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -232,7 +310,7 @@
         "FAQ-023",
         "FAQ-001"
       ],
-      "top_score": 0.4688,
+      "top_score": 0.4697,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -243,9 +321,9 @@
       "top3": [
         "FAQ-002",
         "FAQ-005",
-        "FAQ-019"
+        "FAQ-028"
       ],
-      "top_score": 0.1963,
+      "top_score": 0.1895,
       "hit1": true,
       "hit3": true,
       "answerable": false
@@ -258,7 +336,7 @@
         "FAQ-023",
         "FAQ-016"
       ],
-      "top_score": 0.419,
+      "top_score": 0.4172,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -271,7 +349,7 @@
         "FAQ-016",
         "FAQ-008"
       ],
-      "top_score": 0.4663,
+      "top_score": 0.4765,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -284,7 +362,7 @@
         "FAQ-005",
         "FAQ-006"
       ],
-      "top_score": 0.4488,
+      "top_score": 0.4476,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -295,9 +373,9 @@
       "top3": [
         "FAQ-005",
         "FAQ-006",
-        "FAQ-013"
+        "FAQ-027"
       ],
-      "top_score": 0.5384,
+      "top_score": 0.5341,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -308,9 +386,9 @@
       "top3": [
         "FAQ-005",
         "FAQ-002",
-        "FAQ-023"
+        "FAQ-028"
       ],
-      "top_score": 0.1586,
+      "top_score": 0.158,
       "hit1": true,
       "hit3": true,
       "answerable": false
@@ -323,7 +401,7 @@
         "FAQ-013",
         "FAQ-020"
       ],
-      "top_score": 0.4864,
+      "top_score": 0.4901,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -334,9 +412,9 @@
       "top3": [
         "FAQ-006",
         "FAQ-005",
-        "FAQ-013"
+        "FAQ-027"
       ],
-      "top_score": 0.5355,
+      "top_score": 0.5298,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -347,9 +425,9 @@
       "top3": [
         "FAQ-006",
         "FAQ-021",
-        "FAQ-022"
+        "FAQ-026"
       ],
-      "top_score": 0.2361,
+      "top_score": 0.2354,
       "hit1": true,
       "hit3": true,
       "answerable": false
@@ -362,7 +440,7 @@
         "FAQ-013",
         "FAQ-006"
       ],
-      "top_score": 0.6104,
+      "top_score": 0.6044,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -375,7 +453,7 @@
         "FAQ-006",
         "FAQ-020"
       ],
-      "top_score": 0.2611,
+      "top_score": 0.2614,
       "hit1": false,
       "hit3": true,
       "answerable": false
@@ -386,9 +464,9 @@
       "top3": [
         "FAQ-006",
         "FAQ-013",
-        "FAQ-001"
+        "FAQ-028"
       ],
-      "top_score": 0.6207,
+      "top_score": 0.6266,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -398,8 +476,8 @@
       "query": "Bisa PO?",
       "top3": [
         "FAQ-007",
-        "FAQ-008",
-        "FAQ-024"
+        "FAQ-029",
+        "FAQ-008"
       ],
       "top_score": 1.0,
       "hit1": true,
@@ -411,8 +489,8 @@
       "query": "Bagaimana cara pre-order?",
       "top3": [
         "FAQ-007",
-        "FAQ-008",
-        "FAQ-024"
+        "FAQ-029",
+        "FAQ-008"
       ],
       "top_score": 1.0,
       "hit1": true,
@@ -427,7 +505,7 @@
         "FAQ-015",
         "FAQ-024"
       ],
-      "top_score": 0.4158,
+      "top_score": 0.4149,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -437,8 +515,8 @@
       "query": "Can I pre-order?",
       "top3": [
         "FAQ-007",
-        "FAQ-008",
-        "FAQ-024"
+        "FAQ-029",
+        "FAQ-008"
       ],
       "top_score": 1.0,
       "hit1": true,
@@ -466,7 +544,7 @@
         "FAQ-007",
         "FAQ-013"
       ],
-      "top_score": 0.6656,
+      "top_score": 0.6646,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -476,10 +554,10 @@
       "query": "Does pre-order cost more?",
       "top3": [
         "FAQ-007",
-        "FAQ-008",
-        "FAQ-024"
+        "FAQ-029",
+        "FAQ-008"
       ],
-      "top_score": 0.9254,
+      "top_score": 0.8976,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -490,11 +568,11 @@
       "top3": [
         "FAQ-007",
         "FAQ-008",
-        "FAQ-009"
+        "FAQ-029"
       ],
-      "top_score": 0.8092,
+      "top_score": 0.7612,
       "hit1": false,
-      "hit3": true,
+      "hit3": false,
       "answerable": true
     },
     {
@@ -505,7 +583,7 @@
         "FAQ-007",
         "FAQ-015"
       ],
-      "top_score": 0.4349,
+      "top_score": 0.4136,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -515,10 +593,10 @@
       "query": "When is a pre-order processed?",
       "top3": [
         "FAQ-007",
-        "FAQ-008",
-        "FAQ-024"
+        "FAQ-029",
+        "FAQ-008"
       ],
-      "top_score": 0.926,
+      "top_score": 0.9181,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -531,7 +609,7 @@
         "FAQ-007",
         "FAQ-008"
       ],
-      "top_score": 0.5763,
+      "top_score": 0.5634,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -544,7 +622,7 @@
         "FAQ-021",
         "FAQ-015"
       ],
-      "top_score": 0.3485,
+      "top_score": 0.3556,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -557,7 +635,7 @@
         "FAQ-007",
         "FAQ-008"
       ],
-      "top_score": 0.597,
+      "top_score": 0.5908,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -570,7 +648,7 @@
         "FAQ-007",
         "FAQ-001"
       ],
-      "top_score": 0.3827,
+      "top_score": 0.3835,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -580,10 +658,10 @@
       "query": "Kok cepat habis?",
       "top3": [
         "FAQ-007",
-        "FAQ-008",
-        "FAQ-013"
+        "FAQ-027",
+        "FAQ-008"
       ],
-      "top_score": 0.5147,
+      "top_score": 0.5048,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -594,9 +672,9 @@
       "top3": [
         "FAQ-011",
         "FAQ-007",
-        "FAQ-012"
+        "FAQ-015"
       ],
-      "top_score": 0.7422,
+      "top_score": 0.7421,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -609,7 +687,7 @@
         "FAQ-002",
         "FAQ-018"
       ],
-      "top_score": 0.4696,
+      "top_score": 0.4681,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -622,7 +700,7 @@
         "FAQ-002",
         "FAQ-015"
       ],
-      "top_score": 0.385,
+      "top_score": 0.384,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -633,23 +711,23 @@
       "top3": [
         "FAQ-015",
         "FAQ-024",
-        "FAQ-012"
+        "FAQ-027"
       ],
-      "top_score": 0.4309,
+      "top_score": 0.3849,
       "hit1": false,
-      "hit3": true,
+      "hit3": false,
       "answerable": true
     },
     {
       "faq_id": "FAQ-012",
       "query": "Do you take custom orders?",
       "top3": [
+        "FAQ-029",
         "FAQ-012",
-        "FAQ-002",
-        "FAQ-007"
+        "FAQ-002"
       ],
-      "top_score": 0.4671,
-      "hit1": true,
+      "top_score": 0.4175,
+      "hit1": false,
       "hit3": true,
       "answerable": true
     },
@@ -661,7 +739,7 @@
         "FAQ-006",
         "FAQ-008"
       ],
-      "top_score": 0.4082,
+      "top_score": 0.4136,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -674,7 +752,7 @@
         "FAQ-013",
         "FAQ-006"
       ],
-      "top_score": 0.4611,
+      "top_score": 0.4738,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -687,7 +765,7 @@
         "FAQ-013",
         "FAQ-005"
       ],
-      "top_score": 0.649,
+      "top_score": 0.6451,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -700,7 +778,7 @@
         "FAQ-020",
         "FAQ-023"
       ],
-      "top_score": 0.5062,
+      "top_score": 0.5177,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -713,7 +791,7 @@
         "FAQ-011",
         "FAQ-007"
       ],
-      "top_score": 0.2854,
+      "top_score": 0.2846,
       "hit1": true,
       "hit3": true,
       "answerable": false
@@ -726,7 +804,7 @@
         "FAQ-006",
         "FAQ-018"
       ],
-      "top_score": 0.1184,
+      "top_score": 0.1148,
       "hit1": false,
       "hit3": false,
       "answerable": false
@@ -739,7 +817,7 @@
         "FAQ-012",
         "FAQ-005"
       ],
-      "top_score": 0.3708,
+      "top_score": 0.3715,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -750,9 +828,9 @@
       "top3": [
         "FAQ-015",
         "FAQ-009",
-        "FAQ-024"
+        "FAQ-027"
       ],
-      "top_score": 0.6654,
+      "top_score": 0.6769,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -765,7 +843,7 @@
         "FAQ-015",
         "FAQ-001"
       ],
-      "top_score": 0.5304,
+      "top_score": 0.5296,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -776,9 +854,9 @@
       "top3": [
         "FAQ-015",
         "FAQ-024",
-        "FAQ-012"
+        "FAQ-027"
       ],
-      "top_score": 0.6644,
+      "top_score": 0.6751,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -789,9 +867,9 @@
       "top3": [
         "FAQ-013",
         "FAQ-010",
-        "FAQ-017"
+        "FAQ-029"
       ],
-      "top_score": 0.2907,
+      "top_score": 0.2944,
       "hit1": false,
       "hit3": false,
       "answerable": false
@@ -804,7 +882,7 @@
         "FAQ-021",
         "FAQ-015"
       ],
-      "top_score": 0.7215,
+      "top_score": 0.7175,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -817,10 +895,23 @@
         "FAQ-016",
         "FAQ-002"
       ],
-      "top_score": 0.2489,
+      "top_score": 0.253,
       "hit1": false,
       "hit3": true,
       "answerable": false
+    },
+    {
+      "faq_id": "FAQ-016",
+      "query": "Bisa tukar ukuran?",
+      "top3": [
+        "FAQ-022",
+        "FAQ-025",
+        "FAQ-023"
+      ],
+      "top_score": 0.8684,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
     },
     {
       "faq_id": "FAQ-016",
@@ -830,9 +921,22 @@
         "FAQ-002",
         "FAQ-008"
       ],
-      "top_score": 0.8145,
+      "top_score": 0.8093,
       "hit1": true,
       "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-016",
+      "query": "Can I exchange the size?",
+      "top3": [
+        "FAQ-022",
+        "FAQ-025",
+        "FAQ-023"
+      ],
+      "top_score": 0.9137,
+      "hit1": false,
+      "hit3": false,
       "answerable": true
     },
     {
@@ -841,9 +945,9 @@
       "top3": [
         "FAQ-017",
         "FAQ-016",
-        "FAQ-019"
+        "FAQ-029"
       ],
-      "top_score": 0.2605,
+      "top_score": 0.2564,
       "hit1": true,
       "hit3": true,
       "answerable": false
@@ -854,7 +958,7 @@
       "top3": [
         "FAQ-017",
         "FAQ-016",
-        "FAQ-020"
+        "FAQ-026"
       ],
       "top_score": 1.0,
       "hit1": true,
@@ -867,9 +971,9 @@
       "top3": [
         "FAQ-017",
         "FAQ-016",
-        "FAQ-009"
+        "FAQ-026"
       ],
-      "top_score": 0.8972,
+      "top_score": 0.8973,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -882,7 +986,7 @@
         "FAQ-025",
         "FAQ-019"
       ],
-      "top_score": 0.6254,
+      "top_score": 0.6289,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -895,7 +999,7 @@
         "FAQ-021",
         "FAQ-018"
       ],
-      "top_score": 0.701,
+      "top_score": 0.7019,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -908,7 +1012,7 @@
         "FAQ-001",
         "FAQ-025"
       ],
-      "top_score": 0.335,
+      "top_score": 0.3526,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -921,7 +1025,7 @@
         "FAQ-019",
         "FAQ-001"
       ],
-      "top_score": 0.678,
+      "top_score": 0.6803,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -934,7 +1038,7 @@
         "FAQ-018",
         "FAQ-021"
       ],
-      "top_score": 0.7145,
+      "top_score": 0.7037,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -943,11 +1047,11 @@
       "faq_id": "FAQ-019",
       "query": "Bisa laundry kiloan?",
       "top3": [
-        "FAQ-014",
-        "FAQ-005",
-        "FAQ-002"
+        "FAQ-028",
+        "FAQ-026",
+        "FAQ-029"
       ],
-      "top_score": 0.067,
+      "top_score": 0.0549,
       "hit1": false,
       "hit3": false,
       "answerable": false
@@ -957,10 +1061,10 @@
       "query": "Can I machine-wash it?",
       "top3": [
         "FAQ-021",
-        "FAQ-013",
-        "FAQ-006"
+        "FAQ-028",
+        "FAQ-013"
       ],
-      "top_score": 0.0796,
+      "top_score": 0.0728,
       "hit1": false,
       "hit3": false,
       "answerable": false
@@ -973,7 +1077,7 @@
         "FAQ-018",
         "FAQ-001"
       ],
-      "top_score": 0.3552,
+      "top_score": 0.3555,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -982,11 +1086,11 @@
       "faq_id": "FAQ-020",
       "query": "Cara mengeringkan batik",
       "top3": [
-        "FAQ-001",
         "FAQ-018",
+        "FAQ-001",
         "FAQ-020"
       ],
-      "top_score": 0.254,
+      "top_score": 0.268,
       "hit1": false,
       "hit3": true,
       "answerable": false
@@ -999,7 +1103,7 @@
         "FAQ-019",
         "FAQ-018"
       ],
-      "top_score": 0.3426,
+      "top_score": 0.3567,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1012,7 +1116,7 @@
         "FAQ-007",
         "FAQ-010"
       ],
-      "top_score": 0.3778,
+      "top_score": 0.3745,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1025,7 +1129,7 @@
         "FAQ-007",
         "FAQ-021"
       ],
-      "top_score": 0.4086,
+      "top_score": 0.4019,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -1038,7 +1142,7 @@
         "FAQ-019",
         "FAQ-025"
       ],
-      "top_score": 0.6806,
+      "top_score": 0.6787,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -1051,7 +1155,7 @@
         "FAQ-025",
         "FAQ-018"
       ],
-      "top_score": 0.4963,
+      "top_score": 0.483,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1062,11 +1166,11 @@
       "top3": [
         "FAQ-025",
         "FAQ-023",
-        "FAQ-022"
+        "FAQ-016"
       ],
-      "top_score": 0.5236,
+      "top_score": 0.5127,
       "hit1": false,
-      "hit3": true,
+      "hit3": false,
       "answerable": true
     },
     {
@@ -1077,7 +1181,7 @@
         "FAQ-023",
         "FAQ-025"
       ],
-      "top_score": 0.806,
+      "top_score": 0.8068,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1090,7 +1194,7 @@
         "FAQ-024",
         "FAQ-022"
       ],
-      "top_score": 0.4717,
+      "top_score": 0.4655,
       "hit1": false,
       "hit3": true,
       "answerable": true
@@ -1103,7 +1207,7 @@
         "FAQ-025",
         "FAQ-023"
       ],
-      "top_score": 0.9382,
+      "top_score": 0.9381,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1116,7 +1220,7 @@
         "FAQ-022",
         "FAQ-001"
       ],
-      "top_score": 0.524,
+      "top_score": 0.5293,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1129,7 +1233,7 @@
         "FAQ-022",
         "FAQ-024"
       ],
-      "top_score": 0.5633,
+      "top_score": 0.5683,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1142,7 +1246,7 @@
         "FAQ-022",
         "FAQ-025"
       ],
-      "top_score": 0.7216,
+      "top_score": 0.7259,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1155,7 +1259,7 @@
         "FAQ-023",
         "FAQ-022"
       ],
-      "top_score": 0.7924,
+      "top_score": 0.7932,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1168,7 +1272,7 @@
         "FAQ-015",
         "FAQ-016"
       ],
-      "top_score": 0.5048,
+      "top_score": 0.5064,
       "hit1": false,
       "hit3": false,
       "answerable": true
@@ -1179,9 +1283,9 @@
       "top3": [
         "FAQ-024",
         "FAQ-007",
-        "FAQ-008"
+        "FAQ-029"
       ],
-      "top_score": 0.659,
+      "top_score": 0.658,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1194,7 +1298,7 @@
         "FAQ-018",
         "FAQ-023"
       ],
-      "top_score": 0.2679,
+      "top_score": 0.2796,
       "hit1": true,
       "hit3": true,
       "answerable": false
@@ -1207,7 +1311,7 @@
         "FAQ-022",
         "FAQ-023"
       ],
-      "top_score": 0.7598,
+      "top_score": 0.7621,
       "hit1": true,
       "hit3": true,
       "answerable": true
@@ -1220,8 +1324,281 @@
         "FAQ-022",
         "FAQ-018"
       ],
-      "top_score": 0.8141,
+      "top_score": 0.8162,
       "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "query": "Ongkir berapa?",
+      "top3": [
+        "FAQ-026",
+        "FAQ-027",
+        "FAQ-029"
+      ],
+      "top_score": 0.6277,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "query": "Ongkos kirim ke luar Jawa berapa?",
+      "top3": [
+        "FAQ-026",
+        "FAQ-012",
+        "FAQ-027"
+      ],
+      "top_score": 0.6377,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "query": "Ada gratis ongkir?",
+      "top3": [
+        "FAQ-026",
+        "FAQ-027",
+        "FAQ-001"
+      ],
+      "top_score": 0.6436,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "query": "Minimal belanja untuk gratis ongkir berapa?",
+      "top3": [
+        "FAQ-026",
+        "FAQ-027",
+        "FAQ-005"
+      ],
+      "top_score": 0.6871,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "query": "How much is shipping?",
+      "top3": [
+        "FAQ-026",
+        "FAQ-017",
+        "FAQ-023"
+      ],
+      "top_score": 0.5638,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "query": "Is there free shipping?",
+      "top3": [
+        "FAQ-026",
+        "FAQ-006",
+        "FAQ-017"
+      ],
+      "top_score": 0.668,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-027",
+      "query": "Bisa ambil sendiri di toko?",
+      "top3": [
+        "FAQ-005",
+        "FAQ-027",
+        "FAQ-006"
+      ],
+      "top_score": 0.504,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-027",
+      "query": "Bisa pickup di showroom?",
+      "top3": [
+        "FAQ-027",
+        "FAQ-005",
+        "FAQ-013"
+      ],
+      "top_score": 0.472,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-027",
+      "query": "Bisa ambil pesanan di Bintaro?",
+      "top3": [
+        "FAQ-027",
+        "FAQ-015",
+        "FAQ-009"
+      ],
+      "top_score": 0.3793,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-027",
+      "query": "Can I pick up my order?",
+      "top3": [
+        "FAQ-015",
+        "FAQ-024",
+        "FAQ-012"
+      ],
+      "top_score": 0.4148,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-028",
+      "query": "Bisa bayar COD?",
+      "top3": [
+        "FAQ-028",
+        "FAQ-029",
+        "FAQ-002"
+      ],
+      "top_score": 0.2791,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-028",
+      "query": "Bisa transfer bank?",
+      "top3": [
+        "FAQ-028",
+        "FAQ-025",
+        "FAQ-022"
+      ],
+      "top_score": 0.3371,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-028",
+      "query": "Bayarnya bagaimana?",
+      "top3": [
+        "FAQ-028",
+        "FAQ-029",
+        "FAQ-002"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-028",
+      "query": "Cara bayarnya gimana?",
+      "top3": [
+        "FAQ-028",
+        "FAQ-029",
+        "FAQ-002"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-028",
+      "query": "What payment methods do you accept?",
+      "top3": [
+        "FAQ-025",
+        "FAQ-028",
+        "FAQ-011"
+      ],
+      "top_score": 0.0861,
+      "hit1": false,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-028",
+      "query": "Can I pay cash on delivery?",
+      "top3": [
+        "FAQ-019",
+        "FAQ-028",
+        "FAQ-023"
+      ],
+      "top_score": 0.0852,
+      "hit1": false,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-029",
+      "query": "PO berapa lama jadinya?",
+      "top3": [
+        "FAQ-029",
+        "FAQ-007",
+        "FAQ-008"
+      ],
+      "top_score": 0.5101,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-029",
+      "query": "Pre-order butuh berapa hari?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-029"
+      ],
+      "top_score": 0.5393,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-029",
+      "query": "Berapa DP untuk pre-order?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-029"
+      ],
+      "top_score": 0.6263,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-029",
+      "query": "Pembayaran pre-order bagaimana?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-028",
+        "FAQ-029"
+      ],
+      "top_score": 0.496,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-029",
+      "query": "How long does a pre-order take?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-012",
+        "FAQ-029"
+      ],
+      "top_score": 0.5203,
+      "hit1": false,
       "hit3": true,
       "answerable": true
     }

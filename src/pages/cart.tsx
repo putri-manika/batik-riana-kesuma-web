@@ -19,7 +19,7 @@ import {shippingFor} from '@shared/pricing';
 
 function MobileCheckoutSheet() {
   const {t} = useLocale();
-  const {subtotal, count} = useCart();
+  const {subtotal} = useCart();
   const link = useNavLink();
   const sheetRef = useRef<HTMLDivElement>(null);
   const shipping = shippingFor(subtotal, false);
@@ -51,7 +51,7 @@ function MobileCheckoutSheet() {
         <dd className="type-label-sm tabular-nums text-text-1">{shipping === 0 ? t('summary.free') : formatRupiah(shipping)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-4">
-        <dt className="type-label text-text-1">{t('summary.subtotal', {count})}</dt>
+        <dt className="type-label text-text-1">{t('summary.total')}</dt>
         <dd className="type-heading-sm tabular-nums text-text-1">{formatRupiah(subtotal + shipping)}</dd>
       </div>
     </dl>

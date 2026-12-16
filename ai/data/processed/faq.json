@@ -242,7 +242,9 @@
       "Barangnya beda dengan foto",
       "Bisa retur?",
       "Bagaimana cara komplain?",
-      "Can I return the product?"
+      "Bisa tukar ukuran?",
+      "Can I return the product?",
+      "Can I exchange the size?"
     ],
     "answer": "Pengembalian hanya dapat diajukan jika produk yang diterima tidak sesuai dengan deskripsi. Untuk komplain, pelanggan wajib menyertakan video unboxing saat paket diterima.",
     "source_type": "resmi_shopee",
@@ -387,5 +389,74 @@
     "source_detail": "Kolom size_detail produk kategori Kain (BRK-011 sampai BRK-015)",
     "status": "siap",
     "notes": "Berlaku untuk produk kain di katalog prototype."
+  },
+  {
+    "faq_id": "FAQ-026",
+    "topic": "pengiriman",
+    "question": "Berapa ongkos kirimnya?",
+    "question_variants": [
+      "Ongkir berapa?",
+      "Ongkos kirim ke luar Jawa berapa?",
+      "Ada gratis ongkir?",
+      "Minimal belanja untuk gratis ongkir berapa?",
+      "How much is shipping?",
+      "Is there free shipping?"
+    ],
+    "answer": "Ongkir Rp 25.000 untuk belanja di bawah Rp 1.000.000. Belanja minimal Rp 1.000.000 gratis ongkir.",
+    "source_type": "asumsi_tim",
+    "source_detail": "Aturan ongkir prototype (shared/pricing.ts: SHIPPING_FEE dan FREE_SHIPPING_MIN)",
+    "status": "siap",
+    "notes": "asumsi tim untuk prototipe. Tarif kurir resmi belum ditentukan UMKM."
+  },
+  {
+    "faq_id": "FAQ-027",
+    "topic": "pengiriman",
+    "question": "Apakah pesanan bisa diambil di showroom?",
+    "question_variants": [
+      "Bisa ambil sendiri di toko?",
+      "Bisa pickup di showroom?",
+      "Bisa ambil pesanan di Bintaro?",
+      "Can I pick up my order?"
+    ],
+    "answer": "Bisa. Pesanan dapat diambil di showroom Bintaro atau Solo tanpa ongkir.",
+    "source_type": "asumsi_tim",
+    "source_detail": "Pilihan Ambil di showroom pada checkout prototype; showroom Bintaro dan Solo dari FAQ-005",
+    "status": "siap",
+    "notes": "asumsi tim untuk prototipe. Jam buka dan alamat lengkap showroom belum tersedia."
+  },
+  {
+    "faq_id": "FAQ-028",
+    "topic": "pembelian",
+    "question": "Metode pembayaran apa saja yang tersedia?",
+    "question_variants": [
+      "Bisa bayar COD?",
+      "Bisa transfer bank?",
+      "Bayarnya bagaimana?",
+      "Cara bayarnya gimana?",
+      "What payment methods do you accept?",
+      "Can I pay cash on delivery?"
+    ],
+    "answer": "Checkout di website ini masih uji coba, jadi belum ada pembayaran sungguhan. Pilihan yang dapat dicoba adalah transfer bank dan bayar di tempat (COD).",
+    "source_type": "asumsi_tim",
+    "source_detail": "Pilihan pembayaran pada checkout uji coba prototype",
+    "status": "siap",
+    "notes": "asumsi tim untuk prototipe. Metode pembayaran resmi belum ditentukan UMKM."
+  },
+  {
+    "faq_id": "FAQ-029",
+    "topic": "pembelian",
+    "question": "Berapa lama pengerjaan pre-order?",
+    "question_variants": [
+      "PO berapa lama jadinya?",
+      "Pre-order butuh berapa hari?",
+      "Berapa DP untuk pre-order?",
+      "Pembayaran pre-order bagaimana?",
+      "How long does a pre-order take?"
+    ],
+    "answer": "Estimasi pengerjaan pre-order 14 sampai 21 hari kerja. Pembayarannya DP 50% saat pesan, sisanya sebelum barang dikirim.",
+    "source_type": "asumsi_tim",
+    "source_detail": "Aturan pre-order prototype (shared/pricing.ts: PREORDER)",
+    "status": "siap",
+    "notes": "asumsi tim untuk prototipe. Lama pengerjaan dan DP resmi belum dikonfirmasi UMKM; harga akhir tetap dikonfirmasi tim (FAQ-008)."
   }
 ]

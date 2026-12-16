@@ -10,7 +10,7 @@ import {inStockSizes, type Product, type Size, type SizeChart} from '@/data/prod
 import {useLocale} from '@/lib/i18n/locale-context';
 import {recommendSize, type Fit} from '@shared/size';
 
-export function SizeCheckDialog({product, sizeChart, onPick}: {product: Product; sizeChart: SizeChart; onPick: (size: Size) => void}) {
+export function SizeCheckDialog({product, sizeChart, madeToOrder = false, onPick}: {product: Product; sizeChart: SizeChart; madeToOrder?: boolean; onPick: (size: string) => void}) {
   const {t} = useLocale();
   const [open, setOpen] = useState(false);
   const [chest, setChest] = useState<number | null>(null);
@@ -18,7 +18,7 @@ export function SizeCheckDialog({product, sizeChart, onPick}: {product: Product;
 
   const size = chest ? recommendSize(chest, sizeChart, fit) : null;
   const stock = size ? product.stock[size as Size] ?? 0 : 0;
-  const available = stock > 0;
+  const available = madeToOrder || stock > 0;
   const others = inStockSizes(product);
 
   return <Dialog open={open} onOpenChange={setOpen}>
@@ -46,15 +46,15 @@ export function SizeCheckDialog({product, sizeChart, onPick}: {product: Product;
           <AlertTitle>{t('sizeDialog.outOfChart')}</AlertTitle>
         </Alert>}
         {size && <Alert status={available ? 'ok' : 'warn'}>
-          <AlertTitle>{available ? t('sizeDialog.fitsInStock', {size}) : t('sizeDialog.fitsSoldOut', {size})}</AlertTitle>
-          <AlertDescription>{available
+          <AlertTitle>{madeToOrder ? t('sizeDialog.fits', {size}) : available ? t('sizeDialog.fitsInStock', {size}) : t('sizeDialog.fitsSoldOut', {size})}</AlertTitle>
+          {!madeToOrder && !(available && product.stockSimulated) && <AlertDescription>{available
             ? t('sizeDialog.left', {stock, size})
-            : others.length ? t('sizeDialog.others', {sizes: others.join(', ')}) : t('sizeDialog.allSoldOut')}</AlertDescription>
+            : others.length ? t('sizeDialog.others', {sizes: others.join(', ')}) : t('sizeDialog.allSoldOut')}</AlertDescription>}
         </Alert>}
       </DialogBody>
       <DialogFooter>
         <DialogClose render={<Button variant="secondary" size="sm"/>}>{t('sizeDialog.close')}</DialogClose>
-        <DialogAction close disabled={!size || !available} onAction={() => { if (size) onPick(size as Size); }}>{size ? t('sizeDialog.pickSize', {size}) : t('sizeDialog.pick')}</DialogAction>
+        <DialogAction close disabled={!size || !available} onAction={() => { if (size) onPick(size); }}>{size ? t('sizeDialog.pickSize', {size}) : t('sizeDialog.pick')}</DialogAction>
       </DialogFooter>
     </DialogContent>
   </Dialog>;

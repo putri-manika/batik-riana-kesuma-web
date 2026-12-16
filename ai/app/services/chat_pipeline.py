@@ -14,15 +14,15 @@ from urllib.parse import quote
 from dataclasses import dataclass, field
 
 from app.services.alternatives import AlternativeService
-from app.services.faq_service import FaqService, uncovered_topic
-from app.services.intent_service import ROUTE, IntentService, rule_intent
+from app.services.faq_service import FaqService, policy_faq, uncovered_topic
+from app.services.intent_service import ROUTE, IntentService, is_budget_request, rule_intent
 from app.services.llm_client import LLMClient, LLMError
 from app.services.product_service import (ProductService, card, display_name, format_rupiah, price_label,
                                           price_note_key, variant_items)
 from app.services.recommender import Recommender, extract_motifs
 from app.services.size_helper import SizeHelper, SizeInputError
 from app.services.templates import QR_DEFAULT_INTENTS, T, t
-from app.utils.extract import extract_bare_cm, extract_size_label, extract_slots
+from app.utils.extract import extract_bare_cm, extract_product_id, extract_size_label, extract_slots
 from app.utils.guardrails import EventLog, strip_opening_greeting, validate_reply
 from app.utils.text import normalize
 
@@ -33,6 +33,7 @@ SLOT_KEYS = {"occasion", "budget_max", "category", "colors", "motifs", "size", "
 AWAITING_INTENT = {"occasion": "rekomendasi_produk", "budget_max": "rekomendasi_produk", "chest_cm": "size_helper"}
 # label info produk yang lebih rinci dipakai sebagai petunjuk atribut bila teks tidak menyebutnya
 HINT_ATTR = {"tanya_harga": "price", "detail_bahan_produk": "material", "cek_stok_ukuran": "stock"}
+FAQ_NEAR_EXACT = 0.9
 _EXPLICIT_PRICE = ["harga", "price", "mahal", "murah", "tarif", "biaya", "how much"]
 
 
@@ -127,21 +128,35 @@ class ChatPipeline:
         elif normalize(text) in self._qr_intent:
             intent, conf, source = self._qr_intent[normalize(text)], None, "quick_reply"
         elif (topic := uncovered_topic(text)) and rule_intent(text) != "hubungi_admin":
+            # TODO-UPDATE-COMMENT: ongkir dan pembayaran kini dijawab FAQ-026/FAQ-028; contoh topik yang tersisa: diskon, kurir, jam buka
+            # ---
             # Topik yang belum ada di FAQ (ongkir, pembayaran, diskon, ...): jangan biarkan pencarian FAQ
             # mengembalikan FAQ lain yang kebetulan mirip. Permintaan eksplisit ke admin tetap didahulukan.
             self.events.write("faq_topic_uncovered", text=text, topic=topic)
             return self._response(Draft(t(lang, "faq_not_found"), quick_replies=t(lang, "qr_admin")),
                                   "faq_perawatan_kebijakan", None, "rule", merged, "template",
                                   "topic_not_in_faq", product_id)
+        elif policy_faq(text) and rule_intent(text) != "hubungi_admin":
+            intent, conf, source = "faq_perawatan_kebijakan", None, "rule"
         else:
             res = self.intents.predict(text, has_product_context=bool(product_id))
             intent, conf, source = res.intent, res.confidence, res.source
-            if not self.intents.is_confident(res):
+            if "budget_max" in found and res.source != "rule" and not extract_product_id(text) and (
+                    not self.intents.is_confident(res) or intent == "out_of_scope"
+                    or (intent == "tanya_harga" and not product_id)) and is_budget_request(text):
+                intent, conf, source = "rekomendasi_produk", None, "rule"
+            elif res.source == "model" and (intent == "out_of_scope" or not self.intents.is_confident(res)) \
+                    and (hits := self.faq.search(text)) and hits[0].score >= FAQ_NEAR_EXACT:
+                intent, conf, source = "faq_perawatan_kebijakan", None, "rule"
+            elif not self.intents.is_confident(res):
                 labels = t(lang, "intent_label")
                 qr = [labels[x["intent"]] for x in res.top if x["intent"] != "out_of_scope"][:3]
                 return self._response(Draft(t(lang, "clarify"), quick_replies=qr or t(lang, "qr_default")),
                                       intent, conf, source, merged, "template", "low_confidence", product_id)
 
+        tn = normalize(text)
+        if product_id and ROUTE[intent] == "faq" and _has(tn, ATTR_WORDS["material"]) and _has(tn, ATTR_WORDS["care"]):
+            intent = "detail_bahan_produk"
         route = ROUTE[intent]
         if route == "info":
             draft, out_slots, ctx_pid = self._info_produk(text, product_id, merged, lang, hint=intent)
@@ -297,6 +312,9 @@ class ChatPipeline:
 
     def _faq(self, text, product_id, slots, lang):
         hits = self.faq.search(text)
+        pinned = self.faq.pinned(fid) if (fid := policy_faq(text)) else None
+        if pinned:
+            hits = [pinned] + [h for h in hits if h.faq_id != pinned.faq_id]
         if not self.faq.answerable(hits):
             self.events.write("faq_not_found", text=text, top=[(h.faq_id, h.score) for h in hits])
             return Draft(t(lang, "faq_not_found"), quick_replies=t(lang, "qr_admin")), slots, product_id

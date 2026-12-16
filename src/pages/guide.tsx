@@ -100,10 +100,6 @@ export function GuidePage() {
           <DataListLabel>{t('guide.care3Label')}</DataListLabel>
           <DataListValue className="type-body-sm font-normal text-text-1">{t('guide.care3Value')}</DataListValue>
         </DataListItem>
-        <DataListItem>
-          <DataListLabel>{t('guide.care4Label')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('guide.care4Value')}</DataListValue>
-        </DataListItem>
       </DataList>
       <div className="pt-2">
         <Button render={<Link to="/katalog"/>} nativeButton={false} variant="secondary" size="sm">

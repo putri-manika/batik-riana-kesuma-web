@@ -34,6 +34,15 @@ export function httpAiClient(baseUrl: string, token?: string): AiClient {
   };
 }
 
+export async function probeAi(baseUrl: string, timeoutMs = 2_000): Promise<boolean> {
+  try {
+    const res = await fetch(`${baseUrl.replace(/\/$/, '')}/health`, {signal: AbortSignal.timeout(timeoutMs)});
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 type AiAnswer = {reply?: unknown; intent?: unknown; products?: unknown; quick_replies?: unknown; slots?: unknown; fallback_reason?: unknown; handoff?: unknown};
 
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);

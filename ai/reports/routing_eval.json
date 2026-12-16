@@ -76,27 +76,23 @@
   "out_of_scope": {
     "n": 27,
     "ditolak_sopan": 19,
+    "dijawab": 4,
     "klarifikasi": 4,
-    "dijawab": 3,
-    "tidak_dijawab_ke_admin": 1,
     "per_sumber": {
       "intent_test.csv": {
         "dijawab": 1,
         "ditolak_sopan": 7,
-        "klarifikasi": 2,
-        "tidak_dijawab_ke_admin": 0
+        "klarifikasi": 2
       },
       "intent_test_newcat.csv": {
         "dijawab": 2,
         "ditolak_sopan": 1,
-        "klarifikasi": 2,
-        "tidak_dijawab_ke_admin": 0
+        "klarifikasi": 2
       },
       "out_of_scope_questions.csv": {
-        "dijawab": 0,
+        "dijawab": 1,
         "ditolak_sopan": 11,
-        "klarifikasi": 0,
-        "tidak_dijawab_ke_admin": 1
+        "klarifikasi": 0
       }
     }
   }

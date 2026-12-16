@@ -88,8 +88,8 @@ body { margin: 0; }
   pointer-events: none;
   color: var(--sogan);
   opacity: 0.095;
-  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, transparent 28%, black 88%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, transparent 28%, black 88%);
+  mask-image: linear-gradient(to right, black 0%, rgb(0 0 0 / 0.25) 22%, rgb(0 0 0 / 0.08) 50%, rgb(0 0 0 / 0.25) 78%, black 100%);
+  -webkit-mask-image: linear-gradient(to right, black 0%, rgb(0 0 0 / 0.25) 22%, rgb(0 0 0 / 0.08) 50%, rgb(0 0 0 / 0.25) 78%, black 100%);
 }
 .glaze[data-theme="dark"] .hero-batik-weave, [data-theme="dark"] .glaze .hero-batik-weave { opacity: 0.075; }
 

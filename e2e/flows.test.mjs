@@ -118,7 +118,7 @@ for (const width of [390, 1280]) {
       await page.goto(`${BASE}/keranjang`, {waitUntil: 'networkidle'});
       await page.getByText('Rp 1.275.000').first().waitFor();
       await page.getByRole('button', {name: /Hapus/}).first().click();
-      await page.getByText('Keranjang kamu masih kosong').waitFor();
+      await page.getByText('Keranjang Anda masih kosong').waitFor();
       assert.deepEqual(errors, []);
       await page.close();
     });
@@ -156,7 +156,7 @@ for (const width of [390, 1280]) {
       let sent;
       page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent = r.postDataJSON(); });
       await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
-      await page.getByText('Halo, mau tanya soal Atasan Kemeja Formal Kerja Pria Batik Katun?', {exact: false}).waitFor();
+      await page.getByText('Halo, ingin bertanya soal Atasan Kemeja Formal Kerja Pria Batik Katun?', {exact: false}).waitFor();
       await page.getByRole('button', {name: 'Bahannya apa?'}).click();
       await page.getByText(/Bahan Atasan Kemeja Formal Kerja Pria Batik Katun: Katun/).waitFor();
       assert.deepEqual(sent, {message: 'Bahannya apa?', lang: 'id', slots: {}, productId: 'BRK-005'});
@@ -178,7 +178,7 @@ for (const width of [390, 1280]) {
       await page.goto(`${BASE}/checkout`, {waitUntil: 'networkidle'});
       await fillCheckout(page);
       await page.getByRole('button', {name: 'Buat pesanan uji coba'}).click();
-      await page.getByText(/hanya tersimpan di perangkatmu/).waitFor();
+      await page.getByText(/hanya tersimpan di perangkat Anda/).waitFor();
       await page.close();
     });
   });
@@ -221,7 +221,7 @@ describe('chat at 390px', () => {
     await ask(page, box, `kak ukuran ${size.toLowerCase()} ada ga?`);
     await log.getByText(`Ukuran ${size} ${p.name} masih ada ${p.stock[size]} potong.`).waitFor();
     await ask(page, box, '🙏🙏');
-    await log.getByText(/Ada yang bisa aku bantu/).waitFor();
+    await log.getByText(/ada yang bisa saya bantu/i).waitFor();
     await page.goto(`${BASE}/`, {waitUntil: 'networkidle'});
     await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
     await box.waitFor();
@@ -415,12 +415,12 @@ describe('chat at 390px', () => {
     const {page, errors, box, log} = await openChat('/produk/BRK-999');
     let sent;
     page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent = r.postDataJSON(); });
-    await page.getByText('Halo, aku asisten Batik Riana Kesuma.', {exact: false}).waitFor();
+    await page.getByText('Halo, saya asisten Batik Riana Kesuma.', {exact: false}).waitFor();
     await ask(page, box, 'BRK-999 masih ada?');
     await log.getByText('Kode BRK-999 tidak ada di katalog kami.', {exact: false}).waitFor();
     assert.equal(sent.productId, undefined);
     await ask(page, box, 'siapa presiden indonesia?');
-    await log.getByText(/aku hanya bisa menjawab soal koleksi/).waitFor();
+    await log.getByText(/saya hanya bisa menjawab soal koleksi/).waitFor();
     assert.deepEqual(errors, []);
     await page.close();
   });
@@ -430,7 +430,7 @@ describe('chat at 390px', () => {
     const sent = [];
     page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent.push(r.postDataJSON()); });
     await log.getByRole('button', {name: 'Cara cek ukuran'}).click();
-    await log.getByText('Boleh sebutkan lingkar dada kamu dalam cm?', {exact: false}).waitFor();
+    await log.getByText('Boleh sebutkan lingkar dada Anda dalam cm?', {exact: false}).waitFor();
     await ask(page, box, '90cm');
     await log.getByText('Dengan lingkar dada 90 cm, saran ukurannya S untuk size chart perempuan', {exact: false}).waitFor();
     await ask(page, box, 'kondangan');

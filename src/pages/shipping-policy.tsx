@@ -37,34 +37,30 @@ export function ShippingPolicyPage() {
       <h2 id="policy-shipping" className="type-heading text-text-1">{t('policy.shippingTitle')}</h2>
       <DataList variant="panel" className="max-w-3xl">
         <DataListItem>
-          <DataListLabel>{t('policy.freeLabel')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.freeValue')}</DataListValue>
-        </DataListItem>
-        <DataListItem>
-          <DataListLabel>{t('policy.standardLabel')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.standardValue')}</DataListValue>
+          <DataListLabel>{t('policy.feeLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.feeValue')}</DataListValue>
         </DataListItem>
         <DataListItem>
           <DataListLabel>{t('policy.pickupLabel')}</DataListLabel>
           <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.pickupValue')}</DataListValue>
         </DataListItem>
+        <DataListItem>
+          <DataListLabel>{t('policy.cancelLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.cancelValue')}</DataListValue>
+        </DataListItem>
       </DataList>
     </section>
 
-    <section aria-labelledby="policy-exchange" className="flex flex-col gap-4 border-t border-line-faint pt-10">
-      <h2 id="policy-exchange" className="type-heading text-text-1">{t('policy.exchangeTitle')}</h2>
+    <section aria-labelledby="policy-return" className="flex flex-col gap-4 border-t border-line-faint pt-10">
+      <h2 id="policy-return" className="type-heading text-text-1">{t('policy.returnTitle')}</h2>
       <DataList variant="panel" className="max-w-3xl">
         <DataListItem>
-          <DataListLabel>{t('policy.exchange1Label')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.exchange1Value')}</DataListValue>
+          <DataListLabel>{t('policy.returnLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.returnValue')}</DataListValue>
         </DataListItem>
         <DataListItem>
-          <DataListLabel>{t('policy.exchange2Label')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.exchange2Value')}</DataListValue>
-        </DataListItem>
-        <DataListItem>
-          <DataListLabel>{t('policy.exchange3Label')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.exchange3Value')}</DataListValue>
+          <DataListLabel>{t('policy.unboxingLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.unboxingValue')}</DataListValue>
         </DataListItem>
       </DataList>
     </section>
@@ -72,6 +68,14 @@ export function ShippingPolicyPage() {
     <section aria-labelledby="policy-preorder" className="flex flex-col gap-4 border-t border-line-faint pt-10">
       <h2 id="policy-preorder" className="type-heading text-text-1">{t('policy.preorderTitle')}</h2>
       <DataList variant="panel" className="max-w-3xl">
+        <DataListItem>
+          <DataListLabel>{t('policy.preorderHowLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.preorderHowValue')}</DataListValue>
+        </DataListItem>
+        <DataListItem>
+          <DataListLabel>{t('policy.preorderPriceLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.preorderPriceValue')}</DataListValue>
+        </DataListItem>
         <DataListItem>
           <DataListLabel>{t('policy.preorderTimeLabel')}</DataListLabel>
           <DataListValue className="type-body-sm font-normal text-text-1">{t('policy.preorderTimeValue', {days: t('preorder.days')})}</DataListValue>

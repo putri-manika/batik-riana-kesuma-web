@@ -1,0 +1,68 @@
+.pos-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .pos-workspace {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+  }
+
+  .pos-slip-panel {
+    position: sticky;
+    top: 57px;
+    height: calc(100dvh - 57px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+.pos-product-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+.pos-bar-seg {
+  width: var(--bar-pct, 0%);
+  transition: width var(--dur-slide) var(--ease-out);
+}
+
+.pos-receipt-paper {
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.pos-print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .pos-screen-only,
+  [data-slot="dialog-overlay"],
+  [data-slot="dialog-content"],
+  [data-slot="sheet-overlay"],
+  [data-slot="sheet-viewport"],
+  [data-slot="toast-viewport"] {
+    display: none !important;
+  }
+
+  .pos-print-only {
+    display: block !important;
+    position: static !important;
+    width: 80mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 0;
+    color: #000000;
+    background: #ffffff;
+  }
+}

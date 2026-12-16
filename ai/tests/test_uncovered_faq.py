@@ -4,15 +4,16 @@ import pytest
 from app.services.faq_service import uncovered_topic
 
 UNCOVERED = [
-    "ongkir ke surabaya berapa", "berapa ongkos kirim ke medan?", "berapa lama pengiriman",
+    "berapa lama pengiriman",
     "kapan sampai kalau pesan hari ini?", "kirim pakai jne bisa?", "bisa kirim ke luar negeri?",
-    "do you ship abroad?", "bayar bisa cod?", "metode pembayaran apa saja?", "ada diskon gak",
+    "do you ship abroad?", "do you ship to Singapore?", "ship to singapore?", "can you ship to Malaysia?",
+    "international shipping?", "bisa kirim ke singapura?", "ongkir ke luar negeri berapa?",
+    "bisa bayar cicilan?", "bisa pakai kartu kredit?", "Bedanya batik tulis dan cap", "ada diskon gak",
     "lagi ada promo?", "pesan gimana caranya", "cara order bagaimana?", "how do i order?",
     "jam berapa toko buka hari minggu?", "tokonya bukak jam brp kak", "showroom buka sampai jam berapa?",
     "jam operasional showroom solo?", "toko buka hari libur ga?", "what time do you close?",
     "Is the store open on Sunday?", "pengiriman dari mana?", "barangnya dikirim dari kota mana?",
-    "Kirim dari mana?", "po brp lama jdi", "Berapa lama proses pre-order sampai barang dikirim?",
-    "Min, kalau stelan sogan dipesan secara PO, prosesnya berapa lama sampai dikirim?",
+    "Kirim dari mana?",
 ]
 COVERED = [
     "bisa pre order ga?", "cara cuci batik tulis gimana", "bisa retur?", "pesanan bisa dibatalkan?",
@@ -20,7 +21,17 @@ COVERED = [
     "harga outer indigo berapa", "ukuran L masih ada?", "bisa custom seragam?",
     "jam tangan batik ada?", "buka puasa pakai batik apa", "kemeja ini cocok dipakai jam kerja?",
     "kapan pesanan pre-order mulai diproses?", "berapa harga produk pre-order?", "bisa PO ga?",
-    "dari mana asal motif sogan?", "batik ini dari mana?",
+    "dari mana asal motif sogan?", "batik ini dari mana?", "kirim ke bali bisa?",
+    "Tolong hitung cicilan KPR rumah 500 juta tenor 15 tahun.",
+]
+POLICY = [
+    ("ongkir ke surabaya berapa", "FAQ-026"), ("berapa ongkos kirim ke medan?", "FAQ-026"),
+    ("ongkir berapa", "FAQ-026"), ("how much is shipping?", "FAQ-026"), ("ada gratis ongkir?", "FAQ-026"),
+    ("bayar bisa cod?", "FAQ-028"), ("metode pembayaran apa saja?", "FAQ-028"), ("bisa transfer bank?", "FAQ-028"),
+    ("bisa ambil di showroom?", "FAQ-027"), ("po brp lama jdi", "FAQ-029"), ("berapa DP pre-order?", "FAQ-029"),
+    ("Berapa lama proses pre-order sampai barang dikirim?", "FAQ-029"),
+    ("Min, kalau stelan sogan dipesan secara PO, prosesnya berapa lama sampai dikirim?", "FAQ-029"),
+    ("bisa tukar ukuran?", "FAQ-016"),
 ]
 
 
@@ -40,6 +51,14 @@ def test_pipeline_says_not_available(container, q):
     assert r["fallback_reason"] == "topic_not_in_faq"
     assert r["source"] == "template"
     assert "belum tersedia" in r["reply"]
+
+
+@pytest.mark.parametrize("q,faq_id", POLICY)
+def test_store_policy_answered_from_faq(container, q, faq_id):
+    assert uncovered_topic(q) is None
+    r = container.pipeline.handle(q, None, {}, "id")
+    assert r["intent"] == "faq_perawatan_kebijakan"
+    assert r["reply"] == container.store.faq_by_id(faq_id)["answer"]
 
 
 def test_admin_request_still_wins(container):
@@ -67,8 +86,6 @@ def test_not_caught_by_uncovered_rule():
     assert uncovered_topic("Tolong hitung cicilan KPR rumah 500 juta tenor 15 tahun.") is None
 
 
-@pytest.mark.parametrize("q", ["po brp lama jdi",
-                               "Min, kalau stelan sogan dipesan secara PO, prosesnya berapa lama sampai dikirim?"])
-def test_preorder_duration_is_its_own_topic(q):
-    # FAQ pre-order tidak memuat lama pengerjaan; FAQ-009 hanya menyebut kapan PO mulai diproses
-    assert uncovered_topic(q) == "lama_preorder"
+def test_english_overseas_question_is_not_available(container):
+    r = container.pipeline.handle("do you ship to Singapore?", None, {}, "en")
+    assert r["fallback_reason"] == "topic_not_in_faq" and "not available" in r["reply"]

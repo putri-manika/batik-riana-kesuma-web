@@ -35,7 +35,7 @@ export function ProductCard({product}: {product: Product}) {
         >{product.name}</a>
       </h3>
       <p className="truncate type-caption text-text-2">{meta}</p>
-      <Price price={product.price} size="sm" className="mt-auto pt-1"/>
+      <Price price={product.priceFrom ?? product.price} prefix={product.priceFrom ? t('shop.from') : undefined} size="sm" className="mt-auto pt-1"/>
     </div>
   </article>;
 }

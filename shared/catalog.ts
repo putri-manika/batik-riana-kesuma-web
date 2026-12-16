@@ -9,6 +9,15 @@ export type Technique = 'tulis';
 export type Occasion = 'formal' | 'semi-formal' | 'kasual';
 export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | '3L' | 'All size';
 export type SizeChart = 'women' | 'men';
+export type SizeMode = 'stock' | 'all_size' | 'request_po';
+
+export type ProductVariant = {
+  id: string;
+  label: string;
+  size?: Size;
+  dimension?: string;
+  price: number;
+};
 
 export type Product = {
   id: string;
@@ -22,6 +31,15 @@ export type Product = {
   material?: string;
   sizeChart?: SizeChart;
   preorder: boolean;
+  sourceName?: string;
+  sizeMode?: SizeMode;
+  sizeDetail?: string;
+  priceFrom?: number;
+  variants?: ProductVariant[];
+  stockSimulated?: boolean;
+  care?: string;
+  description?: string;
+  descriptionSource?: 'tim';
 };
 
 export const categoryLabels: Record<Category, string> = {
@@ -50,18 +68,19 @@ export const occasions = Object.keys(occasionLabels) as Occasion[];
 
 export const IFW_COLLECTION_SLUG = 'ifw-2026';
 
+// TODO-UPDATE-COMMENT: the list now follows the "Indonesia Fashion Week 2026" category on batikrianakesuma.com (wc/store API, checked 2026-12-16)
+// ---
 // Curated silk, batik tulis, and runway-tier pieces featured under Indonesia Fashion Week 2026.
 export const ifwProductIds = new Set([
-  'BRK-019',
-  'BRK-017',
-  'BRK-024',
-  'BRK-016',
-  'BRK-015',
-  'BRK-021',
-  'BRK-022',
-  'BRK-023',
-  'BRK-013',
-  'BRK-018',
+  'BRK-031',
+  'BRK-032',
+  'BRK-033',
+  'BRK-034',
+  'BRK-036',
+  'BRK-037',
+  'BRK-038',
+  'BRK-039',
+  'BRK-040',
 ]);
 
 export const isIfwProduct = (p: Product) => ifwProductIds.has(p.id);
@@ -85,12 +104,17 @@ const occasionByName: Record<string, Occasion> = {Formal: 'formal', 'Semi-Formal
 const sizeByName: Record<string, Size> = {
   XS: 'XS', S: 'S', M: 'M', L: 'L', XL: 'XL', '3L': '3L', 'All Size': 'All size', 'Kain (200 x 105 cm)': 'All size', 'Request by PO': 'All size',
 };
+const sizeModeByName: Record<string, SizeMode> = {
+  request_po: 'request_po', all_size: 'all_size', fabric: 'all_size', single: 'stock', standard_range: 'stock',
+};
+
+export const careGuide = 'Rendam terpisah sekitar 30 menit dan jangan dicampur dengan pakaian lain. Cuci secara manual atau dry clean dengan lerak, bukan dengan mesin cuci. Jangan diperas, dan jangan dijemur di bawah sinar matahari langsung.';
 
 function fromDataset(r: DatasetProduct): Product {
   const sizes = r.sizes_available.flatMap(s => sizeByName[s] ?? []);
   return {
     id: r.product_id,
-    name: r.product_name.split('|')[0].trim(),
+    name: r.display_name,
     category: categoryByName[r.category],
     ...(/batik tulis/i.test(`${r.product_name} ${r.material ?? ''}`) ? {technique: 'tulis' as const} : {}),
     colours: r.colors_standardized,
@@ -100,6 +124,18 @@ function fromDataset(r: DatasetProduct): Product {
     ...(r.material ? {material: r.material} : {}),
     ...(r.chart_ref ? {sizeChart: r.chart_ref === 'men_standard' ? 'men' as const : 'women' as const} : {}),
     preorder: r.is_preorder_available,
+    sourceName: r.product_name,
+    sizeMode: sizeModeByName[r.size_mode],
+    ...(/\bcm\b/.test(r.size_detail) ? {sizeDetail: r.size_detail.replace(' (All Size)', '').replace('LD ', 'Lingkar dada ').replaceAll(' | ', ', ')} : {}),
+    ...(r.price_min_idr < r.price_max_idr ? {priceFrom: r.price_min_idr} : {}),
+    ...(r.variants.length ? {variants: r.variants.map(v => ({
+      id: v.variant_id, label: v.value, price: v.price_idr,
+      ...(v.size && sizeByName[v.size] ? {size: sizeByName[v.size]} : {}), ...(v.dimension ? {dimension: v.dimension} : {}),
+    }))} : {}),
+    stockSimulated: r.is_stock_dummy,
+    care: careGuide,
+    description: r.description,
+    descriptionSource: 'tim',
   };
 }
 
@@ -137,10 +173,25 @@ export type ProductQuery = {
 export type SortKey = 'terbaru' | 'termurah' | 'termahal';
 export const sortKeys: SortKey[] = ['terbaru', 'termurah', 'termahal'];
 
+const fillerWords = new Set(['cari', 'untuk', 'batik', 'yang', 'dan', 'buat', 'saya', 'mau', 'ada', 'koleksi', 'search', 'for', 'and', 'collection']);
+const occasionWords: Record<Occasion, string> = {formal: 'kondangan pesta nikahan wisuda', 'semi-formal': 'kantor kerja ngantor', kasual: ''};
+const englishWords: Record<string, string> = {
+  men: 'pria', "men's": 'pria', women: 'wanita', "women's": 'wanita', shirt: 'kemeja', silk: 'sutra', cotton: 'katun', fabric: 'kain',
+  cloth: 'kain', shawl: 'selendang', 'hand-drawn': 'tulis', brocade: 'brokat', wedding: 'kondangan', work: 'kerja', casual: 'kasual',
+};
+
+function matchesWord(text: string, word: string) {
+  const base = word.replace(/e?s$/, '');
+  return [word, base.length > 2 && base, englishWords[word], englishWords[base]].some(t => t && text.includes(t));
+}
+
 export function matchesText(p: Product, q: string) {
-  const text = q.trim().toLowerCase();
-  if (!text) return true;
-  return [p.name, categoryLabels[p.category], p.technique && techniqueLabels[p.technique], p.material, ...p.colours].join(' ').toLowerCase().includes(text);
+  const text = [
+    p.name, p.sourceName, categoryLabels[p.category], p.technique && techniqueLabels[p.technique], p.material, ...p.colours,
+    ...p.occasions.map(o => `${occasionLabels[o]} ${occasionWords[o]}`), isIfwProduct(p) && 'IFW 2026 Indonesia Fashion Week',
+  ].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+(?:atau|or)\s+/).some(group =>
+    group.split(/[\s,]+/).filter(w => w && !fillerWords.has(w)).every(w => matchesWord(text, w)));
 }
 
 // One filter used by the catalog page and by GET /api/products, so both agree.

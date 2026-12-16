@@ -4,7 +4,7 @@ import {ArrowRight, ArrowUpRight, Icon, Instagram, WhatsApp} from '@/components/
 import {InputAction, InputControl, InputRoot, InputTrailing} from '@/components/glaze/ui/input';
 import {toast} from '@/components/glaze/ui/toast';
 import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
-import {showroomMapsUrl, showrooms} from '@/data/showrooms';
+import {showroomMapsUrl, STORE_LOCATIONS} from '@/data/showrooms';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {cn} from '@/lib/glaze/utils';
@@ -62,10 +62,10 @@ export function SiteFooter() {
           <section aria-labelledby="footer-showroom" className="flex flex-col gap-3 md:col-span-7">
             <h2 id="footer-showroom" className="type-label text-text-2">{t('footer.showroom')}</h2>
             <ul className="border-t border-line">
-              {showrooms.map(s => <li key={s.city} className="border-b border-line">
-                <a href={showroomMapsUrl(s.place, s.city)} target="_blank" rel="noreferrer" className="group flex items-baseline gap-4 py-4 md:py-5">
-                  <span className="type-heading text-text-1">{s.city}</span>
-                  <span className="flex-1 type-body-sm text-text-2">{s.place}</span>
+              {STORE_LOCATIONS.map(s => <li key={s.id} className="border-b border-line">
+                <a href={showroomMapsUrl(s.name, s.city)} target="_blank" rel="noreferrer" className="group flex items-baseline gap-4 py-3">
+                  <span className="w-24 shrink-0 type-body-sm text-text-2">{s.city}</span>
+                  <span className="flex-1 type-body text-text-1">{s.type === 'counter' ? t('store.counter', {name: s.name}) : s.name}</span>
                   <Icon icon={ArrowUpRight} className="self-center text-text-3 transition-[translate,color] duration-(--dur-state) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-1"/>
                   <span className="sr-only">{t('footer.map')}</span>
                 </a>
@@ -93,6 +93,7 @@ export function SiteFooter() {
           <BrandLogo variant="full" className="h-10"/>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privasi" className="type-caption text-text-3 transition-colors duration-(--dur-state) ease-out hover:text-text-1">{t('nav.privacy')}</Link>
+            <Link to="/pos" className="type-caption text-text-3 transition-colors duration-(--dur-state) ease-out hover:text-text-1">{t('pos.title')}</Link>
             <p className="type-caption text-text-3">{t('footer.legal')}</p>
           </div>
         </div>

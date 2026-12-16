@@ -37,6 +37,10 @@ export function PrivacyPage() {
           <DataListValue className="type-body-sm font-normal text-text-1">{t('privacy.dataCheckoutValue')}</DataListValue>
         </DataListItem>
         <DataListItem>
+          <DataListLabel>{t('privacy.dataChatLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('privacy.dataChatValue')}</DataListValue>
+        </DataListItem>
+        <DataListItem>
           <DataListLabel>{t('privacy.dataDeviceLabel')}</DataListLabel>
           <DataListValue className="type-body-sm font-normal text-text-1">{t('privacy.dataDeviceValue')}</DataListValue>
         </DataListItem>
@@ -55,8 +59,8 @@ export function PrivacyPage() {
           <DataListValue className="type-body-sm font-normal text-text-1">{t('privacy.termsPriceValue')}</DataListValue>
         </DataListItem>
         <DataListItem>
-          <DataListLabel>{t('privacy.termsCraftLabel')}</DataListLabel>
-          <DataListValue className="type-body-sm font-normal text-text-1">{t('privacy.termsCraftValue')}</DataListValue>
+          <DataListLabel>{t('privacy.termsStockLabel')}</DataListLabel>
+          <DataListValue className="type-body-sm font-normal text-text-1">{t('privacy.termsStockValue')}</DataListValue>
         </DataListItem>
         <DataListItem>
           <DataListLabel>{t('privacy.termsContactLabel')}</DataListLabel>

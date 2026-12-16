@@ -1,11 +1,12 @@
 import {useEffect, useRef, useState, type CSSProperties, type TouchEvent} from 'react';
 import {Link} from 'react-router';
-import {ArrowRight, ChevronLeft, ChevronRight, Handmade, Icon, Pause, Play, Retry, Store, Truck} from '@/components/glaze/icon';
+import {ArrowRight, ChevronLeft, ChevronRight, Handmade, Icon, Package, Pause, Play, Store, Truck} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {ProductRail} from '@/components/shop/product-rail';
 import {KawungHeroWeave, ParangFrieze} from '@/components/site/parang-frieze';
 import {SiteSearch} from '@/components/site/site-search';
 import {IFW_COLLECTION_SLUG, totalStock, type Category} from '@/data/products';
+import {STORE_LOCATIONS, storeCities} from '@/data/showrooms';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
@@ -16,7 +17,7 @@ import {SITE_URL, usePageSeo} from '@/lib/use-seo';
 const promises = [
   {title: 'home.promise1.title', text: 'home.promise1.text', icon: Handmade},
   {title: 'home.promise2.title', text: 'home.promise2.text', icon: Truck},
-  {title: 'home.promise3.title', text: 'home.promise3.text', icon: Retry},
+  {title: 'home.promise3.title', text: 'home.promise3.text', icon: Package},
   {title: 'home.promise4.title', text: 'home.promise4.text', icon: Store},
 ] as const;
 
@@ -150,39 +151,55 @@ export function HomePage() {
   const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 8);
   const categories = Object.keys(labels.category) as Category[];
 
-  return <div className="flex flex-col gap-16 md:gap-20">
-    <section className="relative">
+  return <div className="flex flex-col">
+    <div className="relative flex flex-col gap-16 pb-16 md:gap-20 md:pb-20">
       <KawungHeroWeave/>
-      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 pt-12 pb-6 text-center md:pt-20 md:pb-8">
-        <h1 className="type-display text-text-1">{t('home.title')}</h1>
-        <HeroSearch/>
-        <nav aria-label={t('home.categoriesAria')} className="w-full pt-4">
-          <ul className="category-list -mx-4 flex gap-x-6 gap-y-5 overflow-x-auto px-4 pt-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-            {categories.map(category => <li key={category} className="shrink-0">
-              <Link to={`/katalog?kategori=${category}`} className="category-chip flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">
-                <span className="category-badge relative size-14 shrink-0 md:size-16">
-                  <span className="category-disc absolute inset-0 rounded-pill bg-field"/>
-                  <img src={`/images/categories/${category}.webp`} alt="" decoding="async" className="category-subject absolute -top-[16%] left-[8%] h-[110%] w-[84%] object-contain object-bottom"/>
-                </span>
-                {labels.category[category]}
-              </Link>
-            </li>)}
-          </ul>
-        </nav>
+      <section className="relative">
+        <div className={`${fullBleed} grid items-center gap-6 pt-12 pb-6 md:grid-cols-12 md:gap-x-12 md:pt-16 md:pb-8`}>
+          <div className="flex flex-col items-center gap-6 text-center md:col-span-7 md:items-start md:text-start">
+            <h1 className="type-display text-text-1">{t('home.title')}</h1>
+            <HeroSearch/>
+          </div>
+          <div className="order-last overflow-hidden rounded-panel bg-field md:order-none md:col-span-5">
+            <img
+              src="/images/campaign/spotlight-1.webp"
+              alt={t('home.spotlightPhoto')}
+              width={720}
+              height={1280}
+              decoding="async"
+              className="aspect-4/3 size-full object-cover object-top campaign-photo md:aspect-4/5"
+            />
+          </div>
+          <nav aria-label={t('home.categoriesAria')} className="w-full pt-4 md:col-span-12">
+            <ul className="category-list -mx-4 flex gap-x-6 gap-y-5 overflow-x-auto px-4 pt-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
+              {categories.map(category => <li key={category} className="shrink-0">
+                <Link to={`/katalog?kategori=${category}`} className="category-chip flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">
+                  <span className="category-badge relative size-14 shrink-0 md:size-16">
+                    <span className="category-disc absolute inset-0 rounded-pill bg-field"/>
+                    <img src={`/images/categories/${category}.webp`} alt="" decoding="async" className="category-subject absolute -top-[16%] left-[8%] h-[110%] w-[84%] object-contain object-bottom"/>
+                  </span>
+                  {labels.category[category]}
+                </Link>
+              </li>)}
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      <section aria-label={t('home.promisesAria')} className={`relative ${fullBleed}`}>
+        <ul className="grid grid-cols-2 border-y border-line-faint md:grid-cols-4">
+          {promises.map((p, i) => <li key={p.title} className={cn('row-span-3 grid grid-rows-subgrid gap-y-1.5 px-4 py-6 md:px-6', i % 2 === 1 && 'border-s border-line-faint', i > 1 && 'border-t border-line-faint md:border-t-0', i === 2 && 'md:border-s')}>
+            <Icon icon={p.icon} size={20} weight="light" className="brand-sogan mb-1"/>
+            <p className="type-heading-sm text-text-1">{t(p.title)}</p>
+            <p className="type-body-sm text-text-2">{t(p.text, {count: STORE_LOCATIONS.length, cities: storeCities.join(', ')})}</p>
+          </li>)}
+        </ul>
+      </section>
+
+      <div className="relative">
+        <ProductRail id="formal" title={t('home.formal')} products={formal} href="/katalog?acara=formal"/>
       </div>
-    </section>
-
-    <section aria-label={t('home.promisesAria')} className={fullBleed}>
-      <ul className="grid grid-cols-2 border-y border-line-faint md:grid-cols-4">
-        {promises.map((p, i) => <li key={p.title} className={cn('row-span-3 grid grid-rows-subgrid gap-y-1.5 px-4 py-6 md:px-6', i % 2 === 1 && 'border-s border-line-faint', i > 1 && 'border-t border-line-faint md:border-t-0', i === 2 && 'md:border-s')}>
-          <Icon icon={p.icon} size={20} weight="light" className="brand-sogan mb-1"/>
-          <p className="type-heading-sm text-text-1">{t(p.title)}</p>
-          <p className="type-body-sm text-text-2">{t(p.text)}</p>
-        </li>)}
-      </ul>
-    </section>
-
-    <ProductRail id="formal" title={t('home.formal')} products={formal} href="/katalog?acara=formal"/>
+    </div>
 
     <section data-theme="dark">
       <ParangFrieze/>
@@ -200,36 +217,27 @@ export function HomePage() {
       </div>
     </section>
 
-    <ProductRail id="kasual" title={t('home.casual')} products={casual} href="/katalog?acara=kasual"/>
+    <div className="flex flex-col gap-16 pt-16 md:gap-20 md:pt-20">
+      <ProductRail id="kasual" title={t('home.casual')} products={casual} href="/katalog?acara=kasual"/>
 
-    <section className="bg-shell">
-      <div className={`${fullBleed} grid items-center gap-8 py-12 md:grid-cols-12 md:gap-12 md:py-16`}>
-        <div className="md:order-last md:col-span-6">
-          <CampaignPair names={['spotlight-1', 'spotlight-2']} alt={t('home.spotlightPhoto')} flip/>
-        </div>
-        <div className="flex flex-col gap-4 md:col-span-6">
-          <h2 className="type-title text-text-1">{t('home.mission')}</h2>
-          <p className="max-w-measure-hint type-body text-text-2">{t('home.missionText')}</p>
-          <div className="cap-artifact mt-2 flex items-center gap-4">
-            <div className="cap-thumb-wrap">
-              <img
-                src="/images/campaign/cap-brass.webp"
-                alt={t('home.capAlt')}
-                width={420}
-                height={420}
-                loading="lazy"
-                decoding="async"
-                className="cap-thumb"
-              />
-            </div>
-            <p className="max-w-xs type-body-sm text-text-2">{t('home.capCaption')}</p>
+      <section className="bg-shell">
+        <div className={`${fullBleed} grid items-center gap-8 py-12 md:grid-cols-12 md:gap-12 md:py-16`}>
+          <div className="md:order-last md:col-span-6">
+            <CampaignPair names={['spotlight-1', 'spotlight-2']} alt={t('home.spotlightPhoto')} flip/>
           </div>
-          <dl className="mt-4 flex flex-col divide-y divide-line border-y border-line">
-            <div className="flex items-baseline justify-between gap-4 py-3"><dt className="type-body-sm text-text-2">{t('home.statOutlets')}</dt><dd className="type-heading-sm text-text-1">9</dd></div>
-            <div className="flex items-baseline justify-between gap-4 py-3"><dt className="type-body-sm text-text-2">{t('home.statOrigin')}</dt><dd className="type-heading-sm text-text-1">{t('home.statOriginValue')}</dd></div>
-          </dl>
+          <div className="flex flex-col items-start gap-4 md:col-span-6">
+            <h2 className="type-title text-text-1">{t('home.mission')}</h2>
+            <p className="max-w-measure-hint type-body text-text-2">{t('home.missionText')}</p>
+            <dl className="mt-4 flex w-full flex-col divide-y divide-line border-y border-line">
+              <div className="flex items-baseline justify-between gap-4 py-3"><dt className="type-body-sm text-text-2">{t('home.statOutlets')}</dt><dd className="type-heading-sm text-text-1">{STORE_LOCATIONS.length}</dd></div>
+              <div className="flex items-baseline justify-between gap-4 py-3"><dt className="type-body-sm text-text-2">{t('home.statSince')}</dt><dd className="type-heading-sm text-text-1">2006</dd></div>
+            </dl>
+            <Button render={<Link to="/katalog"/>} nativeButton={false} size="lg" className="mt-2">
+              {t('home.explore')}<Icon icon={ArrowRight}/>
+            </Button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>;
 }

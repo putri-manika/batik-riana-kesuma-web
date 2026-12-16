@@ -18,6 +18,9 @@ const GuidePage = lazy(() => import('@/pages/guide').then(m => ({default: m.Guid
 const ShippingPolicyPage = lazy(() => import('@/pages/shipping-policy').then(m => ({default: m.ShippingPolicyPage})));
 const PrivacyPage = lazy(() => import('@/pages/privacy').then(m => ({default: m.PrivacyPage})));
 const NotFoundPage = lazy(() => import('@/pages/not-found').then(m => ({default: m.NotFoundPage})));
+const PosLayout = lazy(() => import('@/components/pos/pos-layout').then(m => ({default: m.PosLayout})));
+const PosPage = lazy(() => import('@/pages/pos').then(m => ({default: m.PosPage})));
+const PosLoginPage = lazy(() => import('@/pages/pos/login').then(m => ({default: m.PosLoginPage})));
 
 export default function App() {
   return <GlazePortalProvider>
@@ -38,6 +41,10 @@ export default function App() {
                   <Route path="pengiriman-retur" element={<ShippingPolicyPage/>}/>
                   <Route path="privasi" element={<PrivacyPage/>}/>
                   <Route path="*" element={<NotFoundPage/>}/>
+                </Route>
+                <Route path="pos" element={<PosLayout/>}>
+                  <Route index element={<PosPage/>}/>
+                  <Route path="masuk" element={<PosLoginPage/>}/>
                 </Route>
               </Routes>
             </ViewTransitionRouter>

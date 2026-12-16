@@ -28,10 +28,13 @@ const sortKeys: {value: Sort; label: MessageKey}[] = [
   {value: 'termahal', label: 'catalog.sort.priceDesc'},
 ];
 
+const materialOf = (p: Product) => (p.material ? [p.material.replace(/ \(.*\)$/, '')] : []);
+
 const fields: FacetField<Product>[] = [
   {id: 'acara', value: p => p.occasions},
   {id: 'ukuran', value: p => (Object.keys(p.stock) as (keyof Product['stock'])[]).filter(s => (p.stock[s] ?? 0) > 0)},
   {id: 'warna', value: p => p.colours},
+  {id: 'bahan', value: materialOf},
   {id: 'harga', value: p => budgets.filter(b => b.test(p.price)).map(b => b.value)},
 ];
 
@@ -58,6 +61,7 @@ export function CatalogPage() {
   const link = useNavLink();
   const {products, status} = useCatalog();
   const allColours = useMemo(() => [...new Set(products.flatMap(p => p.colours))].sort(), [products]);
+  const allMaterials = useMemo(() => [...new Set(products.flatMap(materialOf))].sort(), [products]);
   const [params, setParams] = useSearchParams();
   const rawCat = params.get('kategori');
   const isIfw = rawCat === IFW_COLLECTION_SLUG;
@@ -73,6 +77,8 @@ export function CatalogPage() {
   const ukuran = useMemo(() => (ukuranKey ? ukuranKey.split(',') : []), [ukuranKey]);
   const warnaKey = params.getAll('warna').join(',');
   const warna = useMemo(() => (warnaKey ? warnaKey.split(',') : []), [warnaKey]);
+  const bahanKey = params.getAll('bahan').join(',');
+  const bahan = useMemo(() => (bahanKey ? bahanKey.split(',') : []), [bahanKey]);
   const rawHarga = params.get('harga');
   const harga = rawHarga && budgets.some(b => b.value === rawHarga) ? rawHarga : null;
   const rawSort = params.get('urut');
@@ -95,6 +101,7 @@ export function CatalogPage() {
   const setAcara = (values: string[]) => setListParam('acara', values);
   const setUkuran = (values: string[]) => setListParam('ukuran', values);
   const setWarna = (values: string[]) => setListParam('warna', values);
+  const setBahan = (values: string[]) => setListParam('bahan', values);
   const setHarga = (value: string | null) => {
     const next = new URLSearchParams(params);
     if (value) next.set('harga', value); else next.delete('harga');
@@ -117,12 +124,12 @@ export function CatalogPage() {
     return products.filter(p => p.category === category);
   }, [category, products]);
   const where = useMemo(() => [inStock && ((p: Product) => totalStock(p) > 0)], [inStock]);
-  const filters = useMemo(() => ({acara, ukuran, warna, harga: harga ? [harga] : null}), [acara, ukuran, warna, harga]);
+  const filters = useMemo(() => ({acara, ukuran, warna, bahan, harga: harga ? [harga] : null}), [acara, ukuran, warna, bahan, harga]);
   const {rows, counts} = useFilteredRows(inCategory, {search, match: matchesText, fields, filters, where});
 
   const sorted = useMemo(() => sortProducts(rows, sort), [rows, sort]);
 
-  const activeFilterCount = (inStock ? 1 : 0) + acara.length + ukuran.length + warna.length + (harga ? 1 : 0);
+  const activeFilterCount = (inStock ? 1 : 0) + acara.length + ukuran.length + warna.length + bahan.length + (harga ? 1 : 0);
   const anySet = !!search || activeFilterCount > 0;
   const clear = () => {
     const next = new URLSearchParams(params);
@@ -131,6 +138,7 @@ export function CatalogPage() {
     next.delete('acara');
     next.delete('ukuran');
     next.delete('warna');
+    next.delete('bahan');
     next.delete('harga');
     setParams(next, {replace: true});
   };
@@ -193,6 +201,7 @@ export function CatalogPage() {
           <FilterBarSelect label={t('catalog.budget')} allLabel={t('catalog.all')} options={budgets.map(b => ({value: b.value, label: labels.budget[b.value], count: counts.harga?.[b.value] ?? 0}))} value={harga} onValueChange={setHarga}/>
           <FilterBarSelect label={t('catalog.size')} allLabel={t('catalog.all')} multiple options={opts('ukuran', sizeOrder)} value={ukuran} onValueChange={setUkuran}/>
           <FilterBarSelect label={t('catalog.colour')} allLabel={t('catalog.all')} multiple options={opts('warna', allColours, v => labels.colour[v] ?? v)} value={warna} onValueChange={setWarna}/>
+          <FilterBarSelect label={t('catalog.material')} allLabel={t('catalog.all')} multiple options={opts('bahan', allMaterials)} value={bahan} onValueChange={setBahan}/>
           <FilterToggle pressed={inStock} onPressedChange={setInStock}>{t('catalog.inStock')}</FilterToggle>
           {anySet && <FilterBarClear onClick={clear}>{t('catalog.clearAll')}</FilterBarClear>}
         </div>
@@ -232,6 +241,7 @@ export function CatalogPage() {
           const label = labels.colour[v] ?? v;
           return <Chip key={`warna-${v}`} onRemove={() => setWarna(toggleItem(warna, v))} removeLabel={t('catalog.removeFilter', {label})}>{label}</Chip>;
         })}
+        {bahan.map(v => <Chip key={`bahan-${v}`} onRemove={() => setBahan(toggleItem(bahan, v))} removeLabel={t('catalog.removeFilter', {label: v})}>{v}</Chip>)}
         {inStock && <Chip onRemove={() => setInStock(false)} removeLabel={t('catalog.removeFilter', {label: t('catalog.inStock')})}>{t('catalog.inStock')}</Chip>}
       </ChipGroup>}
     </div>
@@ -278,6 +288,16 @@ export function CatalogPage() {
                 key={o.value}
                 pressed={warna.includes(o.value)}
                 onPressedChange={() => setWarna(toggleItem(warna, o.value))}
+                count={o.count}
+              >{o.label}</Chip>)}
+            </ChipGroup>
+          </SheetSection>
+          <SheetSection title={t('catalog.material')}>
+            <ChipGroup>
+              {opts('bahan', allMaterials).map(o => <Chip
+                key={o.value}
+                pressed={bahan.includes(o.value)}
+                onPressedChange={() => setBahan(toggleItem(bahan, o.value))}
                 count={o.count}
               >{o.label}</Chip>)}
             </ChipGroup>

@@ -3,6 +3,7 @@ import type {AssistantAnswer, Handoff} from '@shared/assistant';
 import {answerFromCatalog} from '@shared/assistant';
 import type {Product, Size} from '@shared/catalog';
 import {shippingFor} from '@shared/pricing';
+import type {PickupLocationId} from '@shared/showrooms';
 import type {Locale} from '@/lib/i18n/locale';
 
 // Express + Joi API (server/). In development Vite forwards /api to port 3000.
@@ -19,6 +20,7 @@ export type CheckoutPayload = {
   city: string;
   shipping: 'kirim' | 'ambil';
   payment: 'transfer' | 'cod';
+  pickupLocation?: PickupLocationId;
   items: {productId: string; size: Size; quantity: number}[];
 };
 
@@ -26,8 +28,10 @@ export type OrderLine = {productId: string; name: string; size: Size; quantity: 
 export type Order = {
   id: string;
   createdAt: string;
+  status: 'test' | 'paid' | 'void';
   shipping: CheckoutPayload['shipping'];
   payment: CheckoutPayload['payment'];
+  pickupLocation: PickupLocationId | null;
   items: OrderLine[];
   subtotal: number;
   shippingFee: number;
@@ -50,7 +54,7 @@ export class ApiError extends Error {
 // The request never got an HTTP answer: no network, server down, or timeout.
 const unreachable = (err: unknown) => isAxiosError(err) && !err.response;
 
-function toApiError(err: unknown): ApiError {
+export function toApiError(err: unknown): ApiError {
   if (isAxiosError(err) && err.response) {
     const data = err.response.data as {message?: string; details?: {field: string; message: string}[]} | undefined;
     return new ApiError(data?.message ?? 'Server sedang bermasalah. Coba lagi sebentar.', err.response.status, data?.details ?? []);
@@ -73,8 +77,9 @@ export async function placeTestOrder(payload: CheckoutPayload, lookup: (id: stri
     const subtotal = items.reduce((n, i) => n + i.lineTotal, 0);
     const shippingFee = shippingFor(subtotal, payload.shipping === 'ambil');
     return {
-      id: `BRK-${Date.now().toString(36).toUpperCase()}`, createdAt: new Date().toISOString(),
+      id: `BRK-${Date.now().toString(36).toUpperCase()}`, createdAt: new Date().toISOString(), status: 'test',
       shipping: payload.shipping, payment: payload.payment,
+      pickupLocation: payload.shipping === 'ambil' ? payload.pickupLocation ?? null : null,
       items, subtotal, shippingFee, total: subtotal + shippingFee, local: true,
     };
   }

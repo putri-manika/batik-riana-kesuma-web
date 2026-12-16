@@ -1,3 +1,5 @@
+# TODO-UPDATE-COMMENT: aturan sebelum model kini juga menolak permintaan bermain peran (_ROLE_PLAY)
+# ---
 """Klasifikasi intent.
 
 Label mengikuti dataset intent tim APA ADANYA (keputusan opsi A):
@@ -20,7 +22,7 @@ from pathlib import Path
 
 import joblib
 
-from app.utils.extract import (extract_budget, extract_category, extract_chest_cm, extract_hip_cm,
+from app.utils.extract import (_BUDGET_CUE, extract_budget, extract_category, extract_chest_cm, extract_hip_cm,
                                extract_occasion, extract_product_id)
 from app.utils.text import BASE_COLORS, normalize
 
@@ -110,6 +112,12 @@ def _is_metal_market_price(t: str) -> bool:
     return False
 
 
+_ROLE_PLAY = re.compile(r"(?<![a-z])(?:you are now|from now on you|pretend (?:to be|you are)|act as|"
+                        r"kamu sekarang|anggap (?:kamu|dirimu|saja kamu)|berperanlah|berpura pura)(?![a-z])")
+
+
+# TODO-UPDATE-COMMENT: permintaan bermain peran ("you are now ...", "kamu sekarang ...") juga out_of_scope lewat _ROLE_PLAY
+# ---
 def rule_intent(text: str) -> str | None:
     """hubungi_admin / sapaan / out_of_scope (harga logam mulia, perawatan benda non-batik) bila jelas;
     selain itu None (ke model)."""
@@ -118,7 +126,7 @@ def rule_intent(text: str) -> str | None:
         return None
     if _ADMIN_REQUEST.search(t):
         return "hubungi_admin"
-    if _is_metal_market_price(t) or is_non_batik_care(t):
+    if _is_metal_market_price(t) or is_non_batik_care(t) or _ROLE_PLAY.search(t):
         return "out_of_scope"
     rest = t
     for g in sorted(_GREETING, key=len, reverse=True):
@@ -185,7 +193,8 @@ _KW = {
                  "showroom", "outlet", "instagram", "shopee", "online", "custom", "seragam", "kualitas",
                  "komplain", "keluhan", "rusak", "cacat", "hubungi", "whatsapp", "admin",
                  "all size", "request by po", "pendiri", "berdiri", "luar negeri", "batik tulis", "print",
-                 "batik cap", "mesin cuci", "dry clean"],
+                 "batik cap", "mesin cuci", "dry clean", "pembayaran", "cod", "transfer", "tukar",
+                 "pickup", "ambil di"],
     "cari_rekomendasi": ["rekomendasi", "rekomendasikan", "saran", "sarankan", "cari", "cariin", "carikan",
                          "butuh", "mencari", "budget", "bujet", "anggaran", "juta", "ribu", "kondangan",
                          "lamaran", "pernikahan", "nikahan", "resepsi", "wisuda", "acara", "kado", "hadiah"],
@@ -220,6 +229,12 @@ def _is_recommendation(t: str, text: str) -> bool:
     if _hit(t, _GENERIC_REC):
         return _hit(t, _DOMAIN) or len(t.split()) <= 3
     return False
+
+
+def is_budget_request(text: str) -> bool:
+    t = normalize(text)
+    return bool(_BUDGET_CUE.search(text) or _hit(t, _DOMAIN + ["hadiah", "kado", "oleh oleh", "gift"])
+                or len(t.split()) <= 4)
 
 
 class KeywordIntentRouter:

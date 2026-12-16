@@ -141,6 +141,8 @@ function seoStaticArtifactsPlugin(): Plugin {
         '/katalog /_seo/katalog.html 200',
         '/keranjang /_seo/keranjang.html 200',
         '/checkout /_seo/checkout.html 200',
+        '/pos /_seo/pos.html 200',
+        '/pos/masuk /_seo/pos-masuk.html 200',
         ...staticPages.map(p => `${p.path} /${p.file} 200`),
       ];
 
@@ -150,6 +152,8 @@ function seoStaticArtifactsPlugin(): Plugin {
       );
       writeRouteHtml('_seo/keranjang.html', buildNoIndexSeo('Keranjang', '/keranjang', 'id'));
       writeRouteHtml('_seo/checkout.html', buildNoIndexSeo('Checkout', '/checkout', 'id'));
+      writeRouteHtml('_seo/pos.html', buildNoIndexSeo('Kasir', '/pos', 'id'));
+      writeRouteHtml('_seo/pos-masuk.html', buildNoIndexSeo('Masuk kasir', '/pos/masuk', 'id'));
       for (const page of staticPages) {
         writeRouteHtml(
           page.file,
@@ -226,6 +230,11 @@ function seoStaticArtifactsPlugin(): Plugin {
         );
       }
 
+      writeRouteHtml('404.html', buildNoIndexSeo('Halaman tidak ditemukan', '/404', 'id'));
+      redirectLines.push('/produk/* /404.html 404');
+
+      // TODO-UPDATE-COMMENT: _redirects now also answers unknown /produk/* ids with a real 404 that renders the SPA not-found page
+      // ---
       // 3. Netlify _redirects for static SEO snapshots (API and SPA fallback stay in netlify.toml)
       fs.writeFileSync(path.join(outDir, '_redirects'), `${redirectLines.join('\n')}\n`, 'utf8');
 

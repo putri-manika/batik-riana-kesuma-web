@@ -19,7 +19,7 @@ export function ParangFrieze() {
 export function KawungHeroWeave() {
   const id = `kawung-${useId().replace(/:/g, '')}`;
   return <div className="hero-batik-weave" aria-hidden="true">
-    <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" className="size-full">
+    <svg width="100%" height="100%" className="block size-full">
       <defs>
         <pattern id={id} width="76" height="76" patternUnits="userSpaceOnUse">
           <path d="M38 3 C48 12, 49 27, 38 35 C27 27, 28 12, 38 3 Z" fill="none" stroke="currentColor" strokeWidth="1.15"/>
@@ -33,7 +33,7 @@ export function KawungHeroWeave() {
           <circle cx="57" cy="38" r="1.2" fill="currentColor"/>
         </pattern>
       </defs>
-      <rect width="1200" height="460" fill={`url(#${id})`}/>
+      <rect width="100%" height="100%" fill={`url(#${id})`}/>
     </svg>
   </div>;
 }

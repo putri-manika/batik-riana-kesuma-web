@@ -2,6 +2,7 @@
   {
     "product_id": "BRK-001",
     "product_name": "Atasan Kasual Wanita Kemeja Stripe Encim Aplikasi",
+    "display_name": "Atasan Kasual Wanita Kemeja Stripe Encim Aplikasi",
     "category": "Kemeja Wanita",
     "occasion": "Kasual",
     "model_group": "kemeja_wanita_stripe",
@@ -36,11 +37,14 @@
     "source_url": null,
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail."
+    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.",
+    "description": "Kemeja wanita dengan warna hijau, bermotif Encim dan Stripe. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-002",
     "product_name": "Atasan Kasual Blus Kemeja Kerja Wanita Batik Katun",
+    "display_name": "Atasan Kasual Blus Kemeja Kerja Wanita Batik Katun",
     "category": "Kemeja Wanita",
     "occasion": "Kasual",
     "model_group": "kemeja_wanita_stripe",
@@ -76,11 +80,14 @@
     "source_url": null,
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja wanita dengan warna merah dan biru, dari bahan katun. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-003",
     "product_name": "Kemeja Aplikasi | Kemeja Stripe | Kemeja Kerja | Kemeja Wanita",
+    "display_name": "Kemeja Aplikasi",
     "category": "Kemeja Wanita",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_wanita_stripe",
@@ -116,11 +123,14 @@
     "source_url": null,
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja wanita dengan warna hitam dan putih, bermotif Stripe. Cocok untuk acara semi-formal. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-004",
     "product_name": "Kemeja Stripe Aplikasi | Atasan Kemeja Wanita | Kemeja Kasual | Kemeja Kerja",
+    "display_name": "Kemeja Stripe Aplikasi",
     "category": "Kemeja Wanita",
     "occasion": "Kasual",
     "model_group": "kemeja_wanita_stripe",
@@ -155,11 +165,14 @@
     "source_url": null,
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja wanita dengan warna abu-abu, bermotif Stripe. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-005",
     "product_name": "Atasan Kemeja Formal Kerja Pria Batik Katun",
+    "display_name": "Atasan Kemeja Formal Kerja Pria Batik Katun",
     "category": "Kemeja Pria",
     "occasion": "Formal",
     "model_group": "kemeja_pria_katun",
@@ -195,11 +208,14 @@
     "source_url": null,
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja pria dengan warna hitam dan emas, dari bahan katun. Cocok untuk acara formal. Tersedia ukuran XL mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-006",
     "product_name": "Kemeja Lengan Pendek | Kemeja Batik | Kemeja Katun | Atasan Formal Pria",
+    "display_name": "Kemeja Lengan Pendek",
     "category": "Kemeja Pria",
     "occasion": "Formal",
     "model_group": "kemeja_pria_katun",
@@ -235,11 +251,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kemeja-Lengan-Pendek-Kemeja-Batik-Kemeja-Katun-Atasan-Formal-Pria-i.250977504.29977279567",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja pria dengan warna biru dan emas, dari bahan katun. Cocok untuk acara formal. Tersedia ukuran M mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-007",
     "product_name": "Atasan Kemeja Kerja Pria Formal Batik Tulis Katun Warna Sogan",
+    "display_name": "Atasan Kemeja Kerja Pria Formal Batik Tulis Katun Warna Sogan",
     "category": "Kemeja Pria",
     "occasion": "Formal",
     "model_group": "kemeja_pria_katun",
@@ -274,11 +293,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Formal-Batik-Tulis-Katun-Warna-Sogan-i.250977504.55804589005",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] Warna dikoreksi dari Hitam menjadi Cokelat Sogan sesuai nama produk (Warna Sogan); diganti total atas keputusan pemilik data."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] Warna dikoreksi dari Hitam menjadi Cokelat Sogan sesuai nama produk (Warna Sogan); diganti total atas keputusan pemilik data.",
+    "description": "Kemeja pria dengan warna cokelat sogan, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara formal. Tersedia ukuran 3L mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-008",
     "product_name": "Atasan Kemeja Batik Katun Pria Lengan Pendek",
+    "display_name": "Atasan Kemeja Batik Katun Pria Lengan Pendek",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -313,11 +335,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Batik-Katun-Pria-Lengan-Pendek-i.250977504.50502987712",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja pria dengan warna merah, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran L mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-009",
     "product_name": "Atasan Kemeja Kerja Pria Batik Katun Motif Parang",
+    "display_name": "Atasan Kemeja Kerja Pria Batik Katun Motif Parang",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -353,11 +378,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Batik-Katun-Motif-Parang-i.250977504.45604613860",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja pria dengan warna putih dan emas, bermotif Parang, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran S mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-010",
     "product_name": "Atasan Kemeja Pria Lengan Panjang Katun",
+    "display_name": "Atasan Kemeja Pria Lengan Panjang Katun",
     "category": "Kemeja Pria",
     "occasion": "Formal",
     "model_group": "kemeja_pria_katun",
@@ -393,11 +421,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Pria-Lengan-Panjang-Katun-i.250977504.44368195376",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar kategori Kemeja Pria memiliki 3 produk alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar kategori Kemeja Pria memiliki 3 produk alternatif berstok.",
+    "description": "Kemeja pria dengan warna hitam dan biru, dari bahan katun. Cocok untuk acara formal. Tersedia ukuran M mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-011",
     "product_name": "Kain Batik Tulis Katun (Cokelat Motif Merah)",
+    "display_name": "Kain Batik Tulis Katun (Cokelat Motif Merah)",
     "category": "Kain",
     "occasion": "Formal",
     "model_group": "kain_batik_tulis",
@@ -433,11 +464,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Katun-i.250977504.54103932660",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.",
+    "description": "Kain batik dengan warna cokelat motif merah, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara formal. Berupa lembaran kain berukuran 200 cm x 105 cm.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-012",
     "product_name": "Kain Batik Tulis Katun (Cokelat Motif Putih)",
+    "display_name": "Kain Batik Tulis Katun (Cokelat Motif Putih)",
     "category": "Kain",
     "occasion": "Formal",
     "model_group": "kain_batik_tulis",
@@ -473,11 +507,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Katun-i.250977504.57053927919",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.",
+    "description": "Kain batik dengan warna cokelat motif putih, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara formal. Berupa lembaran kain berukuran 200 cm x 105 cm.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-013",
     "product_name": "Kain Batik Tulis Katun Motif Truntum Gurdo",
+    "display_name": "Kain Batik Tulis Katun Motif Truntum Gurdo",
     "category": "Kain",
     "occasion": "Formal",
     "model_group": "kain_batik_tulis",
@@ -512,11 +549,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Katun-Motif-Truntum-Gurdo-i.250977504.54053923398",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.",
+    "description": "Kain batik dengan warna cokelat, bermotif Truntum Gurdo, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara formal. Berupa lembaran kain berukuran 200 cm x 105 cm.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-014",
     "product_name": "Bahan Batik Katun Paris Halus",
+    "display_name": "Bahan Batik Katun Paris Halus",
     "category": "Kain",
     "occasion": "Semi-Formal",
     "model_group": "kain_batik_tulis",
@@ -552,11 +592,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Bahan-Batik-Katun-Paris-Halus-i.250977504.53654339327",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Semi-Formal'."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Semi-Formal'.",
+    "description": "Kain batik dengan warna oranye dan cokelat, dari bahan katun paris halus. Cocok untuk acara semi-formal. Berupa lembaran kain berukuran 200 cm x 105 cm.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-015",
     "product_name": "Kain Batik Tulis Sarimbit Katun Motif Wahyu Tumurun",
+    "display_name": "Kain Batik Tulis Sarimbit Katun Motif Wahyu Tumurun",
     "category": "Kain",
     "occasion": "Formal",
     "model_group": "kain_batik_tulis",
@@ -591,11 +634,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Sarimbit-Katun-Motif-Wahyu-Tumurun-i.250977504.48153957611",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.",
+    "description": "Kain batik dengan warna cokelat, bermotif Wahyu Tumurun, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara formal. Berupa lembaran kain berukuran 200 cm x 105 cm.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-016",
     "product_name": "Tunik Payet | Dress Batik Payet | Baju Muslim Payet",
+    "display_name": "Tunik Payet",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -630,11 +676,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Tunik-Payet-Dress-Batik-Payet-Baju-Muslim-Payet-i.250977504.27525257981",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna abu-abu. Cocok untuk suasana kasual. Ukurannya all size (110 x 125 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-017",
     "product_name": "Dress Kasual Tradisional Wanita Sutra Motif Batik",
+    "display_name": "Dress Kasual Tradisional Wanita Sutra Motif Batik",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -670,11 +719,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-Kasual-Tradisional-Wanita-Sutra-Motif-Batik-i.250977504.55852802101",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna kuning dan putih, dari bahan sutra. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-018",
     "product_name": "Kaftan Brokat | Kaftan Payet | Dress Brokat | Baju Muslim Wanita",
+    "display_name": "Kaftan Brokat",
     "category": "Dress",
     "occasion": "Formal",
     "model_group": "dress_batik_wanita",
@@ -721,11 +773,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kaftan-Brokat-Kaftan-Payet-Dress-Brokat-Baju-Muslim-Wanita-i.250977504.26525136559",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.",
+    "description": "Dress dengan warna abu-abu, biru pudar, cokelat susu, putih, putih (payet leher), pink (payet perut), ungu muda, hijau tua dan hitam, dari bahan brokat. Cocok untuk acara formal. Tersedia ukuran XS, S, M, L, XL dan 3L mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-019",
     "product_name": "Atasan Kasual Wanita Tradisional Dress Batik Tulis Sutra",
+    "display_name": "Atasan Kasual Wanita Tradisional Dress Batik Tulis Sutra",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -761,11 +816,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Tradisional-Dress-Batik-Tulis-Sutra-i.250977504.42477657424",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna hitam dan perak, dari bahan sutra. Dibuat dengan teknik batik tulis dan cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-020",
     "product_name": "Tunik Polos | Dress Kasual | Atasan Kasual Wanita",
+    "display_name": "Tunik Polos",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -800,11 +858,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Tunik-Polos-Dress-Kasual-Atasan-Kasual-Wanita-i.250977504.29225027790",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna merah. Cocok untuk suasana kasual. Ukurannya all size (84 x 100 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-021",
     "product_name": "Atasan Kasual Tradisional Outer Batik Indigo",
+    "display_name": "Atasan Kasual Tradisional Outer Batik Indigo",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -844,11 +905,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Tradisional-Outer-Batik-Indigo-i.250977504.53450742684",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.",
+    "description": "Outer dengan warna biru. Cocok untuk suasana kasual. Tersedia ukuran XS, S, M, L, XL dan 3L mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-022",
     "product_name": "Atasan Kasual Wanita Outer Batik Kombinasi Stripe",
+    "display_name": "Atasan Kasual Wanita Outer Batik Kombinasi Stripe",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -884,11 +948,14 @@
     "source_url": null,
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran."
+    "notes_assumption": "URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.",
+    "description": "Outer dengan warna cokelat dan putih, bermotif Stripe. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-023",
     "product_name": "Outer Brokat | Atasan Kasual Wanita | Outer Polos",
+    "display_name": "Outer Brokat",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -923,11 +990,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Outer-Brokat-Atasan-Kasual-Wanita-Outer-Polos-i.250977504.28787450705",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Outer dengan warna hitam, dari bahan brokat. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-024",
     "product_name": "Atasan Kasual Wanita Outer Batik Sutra",
+    "display_name": "Atasan Kasual Wanita Outer Batik Sutra",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -962,11 +1032,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Outer-Batik-Sutra-i.250977504.53502807120",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Outer dengan warna hijau, dari bahan sutra. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-025",
     "product_name": "Outer Panjang | Outer Kasual | Outer Katun | Atasan Kasual Wanita",
+    "display_name": "Outer Panjang",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -1001,11 +1074,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Outer-Panjang-Outer-Caual-Outer-Katun-Atasan-Kasual-Wanita-i.250977504.29325396117",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Outer dengan warna cokelat, dari bahan katun. Cocok untuk suasana kasual. Ukurannya all size (88 x 120 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-026",
     "product_name": "Atasan Blus Kerja Katun Batik Tulis Kombinasi Polos",
+    "display_name": "Atasan Blus Kerja Katun Batik Tulis Kombinasi Polos",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -1040,11 +1116,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Blus-Kerja-Katun-Batik-Tulis-Kombinasi-Polos-i.250977504.55054588473",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.",
+    "description": "Blus dengan warna hitam, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-027",
     "product_name": "Atasan Blus Kerja Wanita Batik Tulis Katun",
+    "display_name": "Atasan Blus Kerja Wanita Batik Tulis Katun",
     "category": "Blouse",
     "occasion": "Formal",
     "model_group": "blouse_batik_wanita",
@@ -1079,11 +1158,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Blus-Kerja-Wanita-Batik-Tulis-Katun-i.250977504.49504953934",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.",
+    "description": "Blus dengan warna oranye, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-028",
     "product_name": "Atasan Kasual Wanita Blus Encim",
+    "display_name": "Atasan Kasual Wanita Blus Encim",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -1118,11 +1200,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Blus-Encim-i.250977504.51250282878",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.",
+    "description": "Blus dengan warna merah, bermotif Encim. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-029",
     "product_name": "Blus Aplikasi | Blus Kerah | Blus Kasual | Atasan Wanita",
+    "display_name": "Blus Aplikasi",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -1157,11 +1242,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Blus-Aplikasi-Blus-Kerah-Blus-Kasual-Atasan-Wanita-i.250977504.43205308462",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Blus dengan warna putih. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-030",
     "product_name": "Blus Opnesel | Blus Polos | Atasan Kasual Wanita | Blouse Casual",
+    "display_name": "Blus Opnesel",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -1203,11 +1291,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Blus-Opnesel-Blus-Polos-Atasan-Kasual-Wanita-Blouse-Casual-i.250977504.29279127326",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-11-30",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.",
+    "description": "Blus dengan warna hijau muda, merah muda dan kuning emas. Cocok untuk suasana kasual. Tersedia ukuran XS, S, M, L, XL dan 3L mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-031",
     "product_name": "Sogan Outer Blazer & Pants Set",
+    "display_name": "Set Blazer Outer dan Celana Sogan",
     "category": "Outer / Blazer",
     "occasion": "Formal",
     "model_group": "outer_batik_wanita",
@@ -1239,16 +1330,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-031.jpg",
+    "image_url": "/images/products/BRK-031.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/sogan-outer-blazer-pants-set/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2300, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Cokelat Sogan ditambahkan sebagai warna utama sesuai nama produk (Sogan); anotasi visual sebelumnya (Hitam Motif Oranye) dipertahankan karena tidak ada sumber yang membantahnya (deskripsi website kosong)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2300, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Cokelat Sogan ditambahkan sebagai warna utama sesuai nama produk (Sogan); anotasi visual sebelumnya (Hitam Motif Oranye) dipertahankan karena tidak ada sumber yang membantahnya (deskripsi website kosong).",
+    "description": "Set outer dengan warna cokelat sogan dan hitam motif oranye. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-032",
     "product_name": "Outer Blazer & Pants Set",
+    "display_name": "Set Blazer Outer dan Celana",
     "category": "Outer / Blazer",
     "occasion": "Formal",
     "model_group": "outer_batik_wanita",
@@ -1279,16 +1373,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-032.jpg",
+    "image_url": "/images/products/BRK-032.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/outer-blazer-pants-set-with-obi-belt/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2298, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2298, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set outer dengan warna hitam dan merah. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-033",
     "product_name": "Janggan Blouse & Hibiscus Batik Skirt Set (Seri 1)",
+    "display_name": "Set Blus Janggan dan Rok Batik Hibiscus (Seri 1)",
     "category": "Blouse",
     "occasion": "Formal",
     "model_group": "blouse_batik_wanita",
@@ -1319,16 +1416,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-033.png",
+    "image_url": "/images/products/BRK-033.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/janggan-blouse-hibiscus-batik-sarong-set-2/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2296, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2296, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set blus dengan warna oranye dan emas, bermotif Hibiscus. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-034",
     "product_name": "Janggan Blouse & Hibiscus Batik Skirt Set (Seri 2)",
+    "display_name": "Set Blus Janggan dan Rok Batik Hibiscus (Seri 2)",
     "category": "Blouse",
     "occasion": "Formal",
     "model_group": "blouse_batik_wanita",
@@ -1359,16 +1459,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-034.png",
+    "image_url": "/images/products/BRK-034.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/janggan-blouse-hibiscus-batik-sarong-set/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2294, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2294, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set blus dengan warna hijau dan biru, bermotif Hibiscus. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-036",
     "product_name": "Casual Janggan Blouse & Jeans Set",
+    "display_name": "Set Blus Janggan dan Jeans Kasual",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -1398,16 +1501,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-036.png",
+    "image_url": "/images/products/BRK-036.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/casual-janggan-blouse-jeans-set/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2290, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2290, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set blus dengan warna biru. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-037",
     "product_name": "Casual Outer Jacket & Jeans Set",
+    "display_name": "Set Jaket Outer dan Jeans Kasual",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -1437,16 +1543,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-037.jpg",
+    "image_url": "/images/products/BRK-037.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/casual-outer-jacket-jeans-set/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2288, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2288, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set outer dengan warna merah muda. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-038",
     "product_name": "Green Hibiscus Outer & Skirt Set",
+    "display_name": "Set Outer dan Rok Hibiscus Hijau",
     "category": "Outer / Blazer",
     "occasion": "Formal",
     "model_group": "outer_batik_wanita",
@@ -1476,16 +1585,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-038.png",
+    "image_url": "/images/products/BRK-038.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/green-hibiscus-outer-skirt-set/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2286, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2286, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set outer dengan warna hijau, bermotif Hibiscus. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-039",
     "product_name": "Navy Janggan Kebaya & Skirt Set",
+    "display_name": "Set Kebaya Janggan dan Rok Biru Navy",
     "category": "Kebaya",
     "occasion": "Formal",
     "model_group": "kebaya_janggan",
@@ -1516,16 +1628,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-039.jpg",
+    "image_url": "/images/products/BRK-039.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/navy-janggan-kebaya-skirt-set/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2216, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Warna dikoreksi dari Merah & Hitam menjadi Biru Navy & Oranye sesuai nama produk dan konfirmasi pemilik data berdasarkan foto website resmi."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2216, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Warna dikoreksi dari Merah & Hitam menjadi Biru Navy & Oranye sesuai nama produk dan konfirmasi pemilik data berdasarkan foto website resmi.",
+    "description": "Set kebaya dengan warna biru navy dan oranye. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-040",
     "product_name": "One Set Long Outer & Pants",
+    "display_name": "Set Outer Panjang dan Celana",
     "category": "Outer / Blazer",
     "occasion": "Formal",
     "model_group": "outer_batik_wanita",
@@ -1556,16 +1671,19 @@
     "stock_status": "Tersedia",
     "is_stock_dummy": true,
     "is_preorder_available": true,
-    "image_url": "/images/products/BRK-040.jpg",
+    "image_url": "/images/products/BRK-040.webp",
     "image_license_status": "izin_diminta_via_dicoding",
     "source_url": "https://batikrianakesuma.com/product/one-set-long-outer-pants/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2209, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2209, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Set outer dengan warna hitam dan biru. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-062",
     "product_name": "Handmade Hokokai Batik Fabric",
+    "display_name": "Kain Batik Hokokai Buatan Tangan",
     "category": "Kain",
     "occasion": "Formal",
     "model_group": "kain_batik_tulis",
@@ -1600,11 +1718,14 @@
     "source_url": "https://batikrianakesuma.com/product/handmade-hokokai-batik-fabric/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1542, kategori asli: Traditional Kebaya & Fabric Set). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Bahan tidak tercantum di judul/deskripsi website."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1542, kategori asli: Traditional Kebaya & Fabric Set). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Bahan tidak tercantum di judul/deskripsi website.",
+    "description": "Kain batik dengan warna hijau, bermotif Hokokai. Cocok untuk acara formal. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-063",
     "product_name": "Batik Stole",
+    "display_name": "Stola Batik",
     "category": "Shawl / Selendang",
     "occasion": "Kasual",
     "model_group": "shawl_batik",
@@ -1639,11 +1760,14 @@
     "source_url": "https://batikrianakesuma.com/product/batik-stole/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1537, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1537, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna cokelat, dari bahan sutra. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-064",
     "product_name": "Batik Fabric",
+    "display_name": "Kain Batik",
     "category": "Kain",
     "occasion": "Formal",
     "model_group": "kain_batik_tulis",
@@ -1678,11 +1802,14 @@
     "source_url": "https://batikrianakesuma.com/product/batik-fabric/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1513, kategori asli: Traditional Kebaya & Fabric Set). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Bahan tidak tercantum di judul/deskripsi website."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1513, kategori asli: Traditional Kebaya & Fabric Set). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Bahan tidak tercantum di judul/deskripsi website.",
+    "description": "Kain batik dengan warna biru. Cocok untuk acara formal. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-065",
     "product_name": "Viscose Batik Stole",
+    "display_name": "Stola Batik Viskos",
     "category": "Shawl / Selendang",
     "occasion": "Kasual",
     "model_group": "shawl_batik",
@@ -1717,11 +1844,14 @@
     "source_url": "https://batikrianakesuma.com/product/viscose-batik-stole/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1483, kategori asli: OSAKA 2025). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1483, kategori asli: OSAKA 2025). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna putih, dari bahan viscose. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-066",
     "product_name": "Silk Crepe Batik Shawl",
+    "display_name": "Selendang Batik Sutra Crepe",
     "category": "Shawl / Selendang",
     "occasion": "Formal",
     "model_group": "shawl_batik",
@@ -1756,11 +1886,14 @@
     "source_url": "https://batikrianakesuma.com/product/silk-crepe-batik-shawl/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1478, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1478, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna cokelat susu dan cokelat, dari bahan sutra crepe. Cocok untuk acara formal. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-067",
     "product_name": "Silk Batik Scarf (Seri 1)",
+    "display_name": "Syal Batik Sutra (Seri 1)",
     "category": "Shawl / Selendang",
     "occasion": "Kasual",
     "model_group": "shawl_batik",
@@ -1795,11 +1928,14 @@
     "source_url": "https://batikrianakesuma.com/product/silk-batik-scarf-2/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1466, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1466, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna cokelat, dari bahan sutra. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-068",
     "product_name": "Silk Batik Scarf (Seri 2)",
+    "display_name": "Syal Batik Sutra (Seri 2)",
     "category": "Shawl / Selendang",
     "occasion": "Kasual",
     "model_group": "shawl_batik",
@@ -1835,11 +1971,14 @@
     "source_url": "https://batikrianakesuma.com/product/silk-batik-scarf/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1462, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1462, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna hitam dan putih, dari bahan sutra. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-069",
     "product_name": "Men’s Natural-Dyed Long-Sleeve Cotton Batik Shirt",
+    "display_name": "Kemeja Batik Katun Pria Lengan Panjang Pewarna Alami",
     "category": "Kemeja Pria",
     "occasion": "Formal",
     "model_group": "kemeja_pria_katun",
@@ -1875,11 +2014,14 @@
     "source_url": "https://batikrianakesuma.com/product/mens-natural-dyed-long-sleeve-cotton-batik-shirt/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1458, kategori asli: Men's). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1458, kategori asli: Men's). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Kemeja pria dengan warna biru dan merah, dari bahan katun. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-070",
     "product_name": "Men’s Indigo Natural-Dyed Cotton Batik Shirt",
+    "display_name": "Kemeja Batik Katun Pria Indigo Pewarna Alami",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -1943,11 +2085,14 @@
     "source_url": "https://batikrianakesuma.com/product/mens-indigo-natural-dyed-cotton-batik-shirt/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1449, kategori asli: Men's). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Tiga variasi (atribut website \"Variasi\": KMJBP1/KMJBP2/KMJBP3) dan harga masing-masing ditambahkan setelah diverifikasi ke WooCommerce Store API (wp_id=1449; varian 1453/1454/1455) pada 2026-12-15. Variasi ini bukan ukuran, sehingga sizes_available tetap Request by PO."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1449, kategori asli: Men's). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Tiga variasi (atribut website \"Variasi\": KMJBP1/KMJBP2/KMJBP3) dan harga masing-masing ditambahkan setelah diverifikasi ke WooCommerce Store API (wp_id=1449; varian 1453/1454/1455) pada 2026-12-15. Variasi ini bukan ukuran, sehingga sizes_available tetap Request by PO.",
+    "description": "Kemeja pria dengan warna biru dan putih, dari bahan katun. Cocok untuk acara semi-formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-071",
     "product_name": "Handwoven Batik Shawl",
+    "display_name": "Selendang Batik Tenun Tangan",
     "category": "Shawl / Selendang",
     "occasion": "Semi-Formal",
     "model_group": "shawl_batik",
@@ -1982,11 +2127,14 @@
     "source_url": "https://batikrianakesuma.com/product/handwoven-batik-shawl/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1445, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1445, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna cokelat susu, dari bahan tenun. Cocok untuk acara semi-formal. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-072",
     "product_name": "Cotton Batik Shawl",
+    "display_name": "Selendang Batik Katun",
     "category": "Shawl / Selendang",
     "occasion": "Kasual",
     "model_group": "shawl_batik",
@@ -2021,11 +2169,14 @@
     "source_url": "https://batikrianakesuma.com/product/cotton-batik-shawl/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1440, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1440, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna merah, dari bahan katun. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-073",
     "product_name": "Bamboo Silk Batik Shawl",
+    "display_name": "Selendang Batik Sutra Bambu",
     "category": "Shawl / Selendang",
     "occasion": "Kasual",
     "model_group": "shawl_batik",
@@ -2061,11 +2212,14 @@
     "source_url": "https://batikrianakesuma.com/product/bamboo-silk-batik-shawl/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1431, kategori asli: OSAKA 2025). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani)."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1431, kategori asli: OSAKA 2025). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).",
+    "description": "Selendang dengan warna putih dan abu-abu, dari bahan bamboo silk. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO), dan ukurannya dikonfirmasi bersama tim Batik Riana Kesuma.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-074",
     "product_name": "Silk Batik Shawl",
+    "display_name": "Selendang Batik Sutra",
     "category": "Shawl / Selendang",
     "occasion": "Formal",
     "model_group": "shawl_batik",
@@ -2130,11 +2284,14 @@
     "source_url": "https://batikrianakesuma.com/product/batik-shawl-silk-organdy/",
     "data_source": "website_resmi_publik",
     "collected_at": "2026-12-14",
-    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1316, kategori asli: Shawls). Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Ukuran distandarisasi menjadi All Size untuk selendang (website resmi mencantumkan atribut S, M, L). [v3 2026-12-15] Ukuran dikoreksi dari All Size menjadi S | M | L dan harga per ukuran ditambahkan setelah diverifikasi ke WooCommerce Store API (wp_id=1316; varian 1323/1322/1321) pada 2026-12-15."
+    "notes_assumption": "Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1316, kategori asli: Shawls). Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Ukuran distandarisasi menjadi All Size untuk selendang (website resmi mencantumkan atribut S, M, L). [v3 2026-12-15] Ukuran dikoreksi dari All Size menjadi S | M | L dan harga per ukuran ditambahkan setelah diverifikasi ke WooCommerce Store API (wp_id=1316; varian 1323/1322/1321) pada 2026-12-15.",
+    "description": "Selendang dengan warna biru, dari bahan sutra. Cocok untuk acara formal. Tersedia ukuran S (130 x 30 cm), M (160 x 45 cm), L (175 x 85 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-075",
     "product_name": "Atasan Semi Formal Wanita Kebaya Janggan Batik Tulis Katun",
+    "display_name": "Atasan Semi Formal Wanita Kebaya Janggan Batik Tulis Katun",
     "category": "Kebaya",
     "occasion": "Semi-Formal",
     "model_group": "kebaya_janggan",
@@ -2169,11 +2326,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Semi-Formal-Wanita-Kebaya-Janggan-Batik-Tulis-Katun-i.250977504.43128720850",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori.",
+    "description": "Kebaya dengan warna biru, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk acara semi-formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-076",
     "product_name": "Atasan Tradisional Wanita Kebaya Kerancang",
+    "display_name": "Atasan Tradisional Wanita Kebaya Kerancang",
     "category": "Kebaya",
     "occasion": "Formal",
     "model_group": "kebaya_janggan",
@@ -2212,11 +2372,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Tradisional-Wanita-Kebaya-Kerancang-i.250977504.50053933615",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kebaya dengan warna biru, emas, hijau, putih dan hitam. Cocok untuk acara formal. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-077",
     "product_name": "Atasan Kemeja Kerja Pria Formal Batik",
+    "display_name": "Atasan Kemeja Kerja Pria Formal Batik",
     "category": "Kemeja Pria",
     "occasion": "Formal",
     "model_group": "kemeja_pria_katun",
@@ -2251,11 +2414,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Formal-Batik-i.250977504.43970963699",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja pria dengan warna kuning. Cocok untuk acara formal. Tersedia ukuran M mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-078",
     "product_name": "Kemeja Pria | Kemeja Batik | Kemeja Katun | Kemeja Kerja | Kemeja Lengan Pendek",
+    "display_name": "Kemeja Pria Katun Lengan Pendek",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -2291,11 +2457,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Kemeja-Pria-Kemeja-Batik-Kemeja-Katun-Kemeja-Kerja-Kemeja-Lengan-Pendek-i.250977504.43405139913",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Kemeja pria dengan warna merah dan biru, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran M mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-079",
     "product_name": "Atasan Kemeja Kerja Batik Pria Motif Wayang",
+    "display_name": "Atasan Kemeja Kerja Batik Pria Motif Wayang",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -2330,11 +2499,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Batik-Pria-Motif-Wayang-i.250977504.43070964136",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Kemeja pria dengan warna merah, bermotif Wayang. Cocok untuk acara semi-formal. Tersedia ukuran L mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-080",
     "product_name": "Atasan Kemeja Batik Pria Lengan Pendek Katun",
+    "display_name": "Atasan Kemeja Batik Pria Lengan Pendek Katun",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -2369,11 +2541,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Batik-Pria-Lengan-Pendek-Katun-i.250977504.43018183730",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Kemeja pria dengan warna cokelat, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran XL mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-081",
     "product_name": "Atasan Kemeja Lengan Pendek Pria Katun",
+    "display_name": "Atasan Kemeja Lengan Pendek Pria Katun",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -2408,11 +2583,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Lengan-Pendek-Pria-Katun-i.250977504.42568187852",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Kemeja pria dengan warna merah, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran XL mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-082",
     "product_name": "Atasan Kemeja Batik Katun Kerja Pria",
+    "display_name": "Atasan Kemeja Batik Katun Kerja Pria",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -2447,11 +2625,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Batik-Katun-Kerja-Pria-i.250977504.42370972893",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Kemeja pria dengan warna merah, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran 3L mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-083",
     "product_name": "Atasan Kemeja Kerja Pria Batik Katun",
+    "display_name": "Atasan Kemeja Kerja Pria Batik Katun",
     "category": "Kemeja Pria",
     "occasion": "Semi-Formal",
     "model_group": "kemeja_pria_katun",
@@ -2486,11 +2667,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Batik-Katun-i.250977504.42170972385",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Kemeja pria dengan warna biru, dari bahan katun. Cocok untuk acara semi-formal. Tersedia ukuran L mengikuti size chart pria.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-084",
     "product_name": "Sarung Selendang Batik Viskos",
+    "display_name": "Sarung Selendang Batik Viskos",
     "category": "Shawl / Selendang",
     "occasion": "Semi-Formal",
     "model_group": "shawl_batik",
@@ -2530,11 +2714,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Sarung-Selendang-Batik-Viskos-i.250977504.51454033648",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Kategori raw 'Selendang' distandarisasi menjadi 'Shawl / Selendang'. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Shopee mencantumkan 6 varian warna berbeda. Ukuran tidak dicantumkan di raw Shopee untuk produk selendang; ditandai All Size."
+    "notes_assumption": "Kategori raw 'Selendang' distandarisasi menjadi 'Shawl / Selendang'. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Shopee mencantumkan 6 varian warna berbeda. Ukuran tidak dicantumkan di raw Shopee untuk produk selendang; ditandai All Size.",
+    "description": "Selendang dengan warna biru, merah, merah muda, hijau, oranye dan tosca, dari bahan viscose. Cocok untuk acara semi-formal. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-085",
     "product_name": "Pakaian Wanita Tradisional Dress Batik Sutra",
+    "display_name": "Pakaian Wanita Tradisional Dress Batik Sutra",
     "category": "Dress",
     "occasion": "Semi-Formal",
     "model_group": "dress_batik_wanita",
@@ -2569,11 +2756,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Pakaian-Wanita-Tradisional-Dress-Batik-Sutra-i.250977504.57453924734",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna cokelat susu, dari bahan sutra. Cocok untuk acara semi-formal. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-086",
     "product_name": "Atasan Kasual Wanita Dress Batik",
+    "display_name": "Atasan Kasual Wanita Dress Batik",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -2608,11 +2798,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Dress-Batik-i.250977504.44753983584",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna merah muda. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-087",
     "product_name": "Dress | Dress Batik | Dress Kasual | Dress Katun | Atasan Kasual Wanita",
+    "display_name": "Dress Batik Katun Kasual",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -2647,11 +2840,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-Dress-Batik-Dress-Kasual-Dress-Katun-Atasan-Kasual-Wanita-i.250977504.42807180273",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Dress dengan warna merah, dari bahan katun. Cocok untuk suasana kasual. Tersedia ukuran S mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-088",
     "product_name": "Dress Batik Maroon",
+    "display_name": "Dress Batik Maroon",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -2686,11 +2882,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-Batik-Maroon-i.250977504.42019874071",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Dress dengan warna merah maroon. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-089",
     "product_name": "Dress Casual Batik Katun",
+    "display_name": "Dress Kasual Batik Katun",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -2726,11 +2925,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-Casual-Batik-Katun-i.250977504.41510903832",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Dress dengan warna putih dan biru, dari bahan katun. Cocok untuk suasana kasual. Ukurannya all size (lingkar dada 90 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-090",
     "product_name": "Dress Sutra Batik | Dress Batik | Atasan Tunik",
+    "display_name": "Dress Sutra Batik",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -2766,11 +2968,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-Sutra-Batik-Dress-Batik-Atasan-Tunik-i.250977504.29825253906",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Dress dengan warna emas dan ungu, dari bahan sutra. Cocok untuk suasana kasual. Ukurannya all size (80 x 90 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-091",
     "product_name": "Dress One Set | Dress Formal | Dress Batik | Outer Batik",
+    "display_name": "Set Dress dan Outer Batik",
     "category": "Dress",
     "occasion": "Semi-Formal",
     "model_group": "dress_batik_wanita",
@@ -2806,11 +3011,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-One-Set-Dress-Formal-Dress-Batik-Outer-Batik-i.250977504.29775396176",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Set dress dengan warna hitam dan putih. Cocok untuk acara semi-formal. Tersedia ukuran S mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-092",
     "product_name": "Dress Batik Kasual | Atasan Wanita Batik | Dress Casual",
+    "display_name": "Dress Batik Kasual",
     "category": "Dress",
     "occasion": "Kasual",
     "model_group": "dress_batik_wanita",
@@ -2845,11 +3053,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Dress-Batik-Kasual-Atasan-Wanita-Batik-Dress-Casual-i.250977504.29623639473",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.",
+    "description": "Dress dengan warna biru. Cocok untuk suasana kasual. Ukurannya all size (80 x 95 cm).",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-093",
     "product_name": "Atasan Kasual Wanita Long Outer Batik Katun",
+    "display_name": "Outer Panjang Batik Katun Wanita",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -2885,11 +3096,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Long-Outer-Batik-Katun-i.250977504.47302828551",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Outer dengan warna biru dan putih, dari bahan katun. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-094",
     "product_name": "Atasan Tradisional Kasual Wanita Outwear Outer Sutra",
+    "display_name": "Outer Sutra Tradisional Wanita",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -2924,11 +3138,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Tradisional-Kasual-Wanita-Outwear-Outer-Sutra-i.250977504.48652831865",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori.",
+    "description": "Outer dengan warna emas, dari bahan sutra. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-095",
     "product_name": "Pakaian Muslim Wanita Outwear Long Outer Batik",
+    "display_name": "Outer Panjang Batik Muslim Wanita",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -2963,11 +3180,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Pakaian-Muslim-Wanita-Outwear-Long-Outer-Batik-i.250977504.48103997274",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Outer dengan warna merah muda. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-096",
     "product_name": "Pakaian Muslim Wanita Outwear Outer Casual Batik",
+    "display_name": "Outer Kasual Batik Muslim Wanita",
     "category": "Outer / Blazer",
     "occasion": "Kasual",
     "model_group": "outer_batik_wanita",
@@ -3002,11 +3222,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Pakaian-Muslim-Wanita-Outwear-Outer-Casual-Batik-i.250977504.47803988005",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Outer dengan warna hijau. Cocok untuk suasana kasual. Ukurannya all size.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-097",
     "product_name": "Atasan Kasual Blus Batik Katun",
+    "display_name": "Atasan Kasual Blus Batik Katun",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -3041,11 +3264,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Blus-Batik-Katun-i.250977504.55050287766",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Blus dengan warna biru, dari bahan katun. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-098",
     "product_name": "Atasan Kasual Blus Kemeja Kerja Wanita Batik Katun (Biru & Hijau)",
+    "display_name": "Atasan Kasual Blus Kemeja Kerja Wanita Batik Katun (Biru & Hijau)",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -3081,11 +3307,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Blus-Kemeja-Kerja-Wanita-Batik-Katun-i.250977504.52704934097",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori. Judul Shopee identik dengan BRK-002; didisambiguasi dengan detail warna."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori. Judul Shopee identik dengan BRK-002; didisambiguasi dengan detail warna.",
+    "description": "Blus dengan warna biru dan hijau, dari bahan katun. Cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-099",
     "product_name": "Atasan Kasual Blus Kerja Batik Tulis Katun Aplikasi",
+    "display_name": "Atasan Kasual Blus Kerja Batik Tulis Katun Aplikasi",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -3121,11 +3350,14 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Blus-Kerja-Batik-Tulis-Katun-Aplikasi-i.250977504.49054608455",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM."
+    "notes_assumption": "Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.",
+    "description": "Blus dengan warna hitam dan putih, dari bahan katun. Dibuat dengan teknik batik tulis dan cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   },
   {
     "product_id": "BRK-100",
     "product_name": "Atasan Blus Wanita Kasual Batik Tulis Encim",
+    "display_name": "Atasan Blus Wanita Kasual Batik Tulis Encim",
     "category": "Blouse",
     "occasion": "Kasual",
     "model_group": "blouse_batik_wanita",
@@ -3161,6 +3393,8 @@
     "source_url": "https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Blus-Wanita-Kasual-Batik-Tulis-Encim-i.250977504.40728157251",
     "data_source": "shopee_resmi_publik",
     "collected_at": "2026-12-13",
-    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail."
+    "notes_assumption": "Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.",
+    "description": "Blus dengan warna kuning dan hijau, bermotif Encim. Dibuat dengan teknik batik tulis dan cocok untuk suasana kasual. Dibuat sesuai pesanan (PO) dengan ukuran mengikuti size chart wanita.",
+    "description_source": "tim"
   }
 ]

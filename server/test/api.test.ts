@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
 import request from 'supertest';
 import {seedProducts} from '../../shared/catalog';
-import {httpAiClient, type AiClient} from '../src/ai';
+import {httpAiClient, probeAi, type AiClient} from '../src/ai';
 import {createApp} from '../src/app';
 import {createMemoryStore} from '../src/store/memory';
 
@@ -71,8 +71,31 @@ describe('orders', () => {
     assert.equal(res.body.customer.phone, '081234567890');
     const product = await request(app).get('/api/v1/products/BRK-021');
     assert.equal(product.body.stock.M, 0);
-    const fetched = await request(app).get(`/api/v1/orders/${res.body.id}`).expect(200);
+    const fetched = await request(app).get(`/api/v1/orders/${res.body.id}`).query({phone: '+62 812-3456-7890'}).expect(200);
     assert.equal(fetched.body.total, res.body.total);
+    assert.equal(fetched.body.status, 'test');
+    assert.equal(fetched.body.pickupLocation, null);
+  });
+
+  it('shows an order only to the phone number that placed it', async () => {
+    const app = appWith();
+    const res = await request(app).post('/api/v1/orders').send(validOrder).expect(201);
+    await request(app).get(`/api/v1/orders/${res.body.id}`).query({phone: '081200000000'}).expect(404);
+    const missing = await request(app).get(`/api/v1/orders/${res.body.id}`).expect(400);
+    assert.deepEqual(missing.body.details.map((d: {field: string}) => d.field), ['phone']);
+  });
+
+  it('keeps the pickup location for pickup orders only', async () => {
+    const app = appWith();
+    const pickup = {...validOrder, shipping: 'ambil', address: '', city: '', pickupLocation: 'solo', items: [{productId: 'BRK-030', size: 'S', quantity: 1}]};
+    const ambil = await request(app).post('/api/v1/orders').send(pickup).expect(201);
+    assert.equal(ambil.body.pickupLocation, 'solo');
+    const fetched = await request(app).get(`/api/v1/orders/${ambil.body.id}`).query({phone: validOrder.phone}).expect(200);
+    assert.equal(fetched.body.pickupLocation, 'solo');
+    const kirim = await request(app).post('/api/v1/orders').send({...validOrder, pickupLocation: 'bintaro'}).expect(201);
+    assert.equal(kirim.body.pickupLocation, null);
+    const bad = await request(app).post('/api/v1/orders').send({...pickup, pickupLocation: 'sogo-tunjungan-plaza'}).expect(400);
+    assert.deepEqual(bad.body.details.map((d: {field: string}) => d.field), ['pickupLocation']);
   });
 
   it('charges shipping under the free-shipping minimum and not for pickup', async () => {
@@ -110,7 +133,7 @@ describe('orders', () => {
     const app = appWith();
     const bad = await request(app).post('/api/v1/orders').set('content-type', 'application/json').send('{"name":').expect(400);
     assert.equal(bad.body.error, 'bad_json');
-    await request(app).get('/api/v1/orders/BRK-00000000').expect(404);
+    await request(app).get('/api/v1/orders/BRK-00000000').query({phone: validOrder.phone}).expect(404);
   });
 });
 
@@ -290,7 +313,15 @@ describe('chat', () => {
 describe('health', () => {
   it('reports the store and AI setup', async () => {
     const res = await request(appWith()).get('/api/v1/health').expect(200);
-    assert.deepEqual(res.body, {status: 'ok', store: 'memory', database: 'not_used', ai: 'not_configured'});
+    assert.deepEqual(res.body, {status: 'ok', store: 'memory', database: 'not_used', ai: 'not_configured', aiService: 'not_configured'});
+  });
+
+  it('reports the AI service as up or down without failing', async () => {
+    const up = await request(appWith(undefined, {aiProbe: async () => true})).get('/api/v1/health').expect(200);
+    assert.equal(up.body.aiService, 'up');
+    const down = await request(appWith(undefined, {aiProbe: async () => false})).get('/api/v1/health').expect(200);
+    assert.equal(down.body.aiService, 'down');
+    assert.equal(down.body.status, 'ok');
   });
 });
 
@@ -311,5 +342,19 @@ describe('AI service client', () => {
     }
     assert.equal(sent[0]['x-service-token'], 'rahasia');
     assert.equal('x-service-token' in sent[1], false);
+  });
+
+  it('probes the service health and reports down when it does not answer', async () => {
+    const realFetch = globalThis.fetch;
+    const urls: string[] = [];
+    try {
+      globalThis.fetch = (async (url: string) => { urls.push(url); return new Response('{}', {status: 200}); }) as typeof fetch;
+      assert.equal(await probeAi('https://ai.example/'), true);
+      globalThis.fetch = (async () => { throw new TypeError('fetch failed'); }) as typeof fetch;
+      assert.equal(await probeAi('https://ai.example'), false);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+    assert.deepEqual(urls, ['https://ai.example/health']);
   });
 });

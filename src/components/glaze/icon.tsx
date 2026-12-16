@@ -1,7 +1,7 @@
 import {forwardRef} from 'react';
 import type {LucideIcon, LucideProps} from 'lucide-react';
 import {
-  ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BrainIcon, CalendarIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronsUpDownIcon, CircleAlertIcon, CircleCheckIcon, CircleXIcon, ClockIcon, CodeIcon, Columns2Icon, CopyIcon, CornerDownLeftIcon, CornerDownRightIcon, DownloadIcon, EllipsisIcon, EyeIcon, EyeOffIcon, FileIcon, FileArchiveIcon, FileAudioIcon, FileCodeIcon, FileImageIcon, FileSpreadsheetIcon, FileTextIcon, FileVideoIcon, FoldVerticalIcon, FunnelIcon, GlobeIcon, HandIcon, HeartIcon, HourglassIcon, InboxIcon, InfoIcon, KeyIcon, LinkIcon, LoaderCircleIcon, LockIcon, MenuIcon, MessageCircleIcon, MicIcon, MicOffIcon, MinusIcon, MoonIcon, PaperclipIcon, PauseIcon, PencilIcon, PlayIcon, PlusIcon, RotateCwIcon, RulerIcon, SearchIcon, SendHorizontalIcon, SettingsIcon, ShieldOffIcon, ShoppingBagIcon, SquareIcon, SquareArrowOutUpRightIcon, SquareTerminalIcon, StarIcon, StoreIcon, SunIcon, TableIcon, Trash2Icon, TriangleAlertIcon, TruckIcon, Undo2Icon, UnfoldVerticalIcon, UploadIcon, UserIcon, WrapTextIcon, WrenchIcon, XIcon,
+  ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BanIcon, BanknoteIcon, BookmarkIcon, BotIcon, BrainIcon, CalendarIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronsUpDownIcon, CircleAlertIcon, CircleCheckIcon, CircleXIcon, ClockIcon, CodeIcon, Columns2Icon, CopyIcon, CornerDownLeftIcon, CornerDownRightIcon, CreditCardIcon, DownloadIcon, EllipsisIcon, EyeIcon, EyeOffIcon, FileIcon, FileArchiveIcon, FileAudioIcon, FileCodeIcon, FileImageIcon, FileSpreadsheetIcon, FileTextIcon, FileVideoIcon, FoldVerticalIcon, FunnelIcon, GlobeIcon, HandIcon, HeartIcon, HourglassIcon, InboxIcon, InfoIcon, KeyIcon, LinkIcon, LoaderCircleIcon, LockIcon, LogOutIcon, MenuIcon, MessageCircleIcon, MicIcon, MicOffIcon, MinusIcon, MoonIcon, PackageIcon, PaperclipIcon, PauseIcon, PencilIcon, PercentIcon, PlayIcon, PlusIcon, PrinterIcon, QrCodeIcon, ReceiptTextIcon, RotateCwIcon, RulerIcon, SearchIcon, SendHorizontalIcon, SettingsIcon, ShieldOffIcon, ShoppingBagIcon, SquareIcon, SquareArrowOutUpRightIcon, SquareTerminalIcon, StarIcon, StoreIcon, SunIcon, TableIcon, Trash2Icon, TrendingUpIcon, TriangleAlertIcon, TruckIcon, Undo2Icon, UnfoldVerticalIcon, UploadIcon, UserIcon, UsersIcon, WrapTextIcon, WrenchIcon, XIcon,
 } from 'lucide-react';
 import {cn} from '@/lib/glaze/utils';
 
@@ -43,14 +43,26 @@ export const Sparkle: LucideIcon = forwardRef<SVGSVGElement, LucideProps>(functi
 
 export const Add = PlusIcon;
 export const Bag = ShoppingBagIcon;
+export const Ban = BanIcon;
+export const Banknote = BanknoteIcon;
+export const Bookmark = BookmarkIcon;
 export const Chat = MessageCircleIcon;
+export const CreditCard = CreditCardIcon;
 export const Handmade = HandIcon;
 export const Heart = HeartIcon;
+export const LogOut = LogOutIcon;
 export const Menu = MenuIcon;
+export const Package = PackageIcon;
+export const Percent = PercentIcon;
+export const Printer = PrinterIcon;
+export const QrCode = QrCodeIcon;
+export const Receipt = ReceiptTextIcon;
 export const Ruler = RulerIcon;
 export const Star = StarIcon;
 export const Store = StoreIcon;
+export const TrendingUp = TrendingUpIcon;
 export const Truck = TruckIcon;
+export const Users = UsersIcon;
 export const ArrowDown = ArrowDownIcon;
 export const ArrowLeft = ArrowLeftIcon;
 export const ArrowRight = ArrowRightIcon;

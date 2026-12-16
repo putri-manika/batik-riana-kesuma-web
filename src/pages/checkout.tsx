@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Link} from 'react-router';
+import {Alert, AlertDescription, AlertTitle} from '@/components/glaze/ui/alert';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
 import {Button} from '@/components/glaze/ui/button';
 import {Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/glaze/ui/card';
@@ -10,6 +11,7 @@ import {Input} from '@/components/glaze/ui/input';
 import {RadioGroup, RadioGroupOption} from '@/components/glaze/ui/radio-group';
 import {Textarea} from '@/components/glaze/ui/textarea';
 import {OrderSummary} from '@/components/shop/order-summary';
+import {PICKUP_LOCATIONS, STORE_LOCATIONS} from '@/data/showrooms';
 import {ApiError, placeTestOrder, type CheckoutPayload, type Order} from '@/lib/api';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
@@ -41,6 +43,7 @@ export function CheckoutPage() {
   const {findProduct, refresh} = useCatalog();
   const [shipping, setShipping] = useState<CheckoutPayload['shipping']>('kirim');
   const [payment, setPayment] = useState<CheckoutPayload['payment']>('transfer');
+  const [pickupLocation, setPickupLocation] = useState<NonNullable<CheckoutPayload['pickupLocation']>>(PICKUP_LOCATIONS[0].id);
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -64,6 +67,7 @@ export function CheckoutPage() {
           <DataListValue>{formatRupiah(i.lineTotal)}</DataListValue>
         </DataListItem>)}
         <DataListItem><DataListLabel>{t('checkout.delivery')}</DataListLabel><DataListValue>{order.shipping === 'ambil' ? t('checkout.pickup') : t('checkout.ship')}</DataListValue></DataListItem>
+        {order.pickupLocation && <DataListItem><DataListLabel>{t('checkout.pickupLocation')}</DataListLabel><DataListValue>{STORE_LOCATIONS.find(l => l.id === order.pickupLocation)?.name}</DataListValue></DataListItem>}
         <DataListItem><DataListLabel>{t('checkout.payment')}</DataListLabel><DataListValue>{order.payment === 'cod' ? t('checkout.cod') : t('checkout.transfer')}</DataListValue></DataListItem>
         <DataListItem><DataListLabel>{t('summary.shipping')}</DataListLabel><DataListValue>{order.shippingFee ? formatRupiah(order.shippingFee) : t('summary.free')}</DataListValue></DataListItem>
         <DataListItem><DataListLabel>{t('summary.total')}</DataListLabel><DataListValue>{formatRupiah(order.total)}</DataListValue></DataListItem>
@@ -82,6 +86,7 @@ export function CheckoutPage() {
       const res = await placeTestOrder({
         name: String(values.name), phone: String(values.phone), email: String(values.email ?? ''),
         address: String(values.address ?? ''), city: String(values.city ?? ''), shipping, payment,
+        ...(shipping === 'ambil' ? {pickupLocation} : {}),
         items: rows.map(r => ({productId: r.productId, size: r.size, quantity: r.quantity})),
       }, findProduct);
       clear();
@@ -111,6 +116,10 @@ export function CheckoutPage() {
     <h1 className="type-title text-text-1">{t('checkout.title')}</h1>
     <div className="grid items-start gap-6 md:grid-cols-3">
       <Form pending={pending} onFormSubmit={submit} errors={fieldErrors} className="flex flex-col gap-8 md:col-span-2">
+        <Alert status="neutral">
+          <AlertTitle>{t('checkout.testTitle')}</AlertTitle>
+          <AlertDescription>{t('checkout.testText')}</AlertDescription>
+        </Alert>
         <FieldSet>
           <FieldLegend>{t('checkout.contact')}</FieldLegend>
           <FieldGroup>
@@ -135,9 +144,15 @@ export function CheckoutPage() {
         <FieldSet>
           <FieldLegend>{t('checkout.delivery')}</FieldLegend>
           <RadioGroup value={shipping} onValueChange={v => setShipping(v as CheckoutPayload['shipping'])} aria-label={t('checkout.deliveryAria')}>
-            <RadioGroupOption value="kirim" label={t('checkout.ship')} description={t('checkout.shipDesc')}/>
+            <RadioGroupOption value="kirim" label={t('checkout.ship')}/>
             <RadioGroupOption value="ambil" label={t('checkout.pickup')} description={t('checkout.pickupDesc')}/>
           </RadioGroup>
+          {shipping === 'ambil' && <FieldSet>
+            <FieldLegend variant="label">{t('checkout.pickupLocation')}</FieldLegend>
+            <RadioGroup value={pickupLocation} onValueChange={v => setPickupLocation(v as typeof pickupLocation)}>
+              {PICKUP_LOCATIONS.map(l => <RadioGroupOption key={l.id} value={l.id} label={l.name}/>)}
+            </RadioGroup>
+          </FieldSet>}
           {shipping === 'kirim' && <FieldGroup>
             <Field name="address" validate={requiredMin(t('checkout.addressRequired'), 10, t('checkout.addressShort'))}>
               <FieldLabel>{t('checkout.address')}</FieldLabel>
