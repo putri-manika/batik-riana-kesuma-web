@@ -24,7 +24,7 @@ function clearInlineProductPhotoNames() {
 }
 
 function productIdFromPath(pathname: string): string | null {
-  const match = /^\/produk\/([^/]+)$/.exec(pathname);
+  const match = /^\/produk\/([^/]+)\/?$/.exec(pathname);
   return match ? decodeURIComponent(match[1]) : null;
 }
 

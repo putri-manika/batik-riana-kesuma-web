@@ -18,7 +18,8 @@ import {useLocale} from '@/lib/i18n/locale-context';
 import type {MessageKey} from '@/lib/i18n/messages';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useNavLink} from '@/lib/use-nav-link';
-import {useDocumentTitle} from '@/lib/use-title';
+import {buildCatalogSeo} from '@shared/seo';
+import {SITE_URL, usePageSeo} from '@/lib/use-seo';
 
 type Sort = SortKey;
 const sortKeys: {value: Sort; label: MessageKey}[] = [
@@ -52,7 +53,7 @@ function CatalogCount({shown, total}: {shown: number; total: number}) {
 }
 
 export function CatalogPage() {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
   const labels = useLabels();
   const link = useNavLink();
   const {products, status} = useCatalog();
@@ -124,7 +125,14 @@ export function CatalogPage() {
     : category === IFW_COLLECTION_SLUG
       ? t('catalog.ifwTitle')
       : labels.category[category];
-  useDocumentTitle(title);
+  usePageSeo(buildCatalogSeo({
+    title,
+    categorySlug: category === 'semua' ? undefined : category,
+    totalCount: inCategory.length,
+    hasSearchOrFilters: anySet,
+    locale,
+    homeLabel: t('nav.home'),
+  }, SITE_URL));
   const opts = (id: string, values: string[], label: (v: string) => string = v => v) => values.map(v => ({value: v, label: label(v), count: counts[id]?.[v] ?? 0}));
   const sortItems = sortKeys.map(s => ({value: s.value, label: t(s.label)}));
 

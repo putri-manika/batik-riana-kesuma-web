@@ -16,7 +16,8 @@ import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useNavLink} from '@/lib/use-nav-link';
-import {useDocumentTitle} from '@/lib/use-title';
+import {buildNoIndexSeo} from '@shared/seo';
+import {usePageSeo} from '@/lib/use-seo';
 import {CartPage} from './cart';
 
 const requiredMin = (emptyMsg: string, min: number, shortMsg: string) => (value: unknown) => {
@@ -33,8 +34,8 @@ const validateEmail = (invalidMsg: string) => (value: unknown) => {
 };
 
 export function CheckoutPage() {
-  const {t} = useLocale();
-  useDocumentTitle(t('checkout.title'));
+  const {t, locale} = useLocale();
+  usePageSeo(buildNoIndexSeo(t('checkout.title'), '/checkout', locale));
   const {rows, clear} = useCart();
   const link = useNavLink();
   const {findProduct, refresh} = useCatalog();

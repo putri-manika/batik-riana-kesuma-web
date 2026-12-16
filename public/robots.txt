@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /keranjang
+Disallow: /checkout
+
+Sitemap: https://batik-riana-kesuma.netlify.app/sitemap.xml

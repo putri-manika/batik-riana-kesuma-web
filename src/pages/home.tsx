@@ -10,7 +10,8 @@ import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {cn} from '@/lib/glaze/utils';
-import {useDocumentTitle} from '@/lib/use-title';
+import {buildHomeSeo} from '@shared/seo';
+import {SITE_URL, usePageSeo} from '@/lib/use-seo';
 
 const promises = [
   {title: 'home.promise1.title', text: 'home.promise1.text', icon: Handmade},
@@ -140,8 +141,8 @@ function CampaignPair({names, alt, flip = false}: {names: [string, string]; alt:
 }
 
 export function HomePage() {
-  useDocumentTitle();
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
+  usePageSeo(buildHomeSeo(locale, SITE_URL));
   const labels = useLabels();
   const {products, status} = useCatalog();
   const inStock = products.filter(p => totalStock(p) > 0);

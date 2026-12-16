@@ -15,7 +15,9 @@ import {ProductBadges} from '@/components/shop/product-badges';
 import {ProductGrid} from '@/components/shop/product-card';
 import {ProductImage} from '@/components/shop/product-image';
 import {SizeCheckDialog} from '@/components/shop/size-check-dialog';
-import {inStockSizes, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
+import {buildProductSeo} from '@shared/seo';
+import {inStockSizes, productPhoto, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
+import {formatRupiah} from '@/lib/format';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
@@ -23,7 +25,7 @@ import {useLabels} from '@/lib/i18n/use-labels';
 import {pushRecent} from '@/lib/recent';
 import type {CartAddDetail} from '@/lib/fly-to-cart';
 import {navigateWithViewTransition, useNavLink} from '@/lib/use-nav-link';
-import {useDocumentTitle} from '@/lib/use-title';
+import {SITE_URL, usePageSeo} from '@/lib/use-seo';
 import {NotFoundPage} from './not-found';
 
 const services = [
@@ -36,21 +38,35 @@ export function ProductPage() {
   const {id = ''} = useParams();
   const {findProduct, status} = useCatalog();
   const product = findProduct(id);
-  useDocumentTitle(product?.name);
   if (!product) return status === 'loading' ? null : <NotFoundPage/>;
   return <ProductView key={product.id} product={product}/>;
 }
 
 function ProductView({product}: {product: Product}) {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
   const labels = useLabels();
   const {add, count} = useCart();
   const navigate = useNavigate();
   const link = useNavLink();
+  const soldOut = totalStock(product) === 0;
+  usePageSeo(buildProductSeo({
+    id: product.id,
+    name: product.name,
+    category: product.category,
+    categoryLabel: labels.category[product.category],
+    techniqueLabel: product.technique ? labels.technique[product.technique] : undefined,
+    colours: product.colours.map(c => labels.colour[c] ?? c),
+    occasionLabels: product.occasions.map(o => labels.occasion[o]),
+    price: product.price,
+    priceFormatted: formatRupiah(product.price),
+    material: product.material,
+    inStock: !soldOut,
+    preorder: product.preorder,
+    imagePath: productPhoto(product.id),
+  }, {locale, homeLabel: t('nav.home')}, SITE_URL));
   useEffect(() => { pushRecent(product.id); }, [product.id]);
   const sizes = sizeOrder.filter(s => s in product.stock);
   const available = inStockSizes(product);
-  const soldOut = totalStock(product) === 0;
   const isOneSize = sizes.length === 1 && sizes[0] === 'All size';
   const sizeChart = isOneSize ? undefined : product.sizeChart;
   const [size, setSize] = useState<Size | null>(available.length === 1 ? available[0] : null);

@@ -13,7 +13,8 @@ import {useCart} from '@/lib/cart';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useNavLink} from '@/lib/use-nav-link';
-import {useDocumentTitle} from '@/lib/use-title';
+import {buildNoIndexSeo} from '@shared/seo';
+import {usePageSeo} from '@/lib/use-seo';
 import {shippingFor} from '@shared/pricing';
 
 function MobileCheckoutSheet() {
@@ -62,8 +63,8 @@ function MobileCheckoutSheet() {
 }
 
 export function CartPage() {
-  const {t} = useLocale();
-  useDocumentTitle(t('nav.cart'));
+  const {t, locale} = useLocale();
+  usePageSeo(buildNoIndexSeo(t('nav.cart'), '/keranjang', locale));
   const {rows, setQuantity, remove} = useCart();
   const link = useNavLink();
   const removeLine = (row: HTMLElement | null, productId: string, size: Size) => {
