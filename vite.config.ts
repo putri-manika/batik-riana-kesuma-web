@@ -102,7 +102,6 @@ function seoStaticArtifactsPlugin(): Plugin {
       // 2. Static route snapshots under /_seo/ + Netlify _redirects so uppercase product IDs
       //    serve HTTP 200 directly without Netlify's case-normalization 301 redirect.
       const redirectLines: string[] = [
-        '/api/* /.netlify/functions/api/:splat 200',
         '/katalog /_seo/katalog.html 200',
         '/keranjang /_seo/keranjang.html 200',
         '/checkout /_seo/checkout.html 200',
@@ -177,8 +176,7 @@ function seoStaticArtifactsPlugin(): Plugin {
         );
       }
 
-      // 3. Netlify _redirects for static SEO snapshots + SPA fallback
-      redirectLines.push('/* /index.html 200');
+      // 3. Netlify _redirects for static SEO snapshots (API and SPA fallback stay in netlify.toml)
       fs.writeFileSync(path.join(outDir, '_redirects'), `${redirectLines.join('\n')}\n`, 'utf8');
 
       // 4. Sitemap XML
