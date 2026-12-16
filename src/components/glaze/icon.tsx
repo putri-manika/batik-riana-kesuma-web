@@ -1,7 +1,7 @@
 import {forwardRef} from 'react';
 import type {LucideIcon, LucideProps} from 'lucide-react';
 import {
-  ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BrainIcon, CalendarIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronsUpDownIcon, CircleAlertIcon, CircleCheckIcon, CircleXIcon, ClockIcon, CodeIcon, Columns2Icon, CopyIcon, CornerDownLeftIcon, CornerDownRightIcon, DownloadIcon, EllipsisIcon, EyeIcon, EyeOffIcon, FileIcon, FileArchiveIcon, FileAudioIcon, FileCodeIcon, FileImageIcon, FileSpreadsheetIcon, FileTextIcon, FileVideoIcon, FoldVerticalIcon, FunnelIcon, GlobeIcon, HandIcon, HeartIcon, HourglassIcon, InboxIcon, InfoIcon, KeyIcon, LinkIcon, LoaderCircleIcon, LockIcon, MenuIcon, MessageCircleIcon, MicIcon, MicOffIcon, MinusIcon, MoonIcon, PaperclipIcon, PauseIcon, PencilIcon, PlayIcon, PlusIcon, RotateCwIcon, RulerIcon, SearchIcon, SendHorizontalIcon, SettingsIcon, ShieldOffIcon, ShoppingBagIcon, SparkleIcon, SquareIcon, SquareArrowOutUpRightIcon, SquareTerminalIcon, StarIcon, StoreIcon, SunIcon, TableIcon, Trash2Icon, TriangleAlertIcon, TruckIcon, Undo2Icon, UnfoldVerticalIcon, UploadIcon, UserIcon, WrapTextIcon, WrenchIcon, XIcon,
+  ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ArrowUpRightIcon, BotIcon, BrainIcon, CalendarIcon, ChartLineIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, ChevronsUpDownIcon, CircleAlertIcon, CircleCheckIcon, CircleXIcon, ClockIcon, CodeIcon, Columns2Icon, CopyIcon, CornerDownLeftIcon, CornerDownRightIcon, DownloadIcon, EllipsisIcon, EyeIcon, EyeOffIcon, FileIcon, FileArchiveIcon, FileAudioIcon, FileCodeIcon, FileImageIcon, FileSpreadsheetIcon, FileTextIcon, FileVideoIcon, FoldVerticalIcon, FunnelIcon, GlobeIcon, HandIcon, HeartIcon, HourglassIcon, InboxIcon, InfoIcon, KeyIcon, LinkIcon, LoaderCircleIcon, LockIcon, MenuIcon, MessageCircleIcon, MicIcon, MicOffIcon, MinusIcon, MoonIcon, PaperclipIcon, PauseIcon, PencilIcon, PlayIcon, PlusIcon, RotateCwIcon, RulerIcon, SearchIcon, SendHorizontalIcon, SettingsIcon, ShieldOffIcon, ShoppingBagIcon, SquareIcon, SquareArrowOutUpRightIcon, SquareTerminalIcon, StarIcon, StoreIcon, SunIcon, TableIcon, Trash2Icon, TriangleAlertIcon, TruckIcon, Undo2Icon, UnfoldVerticalIcon, UploadIcon, UserIcon, WrapTextIcon, WrenchIcon, XIcon,
 } from 'lucide-react';
 import {cn} from '@/lib/glaze/utils';
 
@@ -23,6 +23,21 @@ export const WhatsApp: LucideIcon = forwardRef<SVGSVGElement, LucideProps>(funct
   return <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...props}>
     <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"/>
     <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+  </svg>;
+});
+
+export const Sparkle: LucideIcon = forwardRef<SVGSVGElement, LucideProps>(function Sparkle(
+  {size = 24, strokeWidth: _strokeWidth, ...props},
+  ref,
+) {
+  // Batik Kawung sparkle: sculpted 4-point star with a pierced kawung diamond eye, upper-right glint, and canting cecek pearl.
+  return <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none" {...props}>
+    <path
+      fillRule="evenodd"
+      d="M11 2.25C12.05 7.95 14.8 10.7 20.5 11.75C14.8 12.8 12.05 15.55 11 21.25C9.95 15.55 7.2 12.8 1.5 11.75C7.2 10.7 9.95 7.95 11 2.25ZM11 8.55C10.35 10.15 9.4 11.1 7.8 11.75C9.4 12.4 10.35 13.35 11 14.95C11.65 13.35 12.6 12.4 14.2 11.75C12.6 11.1 11.65 10.15 11 8.55Z"
+    />
+    <path d="M18.75 2.25C19.15 4.2 20.05 5.1 22 5.5C20.05 5.9 19.15 6.8 18.75 8.75C18.35 6.8 17.45 5.9 15.5 5.5C17.45 5.1 18.35 4.2 18.75 2.25Z"/>
+    <circle cx="5.25" cy="18.5" r="1.35"/>
   </svg>;
 });
 
@@ -96,7 +111,6 @@ export const Search = SearchIcon;
 export const Send = SendHorizontalIcon;
 export const Settings = SettingsIcon;
 export const Show = EyeIcon;
-export const Sparkle = SparkleIcon;
 export const Stop = SquareIcon;
 export const Subtract = MinusIcon;
 export const Success = CircleCheckIcon;
