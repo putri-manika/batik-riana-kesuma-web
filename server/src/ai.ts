@@ -70,8 +70,8 @@ export async function chat(opts: {
   const byId = new Map(products.map(p => [p.id, p]));
 
   const fallback = (reason: ChatResult['reason']): ChatResult => {
-    const a = answerFromCatalog(message, products, product);
-    return {text: a.text, products: a.productIds.flatMap(id => byId.get(id) ?? []), followUps: a.followUps, slots: {}, source: 'fallback', reason, ...(a.handoff ? {handoff: a.handoff} : {})};
+    const a = answerFromCatalog(message, products, product, opts.slots);
+    return {text: a.text, products: a.productIds.flatMap(id => byId.get(id) ?? []), followUps: a.followUps, slots: a.slots ?? {}, source: 'fallback', reason, ...(a.handoff ? {handoff: a.handoff} : {})};
   };
 
   if (!client) return fallback('not_configured');

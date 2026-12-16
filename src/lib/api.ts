@@ -99,11 +99,12 @@ export async function askAssistant(message: string, opts: {productId?: string; s
     if (opts.signal?.aborted) throw err;
     if (!unreachable(err)) throw toApiError(err);
     const product = opts.productId ? opts.products.find(p => p.id === opts.productId) : undefined;
-    const a: AssistantAnswer = answerFromCatalog(message, opts.products, product);
+    const a: AssistantAnswer = answerFromCatalog(message, opts.products, product, opts.slots);
     return {
       text: a.text,
       products: a.productIds.flatMap(id => opts.products.find(p => p.id === id) ?? []),
       followUps: a.followUps,
+      slots: a.slots ?? {},
       source: 'offline',
       ...(a.handoff ? {handoff: a.handoff} : {}),
     };

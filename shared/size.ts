@@ -1,5 +1,5 @@
-import chart from '../../shared/data/size_chart.json';
-import type {SizeChart} from '../../shared/catalog';
+import chart from './data/size_chart.json';
+import type {SizeChart} from './catalog';
 
 export type Fit = 'pas' | 'longgar';
 

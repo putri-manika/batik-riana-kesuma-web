@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {answerFromCatalog, parseBudget, pricesAreReal} from '../shared/assistant';
+import {answerFromCatalog, parseBudget, parseChest, pricesAreReal} from '../shared/assistant';
 import {categories, filterProducts, occasions, seedProducts as all, similarProducts, sizeOrder, totalStock, type Size} from '../shared/catalog';
 import {shippingFor} from '../shared/pricing';
-import {recommendSize} from '../src/lib/size';
+import {recommendSize} from '../shared/size';
 
 const byId = (id: string) => all.find(p => p.id === id)!;
 
@@ -64,6 +64,41 @@ describe('template assistant', () => {
     assert.equal(parseBudget('budget 500 ribu'), 500_000);
     assert.equal(parseBudget('di bawah 1,5 juta'), 1_500_000);
     assert.equal(parseBudget('ada 3 warna?'), null);
+    assert.equal(parseBudget('1 juta'), 1_000_000);
+    assert.equal(parseBudget('500rb'), 500_000);
+    assert.equal(parseBudget('96 kak'), null);
+    assert.equal(parseBudget('750000', 'budget_max'), 750_000);
+  });
+  it('reads a chest size, and a bare number only while the chest question is open', () => {
+    assert.equal(parseChest('lingkar dada 96'), 96);
+    assert.equal(parseChest('ld 92,5 cm'), 92.5);
+    assert.equal(parseChest('90cm'), null);
+    assert.equal(parseChest('90cm', 'chest_cm'), 90);
+    assert.equal(parseChest('kira2 96 kak', 'chest_cm'), 96);
+    assert.equal(parseChest('96 atau 100', 'chest_cm'), null);
+  });
+  it('carries the size question to a suggestion, on a product page and without one', () => {
+    const ask = answerFromCatalog('Cek ukuran saya', all);
+    assert.deepEqual(ask.slots, {awaiting: 'chest_cm'});
+    const general = answerFromCatalog('90cm', all, undefined, ask.slots);
+    assert.match(general.text, /S untuk size chart perempuan, S untuk size chart pria/);
+    assert.equal(general.slots?.awaiting, undefined);
+    const p = byId('BRK-005');
+    const onPage = answerFromCatalog('cek ukuran saya', all, p);
+    assert.deepEqual(onPage.slots, {awaiting: 'chest_cm'});
+    assert.match(answerFromCatalog('90 kak', all, p, onPage.slots).text, /disarankan untuk .*: S\. Ukuran S sedang habis\. Yang masih ada: XL\./);
+    assert.deepEqual(answerFromCatalog('200', all, undefined, ask.slots).slots, {awaiting: 'chest_cm'});
+    assert.match(answerFromCatalog('90', all).text, /hanya bisa menjawab/);
+  });
+  it('keeps the occasion when the next message only gives a budget or size', () => {
+    const first = answerFromCatalog('kondangan', all);
+    assert.deepEqual(first.slots, {occasion: 'formal'});
+    const next = answerFromCatalog('1 juta', all, undefined, first.slots);
+    assert.match(next.text, /untuk formal di bawah Rp 1\.000\.000/);
+    for (const id of next.productIds) assert.ok(byId(id).price <= 1_000_000 && byId(id).occasions.includes('formal'));
+    assert.match(answerFromCatalog('1 juta', all, undefined, {awaiting: 'budget_max', occasion: 'Formal'}).text, /untuk formal di bawah/);
+    assert.match(answerFromCatalog('baju buat graduation', all).text, /untuk formal/);
+    assert.doesNotMatch(answerFromCatalog('cari dress', all, undefined, first.slots).text, /untuk formal/);
   });
   it('suggests only in-stock products under the budget', () => {
     const a = answerFromCatalog('batik di bawah 1 juta', all);

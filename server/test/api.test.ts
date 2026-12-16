@@ -166,6 +166,17 @@ describe('chat', () => {
     assert.deepEqual(res.body.slots, {occasion: 'Formal', awaiting: 'budget_max'});
   });
 
+  it('keeps the dialog going in template answers when the AI service is not there', async () => {
+    const ask1 = await ask(appWith(), {message: 'Cek ukuran saya'}).expect(200);
+    assert.deepEqual(ask1.body.slots, {awaiting: 'chest_cm'});
+    const ask2 = await ask(appWith(), {message: '90cm', slots: ask1.body.slots}).expect(200);
+    assert.match(ask2.body.text, /lingkar dada 90 cm/);
+    const timeout: AiClient = (_b, signal) => new Promise((_r, reject) => signal.addEventListener('abort', () => reject(new Error('aborted'))));
+    const budget = await ask(appWith(timeout), {message: '1 juta', slots: {occasion: 'Formal', awaiting: 'budget_max'}}).expect(200);
+    assert.equal(budget.body.reason, 'timeout');
+    assert.match(budget.body.text, /untuk formal di bawah Rp 1\.000\.000/);
+  });
+
   it('falls back when the AI makes up a price', async () => {
     const ai: AiClient = async () => ({reply: 'Harganya cuma Rp 99.000 kok.'});
     const res = await ask(appWith(ai), {message: 'harga kemeja ini', productId: 'BRK-005'}).expect(200);

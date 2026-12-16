@@ -156,7 +156,7 @@ for (const width of [390, 1280]) {
       let sent;
       page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent = r.postDataJSON(); });
       await page.getByRole('button', {name: 'Tanya asisten batik'}).click();
-      await page.getByText('Kamu bertanya soal').waitFor();
+      await page.getByText('Halo, mau tanya soal Atasan Kemeja Formal Kerja Pria Batik Katun?', {exact: false}).waitFor();
       await page.getByRole('button', {name: 'Bahannya apa?'}).click();
       await page.getByText(/Bahan Atasan Kemeja Formal Kerja Pria Batik Katun: Katun/).waitFor();
       assert.deepEqual(sent, {message: 'Bahannya apa?', lang: 'id', slots: {}, productId: 'BRK-005'});
@@ -387,13 +387,14 @@ describe('chat at 390px', () => {
     await page.close();
   });
 
-  it('refuses a question over 500 characters without losing it, and sends a pasted wall of text', async () => {
+  it('holds a question over 500 characters without losing it, and sends a pasted wall of text', async () => {
     const {page, errors, box, log} = await openChat();
     const sent = recordChat(page, body => chatReply({text: `Diterima ${body.message.length} karakter.`}));
     await box.click();
     await box.fill('a'.repeat(600));
     await page.keyboard.press('Enter');
-    await page.getByRole('alert').getByText('Pertanyaanmu 600 karakter, maksimal 500.', {exact: false}).waitFor();
+    await page.getByText('600/500').waitFor();
+    await wait(300);
     await page.waitForFunction(() => document.querySelector('[data-slot="prompt-input-editor"]')?.textContent.length === 600);
     assert.equal(sent.length, 0);
     await box.fill('');
@@ -414,12 +415,93 @@ describe('chat at 390px', () => {
     const {page, errors, box, log} = await openChat('/produk/BRK-999');
     let sent;
     page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent = r.postDataJSON(); });
-    assert.equal(await page.getByText('Kamu bertanya soal').count(), 0);
+    await page.getByText('Halo, aku asisten Batik Riana Kesuma.', {exact: false}).waitFor();
     await ask(page, box, 'BRK-999 masih ada?');
     await log.getByText('Kode BRK-999 tidak ada di katalog kami.', {exact: false}).waitFor();
     assert.equal(sent.productId, undefined);
     await ask(page, box, 'siapa presiden indonesia?');
     await log.getByText(/aku hanya bisa menjawab soal koleksi/).waitFor();
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('carries the size question and the budget through template answers', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = [];
+    page.on('request', r => { if (r.url().endsWith('/api/v1/chat')) sent.push(r.postDataJSON()); });
+    await log.getByRole('button', {name: 'Cara cek ukuran'}).click();
+    await log.getByText('Boleh sebutkan lingkar dada kamu dalam cm?', {exact: false}).waitFor();
+    await ask(page, box, '90cm');
+    await log.getByText('Dengan lingkar dada 90 cm, saran ukurannya S untuk size chart perempuan', {exact: false}).waitFor();
+    await ask(page, box, 'kondangan');
+    await log.getByText('pilihan dari katalog untuk formal.', {exact: false}).waitFor();
+    await ask(page, box, '1 juta');
+    await log.getByText('untuk formal di bawah Rp 1.000.000', {exact: false}).waitFor();
+    assert.deepEqual(sent.map(b => b.slots), [{}, {awaiting: 'chest_cm'}, {chest_cm: 90}, {occasion: 'formal'}]);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('answers the open AI question from the catalog when the connection drops', async () => {
+    const {page, errors, box, log} = await openChat('/produk/BRK-005');
+    recordChat(page, () => chatReply({text: 'Boleh sebutkan lingkar dada Anda dalam cm?', slots: {awaiting: 'chest_cm'}}));
+    await ask(page, box, 'cek ukuran saya');
+    await log.getByText('Boleh sebutkan lingkar dada Anda dalam cm?').waitFor();
+    await page.unroute('**/api/v1/chat');
+    await page.route('**/api/v1/chat', r => r.abort('internetdisconnected'));
+    await ask(page, box, '90 kak');
+    await log.getByText('ukuran yang disarankan untuk Atasan Kemeja Formal Kerja Pria Batik Katun: S.', {exact: false}).waitFor();
+    await log.getByText(/Server belum terhubung, jadi jawaban ini/).waitFor();
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('shows emphasis from the AI as formatting, not asterisks', async () => {
+    const {page, errors, box, log} = await openChat();
+    recordChat(page, () => chatReply({text: 'Berdasarkan *size chart*, ukuran **M** paling pas.'}));
+    await ask(page, box, 'ukuran saya apa');
+    await log.locator('em', {hasText: 'size chart'}).waitFor();
+    await log.locator('strong', {hasText: 'M'}).waitFor();
+    assert.equal(await log.getByText('*', {exact: false}).count(), 0);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  it('starts a new chat without the old slots, and undo brings both back', async () => {
+    const {page, errors, box, log} = await openChat();
+    const sent = recordChat(page, (_b, n) => chatReply({text: `Jawaban ke-${n}`, slots: n === 1 ? {occasion: 'Formal', awaiting: 'budget_max'} : {}}));
+    await ask(page, box, 'cari batik buat kondangan');
+    await log.getByText('Jawaban ke-1').waitFor();
+    await page.getByRole('button', {name: 'Mulai percakapan baru'}).click();
+    await page.getByText('Percakapan dimulai ulang').waitFor();
+    assert.equal(await log.getByText('Jawaban ke-1').count(), 0);
+    await page.getByRole('button', {name: 'Urungkan'}).click();
+    await log.getByText('Jawaban ke-1').waitFor();
+    await ask(page, box, '1 juta');
+    await log.getByText('Jawaban ke-2').waitFor();
+    await page.getByRole('button', {name: 'Mulai percakapan baru'}).click();
+    await ask(page, box, 'halo');
+    await log.getByText('Jawaban ke-3').waitFor();
+    assert.deepEqual(sent.map(b => b.slots), [{}, {occasion: 'Formal', awaiting: 'budget_max'}, {}]);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+});
+
+describe('chat in English at 390px', () => {
+  it('greets in English and asks the API in English', async () => {
+    const {page, errors} = await open(390, '/');
+    await page.getByRole('button', {name: 'Buka menu'}).click();
+    await page.getByRole('button', {name: 'Ubah bahasa ke Inggris'}).click();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', {name: 'Ask the batik assistant'}).click();
+    const box = page.getByRole('textbox', {name: 'Question for the assistant'});
+    const log = page.getByRole('log', {name: 'Conversation with the assistant'});
+    await log.getByText('Hello, I am the Batik Riana Kesuma assistant.', {exact: false}).waitFor();
+    const sent = recordChat(page, () => chatReply({text: 'Here are shirts for a wedding.'}));
+    await ask(page, box, 'shirt for a wedding');
+    await log.getByText('Here are shirts for a wedding.').waitFor();
+    assert.equal(sent[0].lang, 'en');
     assert.deepEqual(errors, []);
     await page.close();
   });

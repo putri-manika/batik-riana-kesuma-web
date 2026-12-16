@@ -8,7 +8,7 @@ import {NumberInput} from '@/components/glaze/ui/number-input';
 import {RadioGroup, RadioGroupOption} from '@/components/glaze/ui/radio-group';
 import {inStockSizes, type Product, type Size, type SizeChart} from '@/data/products';
 import {useLocale} from '@/lib/i18n/locale-context';
-import {recommendSize, type Fit} from '@/lib/size';
+import {recommendSize, type Fit} from '@shared/size';
 
 export function SizeCheckDialog({product, sizeChart, onPick}: {product: Product; sizeChart: SizeChart; onPick: (size: Size) => void}) {
   const {t} = useLocale();

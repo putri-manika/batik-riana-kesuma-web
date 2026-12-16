@@ -1,6 +1,7 @@
-import {categoryLabels, inStockSizes, occasionLabels, similarProducts, sizeOrder, techniqueLabels, totalStock, variantPrices, type Category, type Occasion, type Product, type Size} from './catalog';
+import {categories, categoryLabels, inStockSizes, occasionLabels, occasions, similarProducts, sizeOrder, techniqueLabels, totalStock, variantPrices, type Category, type Occasion, type Product, type Size, type SizeChart} from './catalog';
 import {formatRupiah} from './format';
 import {FREE_SHIPPING_MIN, PREORDER, SHIPPING_FEE} from './pricing';
+import {recommendSize} from './size';
 
 // Template answers built only from the catalog and the FAQ below. Every number in a
 // reply (price, stock, size) comes straight from the data, never from free text.
@@ -14,7 +15,10 @@ export type AssistantAnswer = {
   productIds: string[];
   followUps: string[];
   handoff?: Handoff;
+  slots?: Record<string, unknown>;
 };
+
+export type Slots = Record<string, unknown>;
 
 const slang: Record<string, string> = {
   brp: 'berapa', brapa: 'berapa', berapaan: 'berapa', hrg: 'harga', hrga: 'harga', price: 'harga', pricenya: 'harga', cost: 'harga',
@@ -90,19 +94,54 @@ const categoryWords: [RegExp, Category][] = [
 
 const occasionWords: [RegExp, Occasion][] = [
   [/semi.?formal|kerja|kantor|meeting/, 'semi-formal'],
-  [/formal|kondangan|nikah|pesta|resepsi|lamaran|akad/, 'formal'],
+  [/formal|kondangan|nikah|pesta|resepsi|lamaran|akad|wisuda|graduation/, 'formal'],
   [/kasual|casual|santai|jalan|sehari/, 'kasual'],
 ];
 
-export function parseBudget(text: string): number | null {
-  const m = text.match(/(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rb|k)?/);
-  if (!m || !/budget|bawah|maks|kurang|sampai|harga/.test(text)) return null;
+export function parseBudget(text: string, awaiting?: unknown): number | null {
+  const m = text.match(/(\d+(?:[.,]\d+)?)\s*(?:(juta|jt|ribu|rb|k)\b)?/);
+  if (!m || (!m[2] && awaiting !== 'budget_max' && !/budget|bawah|maks|kurang|sampai|harga/.test(text))) return null;
   const n = parseFloat(m[1].replace(',', '.'));
   const unit = m[2] ?? '';
   if (/juta|jt/.test(unit)) return n * 1_000_000;
   if (/ribu|rb|k/.test(unit)) return n * 1_000;
   return n >= 1000 ? n : null;
 }
+
+const chestCue = /(?:lingkar dada|\bld\b|\bdada\b)\D{0,12}?(\d{2,3}(?:[.,]\d)?)/;
+
+export function parseChest(text: string, awaiting?: unknown): number | null {
+  const cued = text.match(chestCue);
+  if (cued) return parseFloat(cued[1].replace(',', '.'));
+  if (awaiting !== 'chest_cm') return null;
+  const nums = text.match(/(?<![\d.,])\d{2,3}(?:[.,]\d)?(?!\d)/g);
+  return nums?.length === 1 ? parseFloat(nums[0].replace(',', '.')) : null;
+}
+
+const chartLabels: Record<SizeChart, string> = {women: 'perempuan', men: 'pria'};
+
+function sizeAnswer(chest: number, product?: Product): AssistantAnswer {
+  const followUps = ['Kebijakan tukar ukuran', 'Cari kemeja buat kondangan'];
+  if (chest < 60 || chest > 160) {
+    return {text: `Lingkar dada ${chest} cm sepertinya salah ketik. Tulis lingkar dada dalam cm, misalnya 96.`, productIds: [], followUps, slots: {awaiting: 'chest_cm'}};
+  }
+  if (product && !product.sizeChart) {
+    return {text: `${product.name} ukurannya ${inStockSizes(product).join(', ') || 'sedang habis'}, jadi tidak perlu pilih ukuran dari lingkar dada.`, productIds: [product.id], followUps};
+  }
+  if (product?.sizeChart) {
+    const size = recommendSize(chest, product.sizeChart, 'pas') as Size | null;
+    if (!size) return {text: `Lingkar dada ${chest} cm di luar size chart ${product.name}. Admin bisa bantu cek ukuran yang pas.`, productIds: [product.id], followUps};
+    const stock = (product.stock[size] ?? 0) > 0 ? 'Stoknya masih ada.' : `Ukuran ${size} sedang habis. Yang masih ada: ${inStockSizes(product).join(', ') || 'belum ada'}.`;
+    return {text: `Dengan lingkar dada ${chest} cm, ukuran yang disarankan untuk ${product.name}: ${size}. ${stock}`, productIds: [product.id], followUps, slots: {chest_cm: chest}};
+  }
+  const picks = (['women', 'men'] as const).map(c => [c, recommendSize(chest, c, 'pas')] as const).filter(([, size]) => size);
+  if (!picks.length) return {text: `Lingkar dada ${chest} cm di luar size chart kami. Admin bisa bantu cek ukuran yang pas.`, productIds: [], followUps};
+  const list = picks.map(([c, size]) => `${size} untuk size chart ${chartLabels[c]}`).join(', ');
+  return {text: `Dengan lingkar dada ${chest} cm, saran ukurannya ${list}. Cek lagi ukuran yang ada di halaman produk sebelum membeli.`, productIds: [], followUps, slots: {chest_cm: chest}};
+}
+
+const slotOccasion = (v: unknown) => occasions.find(o => typeof v === 'string' && o === v.toLowerCase());
+const slotCategory = (v: unknown) => categories.find(c => c === v);
 
 export const defaultFollowUps = ['Cari kemeja buat kondangan', 'Batik di bawah 1 juta', 'Bedanya batik tulis dan cap'];
 
@@ -137,9 +176,10 @@ function answerAboutProduct(text: string, product: Product, all: Product[]): Ass
   }
   if (/stok|ukuran|size|tersedia|ada/.test(text)) {
     const list = sizes.map(s => `${s} (${product.stock[s]})`).join(', ');
+    if (!product.sizeChart) return {text: `Stok ${product.name} yang masih ada: ${list}.`, productIds: [], followUps};
     return {
-      text: `Stok ${product.name} yang masih ada: ${list}. Untuk saran ukuran, tekan "Cek ukuran saya" di halaman produk.`,
-      productIds: [], followUps,
+      text: `Stok ${product.name} yang masih ada: ${list}. Untuk saran ukuran, tulis lingkar dada kamu dalam cm, misalnya 96.`,
+      productIds: [], followUps, slots: {awaiting: 'chest_cm'},
     };
   }
   if (/bahan|material|kain|adem|tebal/.test(text)) {
@@ -163,7 +203,7 @@ function answerAboutProduct(text: string, product: Product, all: Product[]): Ass
   return null;
 }
 
-export function answerFromCatalog(question: string, all: Product[], product?: Product): AssistantAnswer {
+export function answerFromCatalog(question: string, all: Product[], product?: Product, slots: Slots = {}): AssistantAnswer {
   const text = normalizeQuestion(question);
 
   if (complains.test(text)) {
@@ -190,10 +230,15 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
     };
   }
 
-  const category = categoryWords.find(([re]) => re.test(text))?.[1];
-  const occasion = occasionWords.find(([re]) => re.test(text))?.[1];
-  const budget = parseBudget(text);
+  const chest = parseChest(text, slots.awaiting);
+  if (chest !== null) return sizeAnswer(chest, product);
+
+  const said = {category: categoryWords.find(([re]) => re.test(text))?.[1], occasion: occasionWords.find(([re]) => re.test(text))?.[1]};
+  const budget = parseBudget(text, slots.awaiting);
   const size = parseSize(text);
+  const refines = (budget !== null || size) && !said.category && !said.occasion;
+  const category = said.category ?? (refines ? slotCategory(slots.category) : undefined);
+  const occasion = said.occasion ?? (refines ? slotOccasion(slots.occasion) : undefined);
 
   if (product && !occasion && budget === null && (!category || category === product.category)) {
     const about = answerAboutProduct(text, product, all);
@@ -204,8 +249,8 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
 
   if (/ukuran|size|muat/.test(text) && !/tukar|retur/.test(text) && !category && !occasion && !size) {
     return {
-      text: 'Buka halaman produknya lalu tekan "Cek ukuran saya". Isi lingkar dada, aku sarankan ukuran dari size chart dan cek stoknya.',
-      productIds: [], followUps: ['Cari kemeja buat kondangan', 'Kebijakan tukar ukuran'],
+      text: 'Boleh sebutkan lingkar dada kamu dalam cm? Contoh: 96. Nanti aku sarankan ukuran dari size chart.',
+      productIds: [], followUps: ['Cari kemeja buat kondangan', 'Kebijakan tukar ukuran'], slots: {awaiting: 'chest_cm'},
     };
   }
 
@@ -250,6 +295,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
     return {
       text: `Belum ada yang cocok ${asked} di katalog yang stoknya tersedia. Coba naikkan budget atau pilih jenis lain.`,
       productIds: [], followUps: ['Lihat semua koleksi', 'Batik di bawah 1 juta'],
+      slots: {...(category ? {category} : {}), ...(occasion ? {occasion} : {})},
     };
   }
 
@@ -258,6 +304,7 @@ export function answerFromCatalog(question: string, all: Product[], product?: Pr
     text: `Ini ${matches.length} pilihan dari katalog ${asked}. Ukuran yang masih ada stoknya: ${sizes}.`,
     productIds: matches.map(p => p.id),
     followUps: ['Cara cek ukuran', 'Kebijakan tukar ukuran', 'Ongkir ke luar Jawa'],
+    slots: {...(category ? {category} : {}), ...(occasion ? {occasion} : {})},
   };
 }
 

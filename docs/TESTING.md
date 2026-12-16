@@ -8,6 +8,18 @@
 | Browser, phone and desktop | `npm run e2e` | `e2e/flows.test.mjs` |
 | Types, Glaze lint, build | `npm run typecheck`, `npm run lint:glaze`, `npm run build` | |
 
+## Results, 16 December 2026
+
+Run on Node 26 after the AI service moved into `ai/` and went live on Railway. The browser suite ran against the local API with the in-memory store and no AI service, so chat answers come from the template unless a case stubs the AI.
+
+| Suite | Passed | Failed |
+|-|-|-|
+| Shared logic and ID/EN messages | 26 | 0 |
+| API, memory store | 30 | 0 |
+| AI service (`ai/`, pytest) | 320, plus 2 expected failures (FAQ keyword limits) | 0 |
+| Browser at 390 px and 1280 px, chat at 390 px | 31 (8 + 8 + 14 + 1) | 0 |
+| Type check, oxlint, Glaze lint, build | pass (0 warnings) | |
+
 ## Results, 15 December 2026
 
 Run on Node 26 after the chat work (messy messages, handoff to the admin). The Postgres suite ran against a local PostgreSQL 17.
@@ -67,7 +79,12 @@ The AI service is stubbed in the browser where a case needs it (slow, failing, t
 | Close the panel while an answer loads, reopen | The answer is there; the next request carries the dialog `slots` | Pass |
 | Reload while an answer loads | "Pertanyaan ini belum dijawab" with Coba lagi | Pass |
 | "mau ngomong sama orang", a complaint, an AI answer with `handoff` | "Hubungi admin" opens `wa.me/6280000000000` with the message filled in; the AI's own WhatsApp link is used when it sends one | Pass |
-| 600 typed characters, a 700-character paste, a 300-character paste | Typed: not sent, text kept, limit shown. Long paste: refused with the limit. Short paste: sent whole | Pass |
+| 600 typed characters, a 700-character paste, a 300-character paste | Typed: not sent, text kept, counter shows 600/500. Long paste: refused with the limit. Short paste: sent whole | Pass |
+| "Cara cek ukuran", then "90cm"; "kondangan", then "1 juta" (template answers) | Asks for the chest size, then suggests a size for each chart; the budget keeps the occasion: "untuk formal di bawah Rp 1.000.000"; each request carries the previous `slots` | Pass |
+| The AI asks for the chest size, then the connection drops before "90 kak" | Offline answer still reads 90 as the chest and suggests a size for the open product | Pass |
+| AI answer with `*italic*` and `**bold**` | Shown as formatting, no asterisks | Pass |
+| New chat, Undo, new chat again | Messages and `slots` cleared; Undo brings both back; the next request after a new chat sends empty `slots` | Pass |
+| Switch to English, ask | English greeting; the request carries `lang: en` | Pass |
 | Product page for `BRK-999`, "BRK-999 masih ada?", a question outside the shop | No product id sent; "Kode BRK-999 tidak ada di katalog"; the shop-only answer | Pass |
 
 ### Incomplete or wrong input (API)
@@ -107,17 +124,17 @@ The AI service is stubbed in the browser where a case needs it (slow, failing, t
 | `<html lang>` | Follows the toggle (`id` or `en`) | Pass (manual) |
 | All primary routes, product page and chat in English | No Indonesian interface text left | Pass (manual) |
 | Header at 390 px with the extra button | No overflow | Pass (manual) |
-| Chat request | Body carries `lang` (`en` or `id`) | Pass (manual, Network tab) |
+| Chat request | Body carries `lang` (`en` or `id`) | Pass (browser test) |
 
 Not translated on purpose: product data (names, descriptions, material, care), template and offline assistant answers, and error messages from the server.
 
 ### Template assistant and rules (shared logic)
 
-Product questions (price, stock, care), sold-out product gives pre-order terms and at most three in-stock alternatives, budgets in words ("500 ribu", "1,5 juta"), suggestions stay under budget and in stock, off-topic questions get a polite refusal, no template answer contains a price outside the catalog, free shipping from Rp 1.000.000 and for pickup, and the size helper picks from the dataset's size chart by chest size.
+Product questions (price, stock, care), sold-out product gives pre-order terms and at most three in-stock alternatives, budgets in words ("500 ribu", "1,5 juta", and a bare "1 juta" or "500rb"), a chest size after the size question ("90cm", "90 kak") with a size suggestion for the open product or both charts, the occasion kept when the next message only adds a budget or size, wisuda and graduation read as formal, suggestions stay under budget and in stock, off-topic questions get a polite refusal, no template answer contains a price outside the catalog, free shipping from Rp 1.000.000 and for pickup, and the size helper picks from the dataset's size chart by chest size.
 
 ## Not yet tested
 
-- Against the AI team's real service (not online yet).
+- The browser suite against the AI team's real service; the service is covered by its own pytest suite, and live answers on the deployed site were checked by hand after each deploy.
 - On real phones; the browser tests use a 390 px window.
 - Orders on the deployed site (checked there: health, catalog, filters, chat and saving chat to Neon; orders are covered by the API tests only).
 - English copy has not been reviewed by a native speaker.
