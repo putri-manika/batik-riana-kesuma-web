@@ -4,21 +4,13 @@ import {ArrowRight, ArrowUpRight, Icon, Instagram, WhatsApp} from '@/components/
 import {InputAction, InputControl, InputRoot, InputTrailing} from '@/components/glaze/ui/input';
 import {toast} from '@/components/glaze/ui/toast';
 import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
+import {showroomMapsUrl, showrooms} from '@/data/showrooms';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {cn} from '@/lib/glaze/utils';
 import {INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, whatsappUrl} from '@/lib/social';
 import {BrandLogo} from '@/components/site/brand-logo';
 import {ParangFrieze} from '@/components/site/parang-frieze';
-
-const showrooms = [
-  {city: 'Solo', place: 'Kepatihan'},
-  {city: 'Jakarta', place: 'Plaza Indonesia'},
-  {city: 'Surabaya', place: 'Tunjungan Plaza'},
-  {city: 'Tangerang', place: 'Bintaro Jaya'},
-];
-
-const mapsUrl = (place: string, city: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Batik Riana Kesuma ${place} ${city}`)}`;
 
 export function SiteFooter() {
   const {t} = useLocale();
@@ -34,7 +26,10 @@ export function SiteFooter() {
     {title: t('footer.help'), links: [
       {to: '/katalog', label: t('nav.all')},
       {to: '/katalog?stok=1', label: t('footer.inStock')},
-      {to: '/keranjang', label: t('nav.cart')},
+      {to: '/tentang', label: t('nav.about')},
+      {to: '/panduan', label: t('nav.guide')},
+      {to: '/pengiriman-retur', label: t('nav.policy')},
+      {to: '/privasi', label: t('nav.privacy')},
     ]},
   ];
   const socialLinks = [
@@ -68,7 +63,7 @@ export function SiteFooter() {
             <h2 id="footer-showroom" className="type-label text-text-2">{t('footer.showroom')}</h2>
             <ul className="border-t border-line">
               {showrooms.map(s => <li key={s.city} className="border-b border-line">
-                <a href={mapsUrl(s.place, s.city)} target="_blank" rel="noreferrer" className="group flex items-baseline gap-4 py-4 md:py-5">
+                <a href={showroomMapsUrl(s.place, s.city)} target="_blank" rel="noreferrer" className="group flex items-baseline gap-4 py-4 md:py-5">
                   <span className="type-heading text-text-1">{s.city}</span>
                   <span className="flex-1 type-body-sm text-text-2">{s.place}</span>
                   <Icon icon={ArrowUpRight} className="self-center text-text-3 transition-[translate,color] duration-(--dur-state) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-1"/>
@@ -96,7 +91,10 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
           <BrandLogo variant="full" className="h-10"/>
-          <p className="type-caption text-text-3">{t('footer.legal')}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link to="/privasi" className="type-caption text-text-3 transition-colors duration-(--dur-state) ease-out hover:text-text-1">{t('nav.privacy')}</Link>
+            <p className="type-caption text-text-3">{t('footer.legal')}</p>
+          </div>
         </div>
       </div>
     </div>

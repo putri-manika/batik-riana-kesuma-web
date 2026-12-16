@@ -313,6 +313,51 @@ export function buildProductSeo(
   };
 }
 
+export function buildStaticPageSeo(
+  opts: {
+    title: string;
+    description: string;
+    path: string;
+    pageType?: 'WebPage' | 'AboutPage';
+    locale?: SeoLocale;
+    homeLabel?: string;
+  },
+  siteUrl = DEFAULT_SITE_URL,
+): PageSeo {
+  const locale = opts.locale ?? 'id';
+  const homeLabel = opts.homeLabel ?? (locale === 'en' ? 'Home' : 'Beranda');
+  const fullTitle = `${opts.title} - ${SITE_NAME}`;
+  return {
+    title: fullTitle,
+    description: opts.description,
+    canonicalPath: opts.path,
+    ogType: 'website',
+    imagePath: DEFAULT_OG_IMAGE_PATH,
+    imageAlt: fullTitle,
+    imageWidth: DEFAULT_OG_IMAGE_WIDTH,
+    imageHeight: DEFAULT_OG_IMAGE_HEIGHT,
+    imageType: 'image/jpeg',
+    locale,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': opts.pageType ?? 'WebPage',
+        name: opts.title,
+        description: opts.description,
+        url: absoluteUrl(opts.path, siteUrl),
+        isPartOf: {'@id': `${normalizeSiteUrl(siteUrl)}/#website`},
+      },
+      breadcrumbJsonLd(
+        [
+          {name: homeLabel, path: '/'},
+          {name: opts.title, path: opts.path},
+        ],
+        siteUrl,
+      ),
+    ],
+  };
+}
+
 export function buildNoIndexSeo(
   title: string,
   path: string,

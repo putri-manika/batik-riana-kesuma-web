@@ -40,6 +40,8 @@ export function SiteHeader() {
   const pageLinks = [
     {href: '/', label: t('nav.home')},
     {href: '/katalog', label: t('nav.all')},
+    {href: '/tentang', label: t('nav.about')},
+    {href: '/panduan', label: t('nav.guide')},
     {href: '/keranjang', label: t('nav.cart')},
   ];
   const categoryLinks = [

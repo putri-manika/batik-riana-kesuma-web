@@ -12,7 +12,7 @@ import {SegmentedControl, SegmentedControlItem} from '@/components/glaze/ui/segm
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/glaze/ui/select';
 import {Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetSection, SheetTitle} from '@/components/glaze/ui/sheet';
 import {ProductGrid} from '@/components/shop/product-card';
-import {budgets, categoryLabels, IFW_COLLECTION_SLUG, isIfwProduct, matchesText, sizeOrder, sortProducts, totalStock, type Category, type Product, type SortKey} from '@/data/products';
+import {budgets, categoryLabels, IFW_COLLECTION_SLUG, isIfwProduct, matchesText, sizeOrder, sortKeys as validSortKeys, sortProducts, totalStock, type Category, type Product, type SortKey} from '@/data/products';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import type {MessageKey} from '@/lib/i18n/messages';
@@ -69,23 +69,40 @@ export function CatalogPage() {
 
   const acaraKey = params.getAll('acara').join(',');
   const acara = useMemo(() => (acaraKey ? acaraKey.split(',') : []), [acaraKey]);
-  const [ukuran, setUkuran] = useState<string[]>([]);
-  const [warna, setWarna] = useState<string[]>([]);
-  const [harga, setHarga] = useState<string | null>(null);
-  const [sort, setSort] = useState<Sort>('terbaru');
+  const ukuranKey = params.getAll('ukuran').join(',');
+  const ukuran = useMemo(() => (ukuranKey ? ukuranKey.split(',') : []), [ukuranKey]);
+  const warnaKey = params.getAll('warna').join(',');
+  const warna = useMemo(() => (warnaKey ? warnaKey.split(',') : []), [warnaKey]);
+  const rawHarga = params.get('harga');
+  const harga = rawHarga && budgets.some(b => b.value === rawHarga) ? rawHarga : null;
+  const rawSort = params.get('urut');
+  const sort: Sort = rawSort && (validSortKeys as string[]).includes(rawSort) ? (rawSort as Sort) : 'terbaru';
   const [filterOpen, setFilterOpen] = useState(false);
 
   const toggleItem = (list: string[], value: string) => (list.includes(value) ? list.filter(x => x !== value) : [...list, value]);
 
+  const setListParam = (key: string, values: string[]) => {
+    const next = new URLSearchParams(params);
+    next.delete(key);
+    for (const v of values) next.append(key, v);
+    setParams(next, {replace: true});
+  };
   const setSearch = (value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set('q', value); else next.delete('q');
     setParams(next, {replace: true});
   };
-  const setAcara = (values: string[]) => {
+  const setAcara = (values: string[]) => setListParam('acara', values);
+  const setUkuran = (values: string[]) => setListParam('ukuran', values);
+  const setWarna = (values: string[]) => setListParam('warna', values);
+  const setHarga = (value: string | null) => {
     const next = new URLSearchParams(params);
-    next.delete('acara');
-    for (const v of values) next.append('acara', v);
+    if (value) next.set('harga', value); else next.delete('harga');
+    setParams(next, {replace: true});
+  };
+  const setSort = (value: Sort) => {
+    const next = new URLSearchParams(params);
+    if (value === 'terbaru') next.delete('urut'); else next.set('urut', value);
     setParams(next, {replace: true});
   };
   const setInStock = (pressed: boolean) => {
@@ -112,8 +129,10 @@ export function CatalogPage() {
     next.delete('q');
     next.delete('stok');
     next.delete('acara');
+    next.delete('ukuran');
+    next.delete('warna');
+    next.delete('harga');
     setParams(next, {replace: true});
-    setUkuran([]); setWarna([]); setHarga(null);
   };
   const setCategory = (value: string) => {
     const next = new URLSearchParams(params);

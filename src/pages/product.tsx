@@ -125,6 +125,7 @@ function ProductView({product}: {product: Product}) {
           id={product.id}
           label={t('shop.photoOf', {name: product.name})}
           motif={product.name}
+          priority
           className="max-md:rounded-none [view-transition-name:product-photo]"
         />
       </div>
@@ -186,10 +187,12 @@ function ProductView({product}: {product: Product}) {
           <section aria-labelledby="bahan" className="flex flex-col gap-2 py-5">
             <h2 id="bahan" className="type-heading-sm text-text-1">{t('product.materialCare')}</h2>
             <p className="type-body-sm text-text-2">{product.material ? `${product.material}.` : t('product.materialUnknown')} {t('product.careGuide')}</p>
+            <Link to="/panduan" className="self-start type-label-sm text-text-1 underline underline-offset-4 transition-colors duration-(--dur-state) ease-out hover:text-text-2">{t('product.guideLink')}</Link>
           </section>
           <section aria-labelledby="kirim" className="flex flex-col gap-2 py-5">
             <h2 id="kirim" className="type-heading-sm text-text-1">{t('product.shipping')}</h2>
             <p className="type-body-sm text-text-2">{t('product.shippingText')}</p>
+            <Link to="/pengiriman-retur" className="self-start type-label-sm text-text-1 underline underline-offset-4 transition-colors duration-(--dur-state) ease-out hover:text-text-2">{t('product.policyLink')}</Link>
           </section>
         </div>
       </div>

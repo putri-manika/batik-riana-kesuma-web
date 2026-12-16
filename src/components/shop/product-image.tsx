@@ -103,7 +103,7 @@ function MotifPatternPaths({kind, size}: {kind: MotifKey; size: number}) {
   }
 }
 
-export function ProductImage({id, label, motif, className}: {id: string; label: string; motif?: string; className?: string}) {
+export function ProductImage({id, label, motif, priority = false, className}: {id: string; label: string; motif?: string; priority?: boolean; className?: string}) {
   const [failed, setFailed] = useState(false);
   return <div className={cn('relative aspect-4/5 w-full overflow-hidden rounded-panel border border-line-faint bg-field', className)}>
     {failed
@@ -113,11 +113,15 @@ export function ProductImage({id, label, motif, className}: {id: string; label: 
           alt={label}
           width={720}
           height={720}
-          loading="lazy"
-          decoding="async"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding={priority ? 'sync' : 'async'}
           onError={() => setFailed(true)}
           onLoad={e => { e.currentTarget.dataset.loaded = ''; }}
-          className="size-full object-cover opacity-0 transition-[opacity,scale] duration-(--dur-slide) ease-out data-loaded:opacity-100 pointer-fine:motion-safe:group-hover:scale-103"
+          className={cn(
+            'size-full object-cover transition-[opacity,scale] duration-(--dur-slide) ease-out pointer-fine:motion-safe:group-hover:scale-103',
+            !priority && 'opacity-0 data-loaded:opacity-100',
+          )}
         />}
   </div>;
 }

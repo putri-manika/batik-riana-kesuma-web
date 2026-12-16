@@ -10,6 +10,7 @@ import {
   buildHomeSeo,
   buildNoIndexSeo,
   buildProductSeo,
+  buildStaticPageSeo,
   DEFAULT_SITE_URL,
   normalizeSiteUrl,
   renderSeoHeadTags,
@@ -101,10 +102,46 @@ function seoStaticArtifactsPlugin(): Plugin {
 
       // 2. Static route snapshots under /_seo/ + Netlify _redirects so uppercase product IDs
       //    serve HTTP 200 directly without Netlify's case-normalization 301 redirect.
+      const staticPages = [
+        {
+          path: '/tentang',
+          file: '_seo/tentang.html',
+          title: 'Tentang Batik Riana Kesuma',
+          description: 'Cerita Batik Riana Kesuma, pengrajin batik tulis dan cap di Solo dan Lasem, serta daftar showroom di Solo, Jakarta, Surabaya, dan Tangerang.',
+          pageType: 'AboutPage' as const,
+          priority: '0.7',
+        },
+        {
+          path: '/panduan',
+          file: '_seo/panduan.html',
+          title: 'Panduan ukuran & perawatan',
+          description: 'Tabel ukuran resmi kemeja dan busana Batik Riana Kesuma untuk wanita dan pria, serta cara merawat batik tulis, cap, katun, dan sutra.',
+          pageType: 'WebPage' as const,
+          priority: '0.7',
+        },
+        {
+          path: '/pengiriman-retur',
+          file: '_seo/pengiriman-retur.html',
+          title: 'Pengiriman & tukar ukuran',
+          description: 'Informasi ongkos kirim, gratis ongkir mulai Rp 1.000.000, ambil di showroom, garansi tukar ukuran 7 hari, dan ketentuan pre-order Batik Riana Kesuma.',
+          pageType: 'WebPage' as const,
+          priority: '0.6',
+        },
+        {
+          path: '/privasi',
+          file: '_seo/privasi.html',
+          title: 'Privasi & ketentuan',
+          description: 'Kebijakan privasi data pelanggan dan syarat ketentuan berbelanja di Batik Riana Kesuma.',
+          pageType: 'WebPage' as const,
+          priority: '0.4',
+        },
+      ];
+
       const redirectLines: string[] = [
         '/katalog /_seo/katalog.html 200',
         '/keranjang /_seo/keranjang.html 200',
         '/checkout /_seo/checkout.html 200',
+        ...staticPages.map(p => `${p.path} /${p.file} 200`),
       ];
 
       writeRouteHtml(
@@ -113,12 +150,25 @@ function seoStaticArtifactsPlugin(): Plugin {
       );
       writeRouteHtml('_seo/keranjang.html', buildNoIndexSeo('Keranjang', '/keranjang', 'id'));
       writeRouteHtml('_seo/checkout.html', buildNoIndexSeo('Checkout', '/checkout', 'id'));
+      for (const page of staticPages) {
+        writeRouteHtml(
+          page.file,
+          buildStaticPageSeo({
+            title: page.title,
+            description: page.description,
+            path: page.path,
+            pageType: page.pageType,
+            locale: 'id',
+          }, siteUrl),
+        );
+      }
 
       const today = new Date().toISOString().slice(0, 10);
       const sitemapEntries: string[] = [
         `  <url>\n    <loc>${escapeXml(absoluteUrl('/', siteUrl))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
         `  <url>\n    <loc>${escapeXml(absoluteUrl('/katalog', siteUrl))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>`,
         `  <url>\n    <loc>${escapeXml(absoluteUrl('/katalog?kategori=ifw-2026', siteUrl))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
+        ...staticPages.map(p => `  <url>\n    <loc>${escapeXml(absoluteUrl(p.path, siteUrl))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`),
       ];
 
       for (const {slug} of Object.values(categorySlugByName)) {

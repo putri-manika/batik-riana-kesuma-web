@@ -5,6 +5,7 @@ import {
   buildHomeSeo,
   buildNoIndexSeo,
   buildProductSeo,
+  buildStaticPageSeo,
   renderSeoHeadTags,
 } from '../shared/seo';
 
@@ -61,6 +62,19 @@ describe('SEO builders', () => {
     const cart = buildNoIndexSeo('Keranjang', '/keranjang');
     assert.equal(cart.noindex, true);
     assert.match(renderSeoHeadTags(cart), /name="robots" content="noindex, nofollow"/);
+  });
+
+  it('builds static trust page SEO with BreadcrumbList and no em dash', () => {
+    const seo = buildStaticPageSeo({
+      title: 'Tentang Batik Riana Kesuma',
+      description: 'Cerita pengrajin Solo.',
+      path: '/tentang',
+      pageType: 'AboutPage',
+    });
+    assert.equal(seo.canonicalPath, '/tentang');
+    assert.ok(!seo.title.includes('—'));
+    assert.equal(seo.jsonLd[0]['@type'], 'AboutPage');
+    assert.equal(seo.jsonLd[1]['@type'], 'BreadcrumbList');
   });
 
   it('escapes HTML special characters and script tags safely', () => {
