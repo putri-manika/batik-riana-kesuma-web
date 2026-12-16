@@ -1,0 +1,1229 @@
+{
+  "summary": {
+    "type": "PROXY leave-one-variant-out (variasi tulisan tim, bukan pertanyaan pelanggan asli)",
+    "n_queries": 82,
+    "faq_indexed": 23,
+    "faq_excluded": [
+      "FAQ-003",
+      "FAQ-004"
+    ],
+    "threshold": 0.3,
+    "hit_at_1": 0.6707,
+    "hit_at_3": 0.8659,
+    "answered_and_correct_top1": 0.5976,
+    "answered_but_wrong_top1": 20,
+    "misses_at_3": [
+      {
+        "faq_id": "FAQ-005",
+        "query": "Bisa beli langsung di mal?",
+        "top3": [
+          "FAQ-014",
+          "FAQ-013",
+          "FAQ-020"
+        ],
+        "top_score": 0.4864,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-007",
+        "query": "Kalau stok habis bisa dipesan?",
+        "top3": [
+          "FAQ-011",
+          "FAQ-015",
+          "FAQ-024"
+        ],
+        "top_score": 0.4158,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-009",
+        "query": "When is a pre-order processed?",
+        "top3": [
+          "FAQ-007",
+          "FAQ-008",
+          "FAQ-024"
+        ],
+        "top_score": 0.926,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-011",
+        "query": "Kok cepat habis?",
+        "top3": [
+          "FAQ-007",
+          "FAQ-008",
+          "FAQ-013"
+        ],
+        "top_score": 0.5147,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-014",
+        "query": "Mau tanya langsung ke admin",
+        "top3": [
+          "FAQ-005",
+          "FAQ-020",
+          "FAQ-023"
+        ],
+        "top_score": 0.5062,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-014",
+        "query": "Mau bicara dengan orang",
+        "top3": [
+          "FAQ-012",
+          "FAQ-006",
+          "FAQ-018"
+        ],
+        "top_score": 0.1184,
+        "hit1": false,
+        "hit3": false,
+        "answerable": false
+      },
+      {
+        "faq_id": "FAQ-016",
+        "query": "Barangnya beda dengan foto",
+        "top3": [
+          "FAQ-013",
+          "FAQ-010",
+          "FAQ-017"
+        ],
+        "top_score": 0.2907,
+        "hit1": false,
+        "hit3": false,
+        "answerable": false
+      },
+      {
+        "faq_id": "FAQ-019",
+        "query": "Bisa laundry kiloan?",
+        "top3": [
+          "FAQ-014",
+          "FAQ-005",
+          "FAQ-002"
+        ],
+        "top_score": 0.067,
+        "hit1": false,
+        "hit3": false,
+        "answerable": false
+      },
+      {
+        "faq_id": "FAQ-019",
+        "query": "Can I machine-wash it?",
+        "top3": [
+          "FAQ-021",
+          "FAQ-013",
+          "FAQ-006"
+        ],
+        "top_score": 0.0796,
+        "hit1": false,
+        "hit3": false,
+        "answerable": false
+      },
+      {
+        "faq_id": "FAQ-021",
+        "query": "Kainnya sudah dicuci?",
+        "top3": [
+          "FAQ-018",
+          "FAQ-019",
+          "FAQ-025"
+        ],
+        "top_score": 0.6806,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      },
+      {
+        "faq_id": "FAQ-024",
+        "query": "Bisa pesan sesuai ukuran saya?",
+        "top3": [
+          "FAQ-022",
+          "FAQ-015",
+          "FAQ-016"
+        ],
+        "top_score": 0.5048,
+        "hit1": false,
+        "hit3": false,
+        "answerable": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "faq_id": "FAQ-001",
+      "query": "Batik Riana Kesuma itu brand apa?",
+      "top3": [
+        "FAQ-001",
+        "FAQ-021",
+        "FAQ-002"
+      ],
+      "top_score": 0.7406,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-001",
+      "query": "Siapa pendiri Batik Riana Kesuma?",
+      "top3": [
+        "FAQ-001",
+        "FAQ-021",
+        "FAQ-002"
+      ],
+      "top_score": 0.6982,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-001",
+      "query": "Batik Riana Kesuma dari mana?",
+      "top3": [
+        "FAQ-001",
+        "FAQ-021",
+        "FAQ-002"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-001",
+      "query": "Tell me about Batik Riana Kesuma",
+      "top3": [
+        "FAQ-001",
+        "FAQ-021",
+        "FAQ-002"
+      ],
+      "top_score": 0.9615,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-002",
+      "query": "Jual apa saja?",
+      "top3": [
+        "FAQ-002",
+        "FAQ-019",
+        "FAQ-015"
+      ],
+      "top_score": 0.4375,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-002",
+      "query": "Ada baju pria?",
+      "top3": [
+        "FAQ-002",
+        "FAQ-023",
+        "FAQ-001"
+      ],
+      "top_score": 0.4688,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-002",
+      "query": "Ada kebaya?",
+      "top3": [
+        "FAQ-002",
+        "FAQ-005",
+        "FAQ-019"
+      ],
+      "top_score": 0.1963,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-002",
+      "query": "Selain baju jual apa?",
+      "top3": [
+        "FAQ-002",
+        "FAQ-023",
+        "FAQ-016"
+      ],
+      "top_score": 0.419,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-002",
+      "query": "What products do you sell?",
+      "top3": [
+        "FAQ-002",
+        "FAQ-016",
+        "FAQ-008"
+      ],
+      "top_score": 0.4663,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-005",
+      "query": "Alamat tokonya di mana?",
+      "top3": [
+        "FAQ-015",
+        "FAQ-005",
+        "FAQ-006"
+      ],
+      "top_score": 0.4488,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-005",
+      "query": "Ada toko di Jakarta?",
+      "top3": [
+        "FAQ-005",
+        "FAQ-006",
+        "FAQ-013"
+      ],
+      "top_score": 0.5384,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-005",
+      "query": "Ada di Surabaya?",
+      "top3": [
+        "FAQ-005",
+        "FAQ-002",
+        "FAQ-023"
+      ],
+      "top_score": 0.1586,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-005",
+      "query": "Bisa beli langsung di mal?",
+      "top3": [
+        "FAQ-014",
+        "FAQ-013",
+        "FAQ-020"
+      ],
+      "top_score": 0.4864,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-005",
+      "query": "Where is your store?",
+      "top3": [
+        "FAQ-006",
+        "FAQ-005",
+        "FAQ-013"
+      ],
+      "top_score": 0.5355,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-006",
+      "query": "Ada Instagram?",
+      "top3": [
+        "FAQ-006",
+        "FAQ-021",
+        "FAQ-022"
+      ],
+      "top_score": 0.2361,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-006",
+      "query": "Ada toko online?",
+      "top3": [
+        "FAQ-005",
+        "FAQ-013",
+        "FAQ-006"
+      ],
+      "top_score": 0.6104,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-006",
+      "query": "Ada di Shopee?",
+      "top3": [
+        "FAQ-013",
+        "FAQ-006",
+        "FAQ-020"
+      ],
+      "top_score": 0.2611,
+      "hit1": false,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-006",
+      "query": "Where can I see the collection online?",
+      "top3": [
+        "FAQ-006",
+        "FAQ-013",
+        "FAQ-001"
+      ],
+      "top_score": 0.6207,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-007",
+      "query": "Bisa PO?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-024"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-007",
+      "query": "Bagaimana cara pre-order?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-024"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-007",
+      "query": "Kalau stok habis bisa dipesan?",
+      "top3": [
+        "FAQ-011",
+        "FAQ-015",
+        "FAQ-024"
+      ],
+      "top_score": 0.4158,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-007",
+      "query": "Can I pre-order?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-024"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-008",
+      "query": "Harga PO sama dengan harga biasa?",
+      "top3": [
+        "FAQ-008",
+        "FAQ-013",
+        "FAQ-010"
+      ],
+      "top_score": 0.7539,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-008",
+      "query": "Harga pre-order berapa?",
+      "top3": [
+        "FAQ-008",
+        "FAQ-007",
+        "FAQ-013"
+      ],
+      "top_score": 0.6656,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-008",
+      "query": "Does pre-order cost more?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-024"
+      ],
+      "top_score": 0.9254,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-009",
+      "query": "PO kapan dikerjakan?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-009"
+      ],
+      "top_score": 0.8092,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-009",
+      "query": "Pesanan PO kapan valid?",
+      "top3": [
+        "FAQ-009",
+        "FAQ-007",
+        "FAQ-015"
+      ],
+      "top_score": 0.4349,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-009",
+      "query": "When is a pre-order processed?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-024"
+      ],
+      "top_score": 0.926,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-010",
+      "query": "PO motifnya sama persis?",
+      "top3": [
+        "FAQ-010",
+        "FAQ-007",
+        "FAQ-008"
+      ],
+      "top_score": 0.5763,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-010",
+      "query": "Kalau pesan ulang warnanya sama?",
+      "top3": [
+        "FAQ-010",
+        "FAQ-021",
+        "FAQ-015"
+      ],
+      "top_score": 0.3485,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-010",
+      "query": "Will the pre-order look exactly the same?",
+      "top3": [
+        "FAQ-010",
+        "FAQ-007",
+        "FAQ-008"
+      ],
+      "top_score": 0.597,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-011",
+      "query": "Kenapa stoknya cuma satu?",
+      "top3": [
+        "FAQ-011",
+        "FAQ-007",
+        "FAQ-001"
+      ],
+      "top_score": 0.3827,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-011",
+      "query": "Kok cepat habis?",
+      "top3": [
+        "FAQ-007",
+        "FAQ-008",
+        "FAQ-013"
+      ],
+      "top_score": 0.5147,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-011",
+      "query": "Why is stock so limited?",
+      "top3": [
+        "FAQ-011",
+        "FAQ-007",
+        "FAQ-012"
+      ],
+      "top_score": 0.7422,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-012",
+      "query": "Bisa bikin seragam batik?",
+      "top3": [
+        "FAQ-012",
+        "FAQ-002",
+        "FAQ-018"
+      ],
+      "top_score": 0.4696,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-012",
+      "query": "Terima custom order?",
+      "top3": [
+        "FAQ-012",
+        "FAQ-002",
+        "FAQ-015"
+      ],
+      "top_score": 0.385,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-012",
+      "query": "Bisa pesan untuk acara keluarga?",
+      "top3": [
+        "FAQ-015",
+        "FAQ-024",
+        "FAQ-012"
+      ],
+      "top_score": 0.4309,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-012",
+      "query": "Do you take custom orders?",
+      "top3": [
+        "FAQ-012",
+        "FAQ-002",
+        "FAQ-007"
+      ],
+      "top_score": 0.4671,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-013",
+      "query": "Harga online beda dengan di mal?",
+      "top3": [
+        "FAQ-013",
+        "FAQ-006",
+        "FAQ-008"
+      ],
+      "top_score": 0.4082,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-013",
+      "query": "Harga di sini harga resmi?",
+      "top3": [
+        "FAQ-008",
+        "FAQ-013",
+        "FAQ-006"
+      ],
+      "top_score": 0.4611,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-013",
+      "query": "Is the online price the same as in store?",
+      "top3": [
+        "FAQ-006",
+        "FAQ-013",
+        "FAQ-005"
+      ],
+      "top_score": 0.649,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-014",
+      "query": "Mau tanya langsung ke admin",
+      "top3": [
+        "FAQ-005",
+        "FAQ-020",
+        "FAQ-023"
+      ],
+      "top_score": 0.5062,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-014",
+      "query": "Bisa chat WhatsApp?",
+      "top3": [
+        "FAQ-014",
+        "FAQ-011",
+        "FAQ-007"
+      ],
+      "top_score": 0.2854,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-014",
+      "query": "Mau bicara dengan orang",
+      "top3": [
+        "FAQ-012",
+        "FAQ-006",
+        "FAQ-018"
+      ],
+      "top_score": 0.1184,
+      "hit1": false,
+      "hit3": false,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-014",
+      "query": "How do I contact the admin?",
+      "top3": [
+        "FAQ-014",
+        "FAQ-012",
+        "FAQ-005"
+      ],
+      "top_score": 0.3708,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-015",
+      "query": "Bisa cancel pesanan?",
+      "top3": [
+        "FAQ-015",
+        "FAQ-009",
+        "FAQ-024"
+      ],
+      "top_score": 0.6654,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-015",
+      "query": "Salah alamat bisa diganti?",
+      "top3": [
+        "FAQ-005",
+        "FAQ-015",
+        "FAQ-001"
+      ],
+      "top_score": 0.5304,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-015",
+      "query": "Can I cancel my order?",
+      "top3": [
+        "FAQ-015",
+        "FAQ-024",
+        "FAQ-012"
+      ],
+      "top_score": 0.6644,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-016",
+      "query": "Barangnya beda dengan foto",
+      "top3": [
+        "FAQ-013",
+        "FAQ-010",
+        "FAQ-017"
+      ],
+      "top_score": 0.2907,
+      "hit1": false,
+      "hit3": false,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-016",
+      "query": "Bisa retur?",
+      "top3": [
+        "FAQ-016",
+        "FAQ-021",
+        "FAQ-015"
+      ],
+      "top_score": 0.7215,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-016",
+      "query": "Bagaimana cara komplain?",
+      "top3": [
+        "FAQ-017",
+        "FAQ-016",
+        "FAQ-002"
+      ],
+      "top_score": 0.2489,
+      "hit1": false,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-016",
+      "query": "Can I return the product?",
+      "top3": [
+        "FAQ-016",
+        "FAQ-002",
+        "FAQ-008"
+      ],
+      "top_score": 0.8145,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-017",
+      "query": "Harus rekam saat buka paket?",
+      "top3": [
+        "FAQ-017",
+        "FAQ-016",
+        "FAQ-019"
+      ],
+      "top_score": 0.2605,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-017",
+      "query": "Kenapa perlu video unboxing?",
+      "top3": [
+        "FAQ-017",
+        "FAQ-016",
+        "FAQ-020"
+      ],
+      "top_score": 1.0,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-017",
+      "query": "Do I need an unboxing video?",
+      "top3": [
+        "FAQ-017",
+        "FAQ-016",
+        "FAQ-009"
+      ],
+      "top_score": 0.8972,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-018",
+      "query": "Cara cuci kain batik",
+      "top3": [
+        "FAQ-018",
+        "FAQ-025",
+        "FAQ-019"
+      ],
+      "top_score": 0.6254,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-018",
+      "query": "Batik dicuci pakai apa?",
+      "top3": [
+        "FAQ-019",
+        "FAQ-021",
+        "FAQ-018"
+      ],
+      "top_score": 0.701,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-018",
+      "query": "Gimana biar batik awet?",
+      "top3": [
+        "FAQ-018",
+        "FAQ-001",
+        "FAQ-025"
+      ],
+      "top_score": 0.335,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-018",
+      "query": "How do I wash batik?",
+      "top3": [
+        "FAQ-018",
+        "FAQ-019",
+        "FAQ-001"
+      ],
+      "top_score": 0.678,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-019",
+      "query": "Boleh masuk mesin cuci?",
+      "top3": [
+        "FAQ-019",
+        "FAQ-018",
+        "FAQ-021"
+      ],
+      "top_score": 0.7145,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-019",
+      "query": "Bisa laundry kiloan?",
+      "top3": [
+        "FAQ-014",
+        "FAQ-005",
+        "FAQ-002"
+      ],
+      "top_score": 0.067,
+      "hit1": false,
+      "hit3": false,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-019",
+      "query": "Can I machine-wash it?",
+      "top3": [
+        "FAQ-021",
+        "FAQ-013",
+        "FAQ-006"
+      ],
+      "top_score": 0.0796,
+      "hit1": false,
+      "hit3": false,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-020",
+      "query": "Batik boleh dijemur di matahari?",
+      "top3": [
+        "FAQ-020",
+        "FAQ-018",
+        "FAQ-001"
+      ],
+      "top_score": 0.3552,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-020",
+      "query": "Cara mengeringkan batik",
+      "top3": [
+        "FAQ-001",
+        "FAQ-018",
+        "FAQ-020"
+      ],
+      "top_score": 0.254,
+      "hit1": false,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-020",
+      "query": "How should I dry batik?",
+      "top3": [
+        "FAQ-020",
+        "FAQ-019",
+        "FAQ-018"
+      ],
+      "top_score": 0.3426,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-021",
+      "query": "Bahannya bagus?",
+      "top3": [
+        "FAQ-021",
+        "FAQ-007",
+        "FAQ-010"
+      ],
+      "top_score": 0.3778,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-021",
+      "query": "Apakah warnanya luntur?",
+      "top3": [
+        "FAQ-010",
+        "FAQ-007",
+        "FAQ-021"
+      ],
+      "top_score": 0.4086,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-021",
+      "query": "Kainnya sudah dicuci?",
+      "top3": [
+        "FAQ-018",
+        "FAQ-019",
+        "FAQ-025"
+      ],
+      "top_score": 0.6806,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-021",
+      "query": "Is the fabric good quality?",
+      "top3": [
+        "FAQ-021",
+        "FAQ-025",
+        "FAQ-018"
+      ],
+      "top_score": 0.4963,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-022",
+      "query": "Saya pakai ukuran apa?",
+      "top3": [
+        "FAQ-025",
+        "FAQ-023",
+        "FAQ-022"
+      ],
+      "top_score": 0.5236,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-022",
+      "query": "Size chartnya ada?",
+      "top3": [
+        "FAQ-022",
+        "FAQ-023",
+        "FAQ-025"
+      ],
+      "top_score": 0.806,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-022",
+      "query": "Ukurannya standar apa?",
+      "top3": [
+        "FAQ-023",
+        "FAQ-024",
+        "FAQ-022"
+      ],
+      "top_score": 0.4717,
+      "hit1": false,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-022",
+      "query": "How do I choose my size?",
+      "top3": [
+        "FAQ-022",
+        "FAQ-025",
+        "FAQ-023"
+      ],
+      "top_score": 0.9382,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-023",
+      "query": "All size itu muat untuk siapa?",
+      "top3": [
+        "FAQ-023",
+        "FAQ-022",
+        "FAQ-001"
+      ],
+      "top_score": 0.524,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-023",
+      "query": "All size ukurannya berapa?",
+      "top3": [
+        "FAQ-023",
+        "FAQ-022",
+        "FAQ-024"
+      ],
+      "top_score": 0.5633,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-023",
+      "query": "What does All Size mean?",
+      "top3": [
+        "FAQ-023",
+        "FAQ-022",
+        "FAQ-025"
+      ],
+      "top_score": 0.7216,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-024",
+      "query": "Ukurannya request by PO maksudnya apa?",
+      "top3": [
+        "FAQ-024",
+        "FAQ-023",
+        "FAQ-022"
+      ],
+      "top_score": 0.7924,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-024",
+      "query": "Bisa pesan sesuai ukuran saya?",
+      "top3": [
+        "FAQ-022",
+        "FAQ-015",
+        "FAQ-016"
+      ],
+      "top_score": 0.5048,
+      "hit1": false,
+      "hit3": false,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-024",
+      "query": "What is Request by PO?",
+      "top3": [
+        "FAQ-024",
+        "FAQ-007",
+        "FAQ-008"
+      ],
+      "top_score": 0.659,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-025",
+      "query": "Kain batiknya panjang berapa?",
+      "top3": [
+        "FAQ-025",
+        "FAQ-018",
+        "FAQ-023"
+      ],
+      "top_score": 0.2679,
+      "hit1": true,
+      "hit3": true,
+      "answerable": false
+    },
+    {
+      "faq_id": "FAQ-025",
+      "query": "Ukuran kain berapa meter?",
+      "top3": [
+        "FAQ-025",
+        "FAQ-022",
+        "FAQ-023"
+      ],
+      "top_score": 0.7598,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    },
+    {
+      "faq_id": "FAQ-025",
+      "query": "How big is the batik fabric?",
+      "top3": [
+        "FAQ-025",
+        "FAQ-022",
+        "FAQ-018"
+      ],
+      "top_score": 0.8141,
+      "hit1": true,
+      "hit3": true,
+      "answerable": true
+    }
+  ]
+}

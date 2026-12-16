@@ -1,0 +1,19 @@
+source_file,text,label,pred
+intent_test.csv,Tarif kemeja stripe wanita warna abu-abu berapaan ya?,tanya_harga,cek_stok_ukuran
+intent_test.csv,"Saya punya dana sekitar 900 ribu, cukup buat beli tunik polos merah?",tanya_harga,rekomendasi_produk
+intent_test.csv,brpaan outer brkat yg wrna htm?,tanya_harga,rekomendasi_produk
+intent_test.csv,Cek ketersediaan outer batik kombinasi stripe dong kak.,cek_stok_ukuran,tanya_harga
+intent_test.csv,Saya lagi cari luaran batik nuansa gelap yang stoknya masih tersedia.,rekomendasi_produk,cek_stok_ukuran
+intent_test.csv,"That dress is sold out, could you suggest similar in-stock alternatives?",rekomendasi_produk,cek_stok_ukuran
+intent_test.csv,minta sise cart perempuan dong,size_helper,out_of_scope
+intent_test.csv,Apakah outer brokat polos hitam ada campuran batiknya?,detail_bahan_produk,cek_stok_ukuran
+intent_test.csv,kain btiknya pnjng brp mtr?,detail_bahan_produk,tanya_harga
+intent_test.csv,Gimana cara perawatannya?,faq_perawatan_kebijakan,out_of_scope
+intent_test.csv,Rekomendasi kedai kopi paling ramai di sekitar BSD dong.,out_of_scope,rekomendasi_produk
+intent_test_newcat.csv,Kalau selendang panjang dari bahan sutra crepe cokelat ini dibanderol berapa min?,tanya_harga,detail_bahan_produk
+intent_test_newcat.csv,Do you have the exact measurements in cm for size M of the green hibiscus outer and skirt set?,size_helper,cek_stok_ukuran
+intent_test_newcat.csv,"Kak, kalau pesan PO kebaya janggan & rok set itu pengerjaannya memakan waktu berapa minggu?",faq_perawatan_kebijakan,tanya_harga
+intent_test_newcat.csv,"Sis, warna tosca pada sarung selendang viskos ini gampang luntur saat dijemur di bawah matahari nggak?",faq_perawatan_kebijakan,detail_bahan_produk
+intent_test_newcat.csv,"Kak, di sini bisa sewa kebaya pengantin dan jasa rias untuk acara wisuda bulan depan nggak?",out_of_scope,faq_perawatan_kebijakan
+intent_test_newcat.csv,min ada jasa jahit syal sama pasang payet buat kebaya yg saya bawa sendiri gk,out_of_scope,rekomendasi_produk
+intent_test_newcat.csv,Do you have recommendations for matching heels and handbags to wear with a blue batik shawl?,out_of_scope,rekomendasi_produk

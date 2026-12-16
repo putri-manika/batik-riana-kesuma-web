@@ -1,0 +1,391 @@
+[
+  {
+    "faq_id": "FAQ-001",
+    "topic": "tentang_brand",
+    "question": "Apa itu Batik Riana Kesuma?",
+    "question_variants": [
+      "Batik Riana Kesuma itu brand apa?",
+      "Siapa pendiri Batik Riana Kesuma?",
+      "Batik Riana Kesuma dari mana?",
+      "Tell me about Batik Riana Kesuma"
+    ],
+    "answer": "Batik Riana Kesuma adalah brand fashion batik asal Solo yang dirintis oleh Ibu Riana Kusuma dari usaha kain batik. Sejak 2006, koleksinya berkembang ke busana siap pakai.",
+    "source_type": "resmi_clinic",
+    "source_detail": "Materi Capstone Clinic, 4 Nov 2026 (profil UMKM)",
+    "status": "siap",
+    "notes": "Tahun berdiri sengaja tidak dicantumkan: Shopee menulis 1994, materi clinic menulis 1997."
+  },
+  {
+    "faq_id": "FAQ-002",
+    "topic": "tentang_brand",
+    "question": "Produk apa saja yang dijual Batik Riana Kesuma?",
+    "question_variants": [
+      "Jual apa saja?",
+      "Ada baju pria?",
+      "Ada kebaya?",
+      "Selain baju jual apa?",
+      "What products do you sell?"
+    ],
+    "answer": "Batik Riana Kesuma menjual busana batik perempuan dan laki-laki, busana kasual, kebaya, dan kain batik. Tersedia juga layanan custom order dan seragam custom.",
+    "source_type": "resmi_clinic|resmi_shopee",
+    "source_detail": "Materi Capstone Clinic; deskripsi produk Shopee resmi (diambil 30 Nov 2026)",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-003",
+    "topic": "tentang_brand",
+    "question": "Apakah produk Batik Riana Kesuma batik print?",
+    "question_variants": [
+      "Ini batik asli atau print?",
+      "Batiknya cap, tulis, atau cetak?",
+      "Apa itu batik cat?",
+      "Is this hand-made batik?"
+    ],
+    "answer": "Produk Batik Riana Kesuma bukan batik print. Teknik pembuatan setiap produk dicantumkan pada halaman detail produk bila datanya tersedia.",
+    "source_type": "wawancara_umkm|resmi_shopee",
+    "source_detail": "Catatan meeting dengan UMKM (batik cat, bukan print); label \"batik tulis\" pada beberapa produk Shopee",
+    "status": "perlu_konfirmasi",
+    "notes": "Meeting menyebut batik cat, sedangkan beberapa produk Shopee berlabel batik tulis. Konfirmasi istilah yang dipakai UMKM sebelum menambah penjelasan teknik."
+  },
+  {
+    "faq_id": "FAQ-004",
+    "topic": "tentang_brand",
+    "question": "Apakah Batik Riana Kesuma pernah tampil di luar negeri?",
+    "question_variants": [
+      "Pernah pameran internasional?",
+      "Pernah ke luar negeri?",
+      "Has the brand been shown abroad?"
+    ],
+    "answer": "Ya, Batik Riana Kesuma pernah tampil di beberapa acara di Paris, Belanda, dan Jepang.",
+    "source_type": "wawancara_umkm",
+    "source_detail": "Catatan meeting dengan UMKM",
+    "status": "perlu_konfirmasi",
+    "notes": "Nama acara dan tahun tidak tercatat; izin menampilkan klaim ini perlu dikonfirmasi."
+  },
+  {
+    "faq_id": "FAQ-005",
+    "topic": "lokasi",
+    "question": "Di mana lokasi toko atau showroom Batik Riana Kesuma?",
+    "question_variants": [
+      "Alamat tokonya di mana?",
+      "Ada toko di Jakarta?",
+      "Ada di Surabaya?",
+      "Bisa beli langsung di mal?",
+      "Where is your store?"
+    ],
+    "answer": "Showroom dan kantor pusat ada di Bintaro, dan showroom lain ada di Solo. Di Jakarta, produk tersedia di Metro dan SOGO Pondok Indah Mall, Plaza Indonesia, Grand Indonesia, serta Sarinah Thamrin. Di Surabaya, tersedia di SOGO Tunjungan Plaza.",
+    "source_type": "resmi_clinic",
+    "source_detail": "Materi Capstone Clinic (showroom dan outlet)",
+    "status": "siap",
+    "notes": "Jam buka dan alamat lengkap belum tersedia."
+  },
+  {
+    "faq_id": "FAQ-006",
+    "topic": "lokasi",
+    "question": "Di mana saya bisa melihat koleksi secara online?",
+    "question_variants": [
+      "Ada Instagram?",
+      "Ada toko online?",
+      "Ada di Shopee?",
+      "Where can I see the collection online?"
+    ],
+    "answer": "Koleksi dapat dilihat di website batikrianakesuma.com, Instagram @batik.rianakesuma dan @batikrianakesuma.catalogue, serta toko Shopee resmi Batik Riana Kesuma.",
+    "source_type": "resmi_clinic|resmi_shopee",
+    "source_detail": "Materi Capstone Clinic; dokumen use case; toko Shopee resmi",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-007",
+    "topic": "pembelian",
+    "question": "Apakah bisa pre-order?",
+    "question_variants": [
+      "Bisa PO?",
+      "Bagaimana cara pre-order?",
+      "Kalau stok habis bisa dipesan?",
+      "Can I pre-order?"
+    ],
+    "answer": "Bisa. Sebelum memesan, pelanggan berkoordinasi dulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, warna, dan motif. Setelah itu pelanggan memilih bahan, warna, motif, dan ukuran sesuai kesepakatan.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Pre-Order (PO), diambil 30 Nov 2026",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-008",
+    "topic": "pembelian",
+    "question": "Berapa harga produk pre-order?",
+    "question_variants": [
+      "Harga PO sama dengan harga biasa?",
+      "Harga pre-order berapa?",
+      "Does pre-order cost more?"
+    ],
+    "answer": "Harga produk pre-order dapat berbeda tergantung jenis bahan yang dipilih. Tim Batik Riana Kesuma akan mengonfirmasi harga setelah detail pesanan final.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Pre-Order (PO)",
+    "status": "siap",
+    "notes": "Chatbot tidak boleh menyebut harga pasti untuk pesanan pre-order."
+  },
+  {
+    "faq_id": "FAQ-009",
+    "topic": "pembelian",
+    "question": "Kapan pesanan pre-order mulai diproses?",
+    "question_variants": [
+      "PO kapan dikerjakan?",
+      "Pesanan PO kapan valid?",
+      "When is a pre-order processed?"
+    ],
+    "answer": "Pesanan pre-order dianggap valid dan mulai diproses setelah pelanggan menyetujui pesanan dan harga akhir, dan pesanan dikonfirmasi oleh tim Batik Riana Kesuma.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Pre-Order (PO)",
+    "status": "siap",
+    "notes": "Estimasi lama pengerjaan pre-order belum tersedia."
+  },
+  {
+    "faq_id": "FAQ-010",
+    "topic": "pembelian",
+    "question": "Apakah motif dan warna pre-order bisa sama dengan foto?",
+    "question_variants": [
+      "PO motifnya sama persis?",
+      "Kalau pesan ulang warnanya sama?",
+      "Will the pre-order look exactly the same?"
+    ],
+    "answer": "Ketersediaan bahan, warna, dan motif perlu dipastikan dulu melalui koordinasi dengan tim Batik Riana Kesuma sebelum pesanan dibuat.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Pre-Order (PO)",
+    "status": "siap",
+    "notes": "Sengaja tidak menjanjikan hasil identik karena batik dibuat dengan tangan."
+  },
+  {
+    "faq_id": "FAQ-011",
+    "topic": "pembelian",
+    "question": "Mengapa stok produk terbatas?",
+    "question_variants": [
+      "Kenapa stoknya cuma satu?",
+      "Kok cepat habis?",
+      "Why is stock so limited?"
+    ],
+    "answer": "Setiap produk batik memiliki karakter dan ketersediaan yang terbatas. Karena itu, pelanggan disarankan mengonfirmasi ketersediaan stok melalui chat sebelum memesan.",
+    "source_type": "resmi_shopee|wawancara_umkm",
+    "source_detail": "Deskripsi produk Shopee resmi (BRK-007); catatan meeting (stok 1 per motif)",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-012",
+    "topic": "pembelian",
+    "question": "Apakah bisa memesan custom atau seragam?",
+    "question_variants": [
+      "Bisa bikin seragam batik?",
+      "Terima custom order?",
+      "Bisa pesan untuk acara keluarga?",
+      "Do you take custom orders?"
+    ],
+    "answer": "Bisa. Batik Riana Kesuma menerima custom order dan seragam custom. Untuk detail bahan, jumlah, dan harga, silakan hubungi admin.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Profil brand pada deskripsi produk Shopee resmi",
+    "status": "siap",
+    "notes": "Ketentuan minimum pesanan dan waktu pengerjaan belum tersedia."
+  },
+  {
+    "faq_id": "FAQ-013",
+    "topic": "pembelian",
+    "question": "Apakah harga di website sama dengan harga di toko?",
+    "question_variants": [
+      "Harga online beda dengan di mal?",
+      "Harga di sini harga resmi?",
+      "Is the online price the same as in store?"
+    ],
+    "answer": "Harga pada prototype ini diambil dari toko Shopee resmi Batik Riana Kesuma dan dapat berbeda dengan harga di toko atau showroom.",
+    "source_type": "asumsi_tim",
+    "source_detail": "Catatan harga pada dataset katalog tim (price_note)",
+    "status": "siap",
+    "notes": "Khusus prototype; perlu diganti bila website dipakai resmi."
+  },
+  {
+    "faq_id": "FAQ-014",
+    "topic": "pembelian",
+    "question": "Bagaimana cara menghubungi admin?",
+    "question_variants": [
+      "Mau tanya langsung ke admin",
+      "Bisa chat WhatsApp?",
+      "Mau bicara dengan orang",
+      "How do I contact the admin?"
+    ],
+    "answer": "Silakan tekan tombol Hubungi Admin untuk terhubung melalui WhatsApp.",
+    "source_type": "asumsi_tim",
+    "source_detail": "Fitur prototype (tombol handoff WhatsApp)",
+    "status": "siap",
+    "notes": "Prototype memakai nomor uji tim, bukan nomor resmi UMKM."
+  },
+  {
+    "faq_id": "FAQ-015",
+    "topic": "pengiriman",
+    "question": "Apakah pesanan bisa dibatalkan?",
+    "question_variants": [
+      "Bisa cancel pesanan?",
+      "Salah alamat bisa diganti?",
+      "Can I cancel my order?"
+    ],
+    "answer": "Pesanan yang sudah diatur pengirimannya atau sudah dikemas tidak dapat dibatalkan. Pastikan pesanan dan alamat pengiriman sudah sesuai sebelum membeli.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Info Pengiriman",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-016",
+    "topic": "pengiriman",
+    "question": "Bagaimana jika produk yang diterima tidak sesuai?",
+    "question_variants": [
+      "Barangnya beda dengan foto",
+      "Bisa retur?",
+      "Bagaimana cara komplain?",
+      "Can I return the product?"
+    ],
+    "answer": "Pengembalian hanya dapat diajukan jika produk yang diterima tidak sesuai dengan deskripsi. Untuk komplain, pelanggan wajib menyertakan video unboxing saat paket diterima.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Syarat Komplain & Pengembalian Barang",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-017",
+    "topic": "pengiriman",
+    "question": "Apakah perlu video unboxing?",
+    "question_variants": [
+      "Harus rekam saat buka paket?",
+      "Kenapa perlu video unboxing?",
+      "Do I need an unboxing video?"
+    ],
+    "answer": "Ya. Video unboxing wajib dikirimkan saat paket diterima sebagai syarat komplain dan pengembalian barang.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Deskripsi produk Shopee resmi bagian Syarat Komplain & Pengembalian Barang",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-018",
+    "topic": "perawatan",
+    "question": "Bagaimana cara mencuci batik?",
+    "question_variants": [
+      "Cara cuci kain batik",
+      "Batik dicuci pakai apa?",
+      "Gimana biar batik awet?",
+      "How do I wash batik?"
+    ],
+    "answer": "Rendam batik secara terpisah sekitar 30 menit dan jangan dicampur dengan pakaian lain. Cuci secara manual atau dry clean, gunakan lerak (sabun khusus batik), dan hindari memeras kain.",
+    "source_type": "resmi_clinic",
+    "source_detail": "Materi Capstone Clinic, kartu \"Cara Perawatan Batik\"",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-019",
+    "topic": "perawatan",
+    "question": "Apakah batik boleh dicuci dengan mesin cuci?",
+    "question_variants": [
+      "Boleh masuk mesin cuci?",
+      "Bisa laundry kiloan?",
+      "Can I machine-wash it?"
+    ],
+    "answer": "Tidak disarankan. Batik sebaiknya dicuci secara manual atau dengan dry clean, bukan dengan mesin cuci.",
+    "source_type": "resmi_clinic",
+    "source_detail": "Materi Capstone Clinic, kartu \"Cara Perawatan Batik\"",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-020",
+    "topic": "perawatan",
+    "question": "Bagaimana cara menjemur batik?",
+    "question_variants": [
+      "Batik boleh dijemur di matahari?",
+      "Cara mengeringkan batik",
+      "How should I dry batik?"
+    ],
+    "answer": "Hindari menjemur batik di bawah paparan sinar matahari langsung, dan jangan memeras kain atau pakaian batik.",
+    "source_type": "resmi_clinic",
+    "source_detail": "Materi Capstone Clinic, kartu \"Cara Perawatan Batik\"",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-021",
+    "topic": "kualitas",
+    "question": "Bagaimana kualitas bahan Batik Riana Kesuma?",
+    "question_variants": [
+      "Bahannya bagus?",
+      "Apakah warnanya luntur?",
+      "Kainnya sudah dicuci?",
+      "Is the fabric good quality?"
+    ],
+    "answer": "Seluruh bahan batik melalui proses kurasi dan pembatikan yang ketat sesuai standar Batik Riana Kesuma. Kain juga melalui pre-washing, pengeringan ulang, dan inspeksi kualitas internal untuk membantu memastikan stabilitas kain dan warna.",
+    "source_type": "resmi_clinic",
+    "source_detail": "Materi Capstone Clinic, kartu \"Komitmen Kualitas Kami\"",
+    "status": "siap",
+    "notes": "Jangan diubah menjadi janji \"tidak luntur\"; sumber hanya menyebut \"membantu memastikan\"."
+  },
+  {
+    "faq_id": "FAQ-022",
+    "topic": "ukuran",
+    "question": "Bagaimana cara memilih ukuran yang pas?",
+    "question_variants": [
+      "Saya pakai ukuran apa?",
+      "Size chartnya ada?",
+      "Ukurannya standar apa?",
+      "How do I choose my size?"
+    ],
+    "answer": "Ukuran standar perempuan tersedia XS sampai 3L, dan laki-laki S sampai 5L. Angka pada size chart adalah ukuran pakaian jadi, jadi gunakan fitur Cek Ukuran Saya atau sebutkan lingkar dada Anda agar ukuran dapat disarankan.",
+    "source_type": "resmi_size_chart|asumsi_tim",
+    "source_detail": "Size chart resmi UMKM (size_chart_brk.csv); fitur size helper prototype",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-023",
+    "topic": "ukuran",
+    "question": "Apa yang dimaksud dengan All Size?",
+    "question_variants": [
+      "All size itu muat untuk siapa?",
+      "All size ukurannya berapa?",
+      "What does All Size mean?"
+    ],
+    "answer": "Model All Size perempuan memiliki lingkar dada pakaian 120 cm untuk model kerung lengan atau 130 cm untuk model tangan langsung, dengan panjang baju 70–77 cm.",
+    "source_type": "resmi_size_chart",
+    "source_detail": "Size chart resmi UMKM (size_chart_brk.csv)",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-024",
+    "topic": "ukuran",
+    "question": "Apa arti \"Request by PO\" pada ukuran produk?",
+    "question_variants": [
+      "Ukurannya request by PO maksudnya apa?",
+      "Bisa pesan sesuai ukuran saya?",
+      "What is Request by PO?"
+    ],
+    "answer": "Produk dengan keterangan Request by PO dibuat sesuai pesanan dengan ukuran yang mengikuti size chart. Pemesanan dilakukan melalui koordinasi dengan tim Batik Riana Kesuma.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Keterangan ukuran pada deskripsi produk Shopee resmi; kolom size_detail katalog",
+    "status": "siap",
+    "notes": null
+  },
+  {
+    "faq_id": "FAQ-025",
+    "topic": "ukuran",
+    "question": "Berapa ukuran kain batik?",
+    "question_variants": [
+      "Kain batiknya panjang berapa?",
+      "Ukuran kain berapa meter?",
+      "How big is the batik fabric?"
+    ],
+    "answer": "Kain batik pada katalog ini berukuran 200 x 105 cm.",
+    "source_type": "resmi_shopee",
+    "source_detail": "Kolom size_detail produk kategori Kain (BRK-011 sampai BRK-015)",
+    "status": "siap",
+    "notes": "Berlaku untuk produk kain di katalog prototype."
+  }
+]

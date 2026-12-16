@@ -1,0 +1,8 @@
+,pred:tanya_harga,pred:cek_stok_ukuran,pred:detail_bahan_produk,pred:rekomendasi_produk,pred:size_helper,pred:faq_perawatan_kebijakan,pred:out_of_scope
+true:tanya_harga,14,0,0,1,0,0,0
+true:cek_stok_ukuran,0,14,0,0,0,1,0
+true:detail_bahan_produk,1,0,14,0,0,0,0
+true:rekomendasi_produk,0,2,0,13,0,0,0
+true:size_helper,0,0,0,0,14,0,1
+true:faq_perawatan_kebijakan,0,0,0,0,0,12,3
+true:out_of_scope,0,0,1,3,0,2,9

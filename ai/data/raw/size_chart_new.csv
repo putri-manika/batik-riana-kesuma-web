@@ -1,0 +1,16 @@
+size_id,chart_ref,gender,size_type,size_label,catalog_size_key,size_order,chest_cm,waist_cm,hip_cm,shoulder_width_cm,sleeve_long_cm,sleeve_7_8_cm,sleeve_short_cm,armpit_cm,length_min_cm,length_max_cm,measurement_basis,needs_confirmation,notes
+W-XS,women_standard,Perempuan,standard,XS,XS,1,92,90,104,34,48,42,,16,63,63,pakaian_jadi,armpit_cm,Lingkar ketiak 16–26 cm diduga setengah lingkar; jangan dipakai sebelum dikonfirmasi UMKM.
+W-S,women_standard,Perempuan,standard,S,S,2,96,92,106,36,50,44,,18,65,65,pakaian_jadi,armpit_cm,
+W-M,women_standard,Perempuan,standard,M,M,3,100,94,108,38,52,46,,20,67,67,pakaian_jadi,armpit_cm,
+W-L,women_standard,Perempuan,standard,L,L,4,104,96,110,40,54,48,,22,69,69,pakaian_jadi,armpit_cm,
+W-XL,women_standard,Perempuan,standard,XL,XL,5,108,98,112,42,56,50,,24,71,71,pakaian_jadi,armpit_cm,
+W-3L,women_standard,Perempuan,standard,3L,3L,6,112,100,114,44,58,52,,26,73,73,pakaian_jadi,armpit_cm,
+W-ALL-ARMHOLE,women_all_size_armhole,Perempuan,all_size,All Size (Kerung Lengan),All Size,7,120,,,44,52,,,,70,77,pakaian_jadi,,Model All Size berlengan kerung (armhole).
+W-ALL-ARMSLEEVES,women_all_size_armsleeves,Perempuan,all_size,All Size (Tangan Langsung),All Size,8,130,,,,52,,,,70,77,pakaian_jadi,,Model All Size berlengan langsung (arm sleeves); panjang tangan 52 cm diukur dari bahu.
+M-S,men_standard,Laki-laki,standard,S,S,1,108,,,43,59,,25,,65,65,pakaian_jadi,shoulder_width_cm|sleeve_long_cm,Tabel asli memberi kode C untuk lebar bahu dan panjang tangan panjang sekaligus; konfirmasi ke UMKM.
+M-M,men_standard,Laki-laki,standard,M,M,2,112,,,45,60,,26,,70,70,pakaian_jadi,shoulder_width_cm|sleeve_long_cm,
+M-L,men_standard,Laki-laki,standard,L,L,3,116,,,47,61,,27,,72,72,pakaian_jadi,shoulder_width_cm|sleeve_long_cm,
+M-XL,men_standard,Laki-laki,standard,XL,XL,4,120,,,49,62,,28,,74,74,pakaian_jadi,shoulder_width_cm|sleeve_long_cm,
+M-3L,men_standard,Laki-laki,standard,3L,3L,5,124,,,51,63,,29,,76,76,pakaian_jadi,shoulder_width_cm|sleeve_long_cm,
+M-4L,men_standard,Laki-laki,standard,4L,4L,6,128,,,53,64,,30,,78,78,pakaian_jadi,shoulder_width_cm|sleeve_long_cm,
+M-5L,men_standard,Laki-laki,standard,5L,5L,7,130,,,55,65,,31,,80,80,pakaian_jadi,shoulder_width_cm|sleeve_long_cm|chest_cm,Lingkar dada 5L hanya naik 2 cm dari 4L (ukuran lain naik 4 cm); konfirmasi ke UMKM.

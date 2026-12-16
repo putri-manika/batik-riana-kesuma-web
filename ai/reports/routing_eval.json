@@ -1,0 +1,103 @@
+{
+  "routing": [
+    {
+      "threshold": 0.4,
+      "file": "intent_test.csv",
+      "n": 70,
+      "benar": 0.843,
+      "klarifikasi": 0.043,
+      "salah_alur": 0.114
+    },
+    {
+      "threshold": 0.4,
+      "file": "intent_test_newcat.csv",
+      "n": 35,
+      "benar": 0.886,
+      "klarifikasi": 0.029,
+      "salah_alur": 0.086
+    },
+    {
+      "threshold": 0.4,
+      "file": "gabungan",
+      "n": 105,
+      "benar": 0.857,
+      "klarifikasi": 0.038,
+      "salah_alur": 0.105
+    },
+    {
+      "threshold": 0.5,
+      "file": "intent_test.csv",
+      "n": 70,
+      "benar": 0.814,
+      "klarifikasi": 0.114,
+      "salah_alur": 0.071
+    },
+    {
+      "threshold": 0.5,
+      "file": "intent_test_newcat.csv",
+      "n": 35,
+      "benar": 0.857,
+      "klarifikasi": 0.086,
+      "salah_alur": 0.057
+    },
+    {
+      "threshold": 0.5,
+      "file": "gabungan",
+      "n": 105,
+      "benar": 0.829,
+      "klarifikasi": 0.105,
+      "salah_alur": 0.067
+    },
+    {
+      "threshold": 0.6,
+      "file": "intent_test.csv",
+      "n": 70,
+      "benar": 0.7,
+      "klarifikasi": 0.243,
+      "salah_alur": 0.057
+    },
+    {
+      "threshold": 0.6,
+      "file": "intent_test_newcat.csv",
+      "n": 35,
+      "benar": 0.8,
+      "klarifikasi": 0.143,
+      "salah_alur": 0.057
+    },
+    {
+      "threshold": 0.6,
+      "file": "gabungan",
+      "n": 105,
+      "benar": 0.733,
+      "klarifikasi": 0.21,
+      "salah_alur": 0.057
+    }
+  ],
+  "out_of_scope": {
+    "n": 27,
+    "ditolak_sopan": 19,
+    "klarifikasi": 4,
+    "dijawab": 3,
+    "tidak_dijawab_ke_admin": 1,
+    "per_sumber": {
+      "intent_test.csv": {
+        "dijawab": 1,
+        "ditolak_sopan": 7,
+        "klarifikasi": 2,
+        "tidak_dijawab_ke_admin": 0
+      },
+      "intent_test_newcat.csv": {
+        "dijawab": 2,
+        "ditolak_sopan": 1,
+        "klarifikasi": 2,
+        "tidak_dijawab_ke_admin": 0
+      },
+      "out_of_scope_questions.csv": {
+        "dijawab": 0,
+        "ditolak_sopan": 11,
+        "klarifikasi": 0,
+        "tidak_dijawab_ke_admin": 1
+      }
+    }
+  }
+}

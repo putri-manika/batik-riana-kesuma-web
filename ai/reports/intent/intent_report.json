@@ -1,0 +1,305 @@
+{
+  "A_word_tfidf_logreg": {
+    "best_params": {
+      "clf__alpha": 0.2,
+      "tfidf__min_df": 1
+    },
+    "cv_macro_f1": 0.833,
+    "cv_macro_f1_std": 0.0357,
+    "test_macro_f1": 0.8297,
+    "test_accuracy": 0.8286,
+    "test_by_file": {
+      "intent_test.csv": {
+        "n": 70,
+        "macro_f1": 0.846,
+        "accuracy": 0.8429
+      },
+      "intent_test_newcat.csv": {
+        "n": 35,
+        "macro_f1": 0.7861,
+        "accuracy": 0.8
+      }
+    },
+    "cv_macro_f1_default_params": 0.8229,
+    "grid": [
+      {
+        "params": "{\"clf__alpha\": 2.0, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.798,
+        "cv_std": 0.0288
+      },
+      {
+        "params": "{\"clf__alpha\": 2.0, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.7765,
+        "cv_std": 0.0372
+      },
+      {
+        "params": "{\"clf__alpha\": 1.0, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.8229,
+        "cv_std": 0.0362
+      },
+      {
+        "params": "{\"clf__alpha\": 1.0, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.788,
+        "cv_std": 0.041
+      },
+      {
+        "params": "{\"clf__alpha\": 0.5, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.8305,
+        "cv_std": 0.0432
+      },
+      {
+        "params": "{\"clf__alpha\": 0.5, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.7971,
+        "cv_std": 0.0432
+      },
+      {
+        "params": "{\"clf__alpha\": 0.2, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.833,
+        "cv_std": 0.0357
+      },
+      {
+        "params": "{\"clf__alpha\": 0.2, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.7928,
+        "cv_std": 0.0477
+      }
+    ],
+    "classes": [
+      "cek_stok_ukuran",
+      "detail_bahan_produk",
+      "faq_perawatan_kebijakan",
+      "out_of_scope",
+      "rekomendasi_produk",
+      "size_helper",
+      "tanya_harga"
+    ],
+    "oof_thresholds": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9025,
+        "accuracy_on_accepted": 0.8673,
+        "to_clarification": 79
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.7778,
+        "accuracy_on_accepted": 0.8937,
+        "to_clarification": 180
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.6321,
+        "accuracy_on_accepted": 0.9238,
+        "to_clarification": 298
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.5049,
+        "accuracy_on_accepted": 0.9487,
+        "to_clarification": 401
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.3617,
+        "accuracy_on_accepted": 0.9522,
+        "to_clarification": 517
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.221,
+        "accuracy_on_accepted": 0.9721,
+        "to_clarification": 631
+      }
+    ],
+    "test_thresholds": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9238,
+        "accuracy_on_accepted": 0.8454,
+        "to_clarification": 8
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.8381,
+        "accuracy_on_accepted": 0.8977,
+        "to_clarification": 17
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.6952,
+        "accuracy_on_accepted": 0.9041,
+        "to_clarification": 32
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.581,
+        "accuracy_on_accepted": 0.918,
+        "to_clarification": 44
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.3619,
+        "accuracy_on_accepted": 0.9474,
+        "to_clarification": 67
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.181,
+        "accuracy_on_accepted": 1.0,
+        "to_clarification": 86
+      }
+    ],
+    "fit_seconds": 21.2
+  },
+  "B_char_tfidf_linearsvc_calibrated": {
+    "best_params": {
+      "clf__estimator__C": 0.5,
+      "tfidf__min_df": 1
+    },
+    "cv_macro_f1": 0.8684,
+    "cv_macro_f1_std": 0.0232,
+    "test_macro_f1": 0.8558,
+    "test_accuracy": 0.8571,
+    "test_by_file": {
+      "intent_test.csv": {
+        "n": 70,
+        "macro_f1": 0.8451,
+        "accuracy": 0.8429
+      },
+      "intent_test_newcat.csv": {
+        "n": 35,
+        "macro_f1": 0.855,
+        "accuracy": 0.8857
+      }
+    },
+    "cv_macro_f1_default_params": 0.8681,
+    "grid": [
+      {
+        "params": "{\"clf__estimator__C\": 0.1, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.8355,
+        "cv_std": 0.024
+      },
+      {
+        "params": "{\"clf__estimator__C\": 0.1, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.8305,
+        "cv_std": 0.0241
+      },
+      {
+        "params": "{\"clf__estimator__C\": 0.5, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.8684,
+        "cv_std": 0.0232
+      },
+      {
+        "params": "{\"clf__estimator__C\": 0.5, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.8555,
+        "cv_std": 0.0208
+      },
+      {
+        "params": "{\"clf__estimator__C\": 1.0, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.8681,
+        "cv_std": 0.0223
+      },
+      {
+        "params": "{\"clf__estimator__C\": 1.0, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.8617,
+        "cv_std": 0.0212
+      },
+      {
+        "params": "{\"clf__estimator__C\": 2.0, \"tfidf__min_df\": 1}",
+        "cv_macro_f1": 0.868,
+        "cv_std": 0.0252
+      },
+      {
+        "params": "{\"clf__estimator__C\": 2.0, \"tfidf__min_df\": 2}",
+        "cv_macro_f1": 0.8616,
+        "cv_std": 0.0194
+      }
+    ],
+    "classes": [
+      "cek_stok_ukuran",
+      "detail_bahan_produk",
+      "faq_perawatan_kebijakan",
+      "out_of_scope",
+      "rekomendasi_produk",
+      "size_helper",
+      "tanya_harga"
+    ],
+    "oof_thresholds": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9963,
+        "accuracy_on_accepted": 0.8699,
+        "to_clarification": 3
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.963,
+        "accuracy_on_accepted": 0.8808,
+        "to_clarification": 30
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.884,
+        "accuracy_on_accepted": 0.9064,
+        "to_clarification": 94
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.7568,
+        "accuracy_on_accepted": 0.9282,
+        "to_clarification": 197
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.6173,
+        "accuracy_on_accepted": 0.954,
+        "to_clarification": 310
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.4333,
+        "accuracy_on_accepted": 0.9601,
+        "to_clarification": 459
+      }
+    ],
+    "test_thresholds": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accuracy_on_accepted": 0.8571,
+        "to_clarification": 0
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.9619,
+        "accuracy_on_accepted": 0.8812,
+        "to_clarification": 4
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.8857,
+        "accuracy_on_accepted": 0.9247,
+        "to_clarification": 12
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.781,
+        "accuracy_on_accepted": 0.9268,
+        "to_clarification": 23
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.6476,
+        "accuracy_on_accepted": 0.9853,
+        "to_clarification": 37
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.5429,
+        "accuracy_on_accepted": 0.9825,
+        "to_clarification": 48
+      }
+    ],
+    "fit_seconds": 6.27
+  },
+  "selected": "B_char_tfidf_linearsvc_calibrated"
+}
