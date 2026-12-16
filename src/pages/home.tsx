@@ -144,7 +144,7 @@ export function HomePage() {
   const {t, locale} = useLocale();
   usePageSeo(buildHomeSeo(locale, SITE_URL));
   const labels = useLabels();
-  const {products, status} = useCatalog();
+  const {products} = useCatalog();
   const inStock = products.filter(p => totalStock(p) > 0);
   const formal = inStock.filter(p => p.occasions.includes('formal')).slice(0, 8);
   const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 8);
@@ -182,7 +182,7 @@ export function HomePage() {
       </ul>
     </section>
 
-    <ProductRail id="formal" title={t('home.formal')} products={formal} href="/katalog?acara=formal" loading={status === 'loading'}/>
+    <ProductRail id="formal" title={t('home.formal')} products={formal} href="/katalog?acara=formal"/>
 
     <section data-theme="dark">
       <ParangFrieze/>
@@ -200,7 +200,7 @@ export function HomePage() {
       </div>
     </section>
 
-    <ProductRail id="kasual" title={t('home.casual')} products={casual} href="/katalog?acara=kasual" loading={status === 'loading'}/>
+    <ProductRail id="kasual" title={t('home.casual')} products={casual} href="/katalog?acara=kasual"/>
 
     <section className="bg-shell">
       <div className={`${fullBleed} grid items-center gap-8 py-12 md:grid-cols-12 md:gap-12 md:py-16`}>

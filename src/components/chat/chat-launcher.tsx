@@ -3,7 +3,6 @@ import {useLocation, useMatch} from 'react-router';
 import {Close, Icon, Pending, Retry, Sparkle, WhatsApp} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
-import {Skeleton, SkeletonText} from '@/components/glaze/ui/skeleton';
 import {toast} from '@/components/glaze/ui/toast';
 import {Tooltip, TooltipContent, TooltipProvider, TooltipTrigger} from '@/components/glaze/ui/tooltip';
 import {useCart} from '@/lib/cart';
@@ -146,7 +145,7 @@ export function ChatLauncher() {
 
   const scrollCompact = scrollState.path === pathname ? scrollState.compact : false;
   const heroSearchVisible = pathname === '/' && (heroSearch.path === pathname ? heroSearch.shown : true);
-  const compact = !pending && (pathname === '/checkout' || heroSearchVisible || scrollCompact);
+  const compact = !pending && (pathname === '/checkout' || heroSearchVisible || (isDesktop && scrollCompact));
   const invertSurface = overDark && theme !== 'dark';
   const isPrimary = isDesktop || count === 0;
   const label = isDesktop
@@ -168,8 +167,9 @@ export function ChatLauncher() {
         render={<a href={whatsappUrl(resolvedProduct ? t('chat.waProduct', {name: resolvedProduct.name}) : t('social.waGreeting'))} target="_blank" rel="noreferrer"/>}
         nativeButton={false}
         variant="secondary"
-        size={isDesktop ? 'icon' : 'icon-lg'}
+        size="icon"
         aria-label={t('social.whatsappAria')}
+        className="hidden md:inline-flex"
       >
         <Icon icon={WhatsApp} size={16}/>
       </Button>
@@ -259,7 +259,7 @@ export function ChatLauncher() {
         </SheetHeader>
       </TooltipProvider>
       <SheetBody className="flex flex-col overflow-hidden border-t-0 p-0">
-        {hasOpened && <Suspense fallback={<div className="flex flex-col gap-3 p-4"><Skeleton className="h-4 w-48"/><SkeletonText lines={3}/></div>}>
+        {hasOpened && <Suspense fallback={<div className="flex-1"/>}>
           <ChatPanel key={sessionKey} productId={productId} onNavigate={() => setOpen(false)}/>
         </Suspense>}
       </SheetBody>

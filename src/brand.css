@@ -217,6 +217,9 @@ body { margin: 0; }
   bottom: var(--floating-bottom);
   transition: visibility 400ms cubic-bezier(0.2, 0.8, 0, 1), translate 400ms cubic-bezier(0.2, 0.8, 0, 1);
 }
+.floating-control [data-variant='secondary'] {
+  --flat-ring: var(--line-control);
+}
 .floating-control[data-hidden] {
   visibility: hidden;
   pointer-events: none;
@@ -299,6 +302,15 @@ body { margin: 0; }
 .floating-chat[data-compact] .floating-chat-pill {
   gap: 0;
   padding-inline: calc((var(--control-lg) - var(--icon-lg)) / 2);
+}
+@media (max-width: 767px) {
+  .floating-chat-pill svg {
+    width: 20px;
+    height: 20px;
+  }
+  .floating-chat[data-compact] .floating-chat-pill {
+    padding-inline: calc((var(--control-lg) - 20px) / 2);
+  }
 }
 @media (min-width: 768px) {
   .floating-chat[data-compact] .floating-chat-pill {
