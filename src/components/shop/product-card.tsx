@@ -45,6 +45,6 @@ export function ProductCard({product, priority}: {product: Product; priority?: b
 
 export function ProductGrid({products, label, priority}: {products: Product[]; label: string; priority?: boolean}) {
   return <ul aria-label={label} className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9 lg:grid-cols-4">
-    {products.map((p, i) => <li key={p.id} className={cn('flex', i > 7 && 'product-cell-offscreen')}><ProductCard product={p} priority={priority && i < 2}/></li>)}
+    {products.map((p, i) => <li key={p.id} className={cn('flex', i >= (priority ? 4 : 0) && 'product-cell-offscreen')}><ProductCard product={p} priority={priority && i < 2}/></li>)}
   </ul>;
 }

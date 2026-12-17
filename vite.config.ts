@@ -90,9 +90,9 @@ async function shrinkImages(outDir: string) {
 
 function loadAssetsAfterContent(html: string): string {
   const scripts: string[] = [];
-  let stylesheet = '';
-  const stripped = html.replace(/<link rel="stylesheet" crossorigin href="([^"]+)" media="print"[^>]*>/, (_, url: string) => {
-    stylesheet = url;
+  const stylesheets: string[] = [];
+  const stripped = html.replace(/<link rel="stylesheet"(?: crossorigin)? href="([^"]+)" media="print"[^>]*>/g, (_, url: string) => {
+    stylesheets.push(url);
     return '';
   }).replace(/\s*<(?:script type="module"|link rel="modulepreload") crossorigin (?:src|href)="([^"]+)">(?:<\/script>)?/g, (_, url: string) => {
     scripts.push(url);
@@ -107,14 +107,14 @@ function loadAssetsAfterContent(html: string): string {
           if (started) return;
           started = true;
           early.forEach(type => removeEventListener(type, start));
-          add('stylesheet', '${stylesheet}');
+          ${JSON.stringify(stylesheets)}.forEach(href => add('stylesheet', href));
           const [entry, ...chunks] = ${JSON.stringify(scripts)};
           chunks.forEach(href => add('modulepreload', href));
           import(entry);
         };
         if ('client' in document.documentElement.dataset) return start();
         early.forEach(type => addEventListener(type, start, {passive: true}));
-        addEventListener('load', () => setTimeout(start));
+        addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(start))));
       })();
     </script>
   </body>`);
