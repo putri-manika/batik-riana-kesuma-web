@@ -124,6 +124,10 @@ export type ChatReply = {
   handoff?: Handoff;
 };
 
+export function wakeAssistant() {
+  api.get('/health').catch(() => {});
+}
+
 export async function askAssistant(message: string, opts: {productId?: string; slots: Record<string, unknown>; products: Product[]; lang: Locale; signal?: AbortSignal}): Promise<ChatReply> {
   try {
     const res = await api.post<ChatReply>('/chat', {message, lang: opts.lang, slots: opts.slots, ...(opts.productId ? {productId: opts.productId} : {})}, {signal: opts.signal});    return res.data;

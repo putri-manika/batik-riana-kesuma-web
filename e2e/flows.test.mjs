@@ -323,7 +323,6 @@ describe('chat at 390px', () => {
     });
     await ask(page, box, 'ongkir brp');
     await log.getByText('Mencari di katalog').waitFor();
-    await log.getByText('Asisten AI sedang lambat, tunggu sebentar').waitFor();
     await log.getByText('Asisten AI terlalu lama menjawab, jadi ini jawaban dari katalog.').waitFor();
     await log.getByRole('button', {name: 'Tanya lagi'}).click();
     await log.getByText('Ongkir gratis mulai Rp 1.000.000, kak.').waitFor();

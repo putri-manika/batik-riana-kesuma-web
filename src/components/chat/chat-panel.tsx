@@ -15,7 +15,7 @@ import {addedToast} from '@/components/shop/added-toast';
 import {Price} from '@/components/shop/price';
 import {ProductThumb} from '@/components/shop/product-image';
 import {inStockSizes, type Product, type Size} from '@/data/products';
-import type {ChatReply} from '@/lib/api';
+import {wakeAssistant, type ChatReply} from '@/lib/api';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
 import {askAgain, CHAT_MAX, retry, sendMessage, stopRequest, useChatSession} from '@/lib/chat-session';
@@ -225,7 +225,7 @@ function ChatInner({product, sessionKey, onNavigate}: {product?: Product; sessio
   const {scrollToEnd} = useConversation();
   const greeting = greetingFor(t, product);
   const agent = t('chat.agent');
-  const {messages, pending, slow, startedAt} = useChatSession(sessionKey);
+  const {messages, pending, startedAt} = useChatSession(sessionKey);
   const ctx = {productId: product?.id, products, lang: locale};
   const input = useRef<PromptInputHandle>(null);
   const [initialIds] = useState(() => new Set(messages.map(m => m.id)));
@@ -252,7 +252,7 @@ function ChatInner({product, sessionKey, onNavigate}: {product?: Product; sessio
     });
     else rows.push({type: 'error', id: m.id, kind: m.kind, message: locale === 'id' ? m.message : undefined});
   }
-  if (pending) rows.push({type: 'thinking', id: 'thinking', author: agent, label: slow ? t('chat.thinkingSlow') : t('chat.thinking')});
+  if (pending) rows.push({type: 'thinking', id: 'thinking', author: agent, label: t('chat.thinking')});
   else if (last?.role === 'user') rows.push({type: 'error', id: 'unanswered', kind: 'server'});
 
   const submit = (text: string) => {
@@ -353,6 +353,7 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
   const sessionKey = `${product?.id ?? 'umum'}-${locale}`;
   const {messages, pending} = useChatSession(sessionKey);
   const last = messages.at(-1);
+  useEffect(wakeAssistant, []);
   const status: ConversationStatus = pending ? 'streaming' : last?.role === 'error' ? 'error' : 'idle';
 
   return <ConversationProvider status={status}>

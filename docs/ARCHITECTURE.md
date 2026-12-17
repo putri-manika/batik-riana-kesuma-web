@@ -27,7 +27,7 @@
 - "Lengkapi gaya Anda" pairs categories with a fixed map (`src/lib/commerce.ts`) and ranks by shared occasion and colour.
 - The chat sheet sends the open product's id when the shopper is on a product page.
 - The chat keeps each conversation, with the dialog `slots`, in sessionStorage per product and language (`src/lib/chat-session.ts`), so closing the sheet or reloading the page keeps it until the tab closes. The unsent text is kept as a draft in localStorage. A question cut off by a reload shows "belum dijawab" with Coba lagi.
-- Messages sent while an answer is loading cancel that request and go out again together as one question, so the shopper gets one answer, never two and never out of order. After 4 s the chat says the AI is slow; when the API answers from templates because the AI timed out, or the browser answers offline, the answer has a "Tanya lagi" button.
+- Messages sent while an answer is loading cancel that request and go out again together as one question, so the shopper gets one answer, never two and never out of order. Opening the chat calls `/health`, which wakes the AI service when Railway has put it to sleep. When the API answers from templates because the AI timed out, or the browser answers offline, the answer has a "Tanya lagi" button.
 
 ## API
 

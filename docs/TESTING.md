@@ -105,7 +105,7 @@ The AI service is stubbed in the browser where a case needs it (slow, failing, t
 | Shift+Enter, then Enter | One question with a line break | Pass |
 | Double click on Kirim | One request | Pass |
 | Two quick messages while the first is loading | First request cancelled, both asked together, one answer after both bubbles | Pass |
-| Answer slower than 4 s, then the API falls back on timeout | "Asisten AI sedang lambat", then the template note and Tanya lagi; asking again replaces the answer | Pass |
+| Slow answer, then the API falls back on timeout | "Mencari di katalog" with the seconds counting, then the template note and Tanya lagi; asking again replaces the answer | Pass |
 | API answers 500, then 429 | Error with Coba lagi, the question stays; quick replies and the product card's add button still work after an error | Pass |
 | Network down for the chat | Offline answer with Tanya lagi; asking again reaches the server | Pass |
 | Unsent text, then reload | The text is still in the box | Pass |

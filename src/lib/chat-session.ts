@@ -5,7 +5,6 @@ import type {Locale} from '@/lib/i18n/locale';
 import type {Product} from '@shared/catalog';
 
 export const CHAT_MAX = 500;
-const SLOW_MS = 4_000;
 const KEEP = 40;
 
 export type ChatMessage =
@@ -13,13 +12,13 @@ export type ChatMessage =
   | {id: string; role: 'assistant'; reply: ChatReply}
   | {id: string; role: 'error'; kind: ErrorKind; message?: string};
 
-export type ChatState = {messages: ChatMessage[]; slots: Record<string, unknown>; pending: boolean; slow: boolean; startedAt: number | null};
+export type ChatState = {messages: ChatMessage[]; slots: Record<string, unknown>; pending: boolean; startedAt: number | null};
 
 export type ChatSnapshot = {messages: ChatMessage[]; slots: Record<string, unknown>};
 
 export type AskContext = {productId?: string; products: Product[]; lang: Locale};
 
-type Session = {state: ChatState; run: number; controller?: AbortController; timer?: ReturnType<typeof setTimeout>; listeners: Set<() => void>};
+type Session = {state: ChatState; run: number; controller?: AbortController; listeners: Set<() => void>};
 
 const sessions = new Map<string, Session>();
 const storageKey = (key: string) => `brk-chat:${key}`;
@@ -31,7 +30,7 @@ function session(key: string) {
   if (s) return s;
   let saved: Partial<ChatState> = {};
   try { saved = JSON.parse(sessionStorage.getItem(storageKey(key)) ?? '{}') as Partial<ChatState>; } catch {}
-  s = {state: {messages: Array.isArray(saved.messages) ? saved.messages : [], slots: saved.slots ?? {}, pending: false, slow: false, startedAt: null}, run: 0, listeners: new Set()};
+  s = {state: {messages: Array.isArray(saved.messages) ? saved.messages : [], slots: saved.slots ?? {}, pending: false, startedAt: null}, run: 0, listeners: new Set()};
   sessions.set(key, s);
   return s;
 }
@@ -63,18 +62,15 @@ async function ask(key: string, ctx: AskContext) {
   const s = session(key);
   if (!unanswered(s.state.messages).length) return;
   s.controller?.abort();
-  clearTimeout(s.timer);
   const run = ++s.run;
   const controller = new AbortController();
   s.controller = controller;
-  set(key, {messages: s.state.messages.filter(m => m.role !== 'error'), pending: true, slow: false, startedAt: Date.now()});
+  set(key, {messages: s.state.messages.filter(m => m.role !== 'error'), pending: true, startedAt: Date.now()});
   const question = questionFrom(unanswered(s.state.messages));
-  s.timer = setTimeout(() => { if (s.run === run) set(key, {slow: true}); }, SLOW_MS);
   const finish = (patch: Partial<ChatState>) => {
     if (s.run !== run) return;
-    clearTimeout(s.timer);
     s.controller = undefined;
-    set(key, {...patch, pending: false, slow: false, startedAt: null});
+    set(key, {...patch, pending: false, startedAt: null});
   };
   try {
     const reply = await askAssistant(question, {...ctx, slots: s.state.slots, signal: controller.signal});
@@ -111,9 +107,7 @@ export function stopRequest(key: string) {
   s.run += 1;
   s.controller?.abort();
   s.controller = undefined;
-  clearTimeout(s.timer);
-  s.timer = undefined;
-  set(key, {pending: false, slow: false, startedAt: null});
+  set(key, {pending: false, startedAt: null});
 }
 
 export function clearChat(key: string): ChatSnapshot {
@@ -122,9 +116,7 @@ export function clearChat(key: string): ChatSnapshot {
   s.run += 1;
   s.controller?.abort();
   s.controller = undefined;
-  clearTimeout(s.timer);
-  s.timer = undefined;
-  set(key, {messages: [], slots: {}, pending: false, slow: false, startedAt: null});
+  set(key, {messages: [], slots: {}, pending: false, startedAt: null});
   try { sessionStorage.removeItem(storageKey(key)); } catch {}
   return snapshot;
 }
@@ -134,9 +126,7 @@ export function restoreChat(key: string, snapshot: ChatSnapshot) {
   s.run += 1;
   s.controller?.abort();
   s.controller = undefined;
-  clearTimeout(s.timer);
-  s.timer = undefined;
-  set(key, {messages: snapshot.messages, slots: snapshot.slots, pending: false, slow: false, startedAt: null});
+  set(key, {messages: snapshot.messages, slots: snapshot.slots, pending: false, startedAt: null});
 }
 
 export function useChatSession(key: string) {
