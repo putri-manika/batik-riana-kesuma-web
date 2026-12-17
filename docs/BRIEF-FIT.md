@@ -98,8 +98,6 @@ Jumlah dari `shared/data/catalog.json` (78 produk).
 
 ## Project Brief
 
-Ringkasan ini menjadi dasar Project Brief yang dikumpulkan 20 Desember 2026.
-
 ### Masalah
 
 Batik Riana Kesuma sudah punya website dengan katalog dan belanja dasar, tetapi alur dari memilih produk sampai checkout belum nyaman di ponsel, dan informasi produk (harga, ukuran, bahan, perawatan) belum cukup jelas untuk memutuskan beli. Pertanyaan dasar dijawab manual lewat WhatsApp dan Instagram. Dari transkrip otomatis clinic, sekitar 85 sampai 90% pendapatan datang dari toko offline; angka ini perlu dikonfirmasi ke UMKM.
@@ -134,4 +132,4 @@ Daftar lengkap ada di bagian "Team assumptions" di [ARCHITECTURE.md](ARCHITECTUR
 | Routing pipeline (105 kalimat uji, ambang 0,5) | 82,9% ke alur yang benar, 10,5% diminta klarifikasi, 6,7% salah alur | [ai/README.md](../ai/README.md) bagian 6.2 |
 | Retrieval FAQ (105 kueri) | Hit@1 0,638, Hit@3 0,838 | [ai/README.md](../ai/README.md) bagian 6.4 |
 | Tes layanan AI | 372 lulus, 4 xfail (batas pencarian FAQ yang terdokumentasi) | [ai/reports/test_results.txt](../ai/reports/test_results.txt) |
-| Tes web, API, dan browser | Lihat bagian "Hasil terakhir" | [TESTING.md](TESTING.md) |
+| Tes web, API, dan browser | 97, 50, dan 39 lulus | [TESTING.md](TESTING.md) |

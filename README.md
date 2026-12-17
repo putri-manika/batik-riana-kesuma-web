@@ -48,7 +48,7 @@ npm run e2e         # browser tests at phone and desktop width (needs both serve
 npm run build
 ```
 
-Results from the last run are in [docs/TESTING.md](docs/TESTING.md).
+Screenshots of the last run and how to repeat it: [docs/TESTING.md](docs/TESTING.md).
 
 ## Screens
 
@@ -73,7 +73,7 @@ Results from the last run are in [docs/TESTING.md](docs/TESTING.md).
 - [docs/SERAH-TERIMA.md](docs/SERAH-TERIMA.md): handover, access, data sources and permissions (Indonesian)
 - [docs/API.md](docs/API.md): endpoints, request and answer shapes, errors
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the parts fit, database schema, AI integration, design choices, limits
-- [docs/TESTING.md](docs/TESTING.md): what we test and the recorded results
+- [docs/TESTING.md](docs/TESTING.md): test screenshots, how to repeat them, and what the tests cover
 - [docs/PANDUAN.md](docs/PANDUAN.md): user guide in Indonesian
 - [docs/DEPLOY.md](docs/DEPLOY.md): putting the site and API online
 

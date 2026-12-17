@@ -1,6 +1,6 @@
 # Usulan key visual (KV)
 
-Usulan tampilan website Batik Riana Kesuma. Semua nilai di bawah diambil dari kode yang berjalan (`src/brand.css` dan token Glaze di `src/components/glaze/tokens.css`), jadi dokumen ini dan website selalu sama.
+Usulan tampilan website Batik Riana Kesuma. Nilai di bawah diambil dari `src/brand.css` dan `src/components/glaze/tokens.css`.
 
 Desain layar dibuat dulu di Figma: [Batik Riana Kesuma - Asah Capstone](https://www.figma.com/design/tVhUhysNuLk4298juTd2YQ/Batik-Riana-Kesuma---Asah-Capstone). File itu belum memuat frame KV tersendiri dan frame ukuran ponsel; tim perlu menambahkannya dari dokumen ini.
 
@@ -98,8 +98,6 @@ Teks terkecil di website adalah 14 px. Untuk persona usia 35 sampai 70 tahun, te
 - **Ikon kategori** (`public/images/categories/`): potongan busana tanpa latar di atas lingkaran, seperti etalase.
 - Arah untuk foto baru: perempuan dewasa memakai busana formal Batik Riana Kesuma di suasana acara atau showroom, cahaya alami, latar polos hangat. Tidak memakai foto stok atau gambar buatan AI.
 - Semua foto adalah milik UMKM dan izinnya masih menunggu (lihat [SERAH-TERIMA.md](SERAH-TERIMA.md), bagian "Aset dan izin").
-
-Foto di samping judul beranda pernah dicoba dan dilepas lagi oleh tim. Keputusan menampilkan foto di bagian paling atas masih terbuka.
 
 ## Tata letak
 

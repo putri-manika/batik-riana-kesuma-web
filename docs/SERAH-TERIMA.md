@@ -1,6 +1,6 @@
 # Rencana serah terima
 
-Dokumen ini untuk tim capstone dan UMKM Batik Riana Kesuma. Isinya: aset apa saja yang ada, siapa yang memegangnya sekarang, apa yang diserahkan, siapa boleh mengakses dan mengubah, dan apa yang terjadi setelah capstone selesai. Bagian yang ditandai **usulan** perlu disepakati dengan UMKM saat demo.
+Untuk tim capstone dan UMKM Batik Riana Kesuma. Bagian yang ditandai **usulan** perlu disepakati dengan UMKM saat demo.
 
 ## Aset
 
