@@ -2,7 +2,7 @@
 
 Live at https://batik-riana-kesuma.netlify.app (Yafik's Netlify team and Neon project `batik-riana-kesuma`).
 
-Netlify serves `dist/` with single-page routing and runs the Express API as one function (`server/functions/api.ts`). `netlify.toml` sends `/api/*` to that function, so the web app calls `/api/v1` on its own address and needs no `VITE_API_URL` or CORS setting.
+Netlify serves the prerendered pages in `dist/`, answers unknown addresses with a 404 page, and runs the Express API as one function (`server/functions/api.ts`). `netlify.toml` sends `/api/*` to that function, so the web app calls `/api/v1` on its own address and needs no `VITE_API_URL` or CORS setting.
 
 ## Database (Neon)
 

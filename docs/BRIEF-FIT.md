@@ -94,7 +94,6 @@ Jumlah dari `shared/data/catalog.json` (78 produk).
 | Bahan untuk 31 produk dan perawatan per jenis bahan | Sumber publik tidak menyebutnya; perlu data dari UMKM |
 | Pembayaran, ongkir kurir, dan stok sungguhan | Di luar batas brief (checkout simulasi, tanpa integrasi sistem internal) |
 | Uji dengan pengguna usia 35 sampai 70 tahun | Belum dijalankan |
-| Waktu muat di ponsel lambat | Skor performa Lighthouse 73 sampai 82 karena halaman dirender di browser; hasilnya di [TESTING.md](TESTING.md) |
 | Frame KV dan frame ponsel di Figma | Belum dibuat |
 
 ## Project Brief

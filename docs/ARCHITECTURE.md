@@ -17,6 +17,9 @@
 
 ## Web app
 
+- `npm run build` renders every public page to HTML, including all 78 products (`vite.config.ts`, `src/entry-server.tsx`). React then hydrates that HTML. A visit whose cart, favourites, language or filters differ from the saved HTML renders in the browser instead (inline script in `index.html`). `/pos` always renders in the browser.
+- Prerendered pages inline their critical CSS and load the scripts, the full stylesheet and the display font after the first photos, or at the first touch or key press. The build also compresses the photos and adds a 400 px version of each product photo.
+- A component that reads localStorage or the window size must give the same first render as the server, with `useHydrated` (`src/lib/use-hydrated.ts`) or a server snapshot.
 - `CatalogProvider` (`src/lib/catalog.tsx`) loads `GET /api/v1/products` once and gives pages the live list and stock. Until it answers, and if it fails, pages use the dataset bundled in `shared/catalog.ts`.
 - The cart lives in localStorage and checks quantities against the stock it knows. The server checks again at checkout.
 - The catalog page filters in the browser with Glaze's `useFilteredRows`, so each filter shows how many products it would leave. It uses the same match and sort as the API.
@@ -74,7 +77,7 @@ Each reply says where it came from, and the chat shows a short note under templa
 - The "Hubungi admin" buttons open WhatsApp to `VITE_ADMIN_WA`. Without it they use the fake placeholder `6280000000000`, which belongs to no one, so a test chat never reaches a real person.
 - The chat rate limit lives in memory, so it resets on restart and is per server instance. Order lookup and points have no rate limit; anyone who knows a phone number can see its points total, not its orders.
 - The ID/EN button translates the interface. Product data, template answers and server messages stay in Indonesian.
-- Pages render in the browser, so the first view on a slow phone takes about 4 seconds in Lighthouse ([TESTING.md](TESTING.md)).
+- Prerendered pages show the prices and stock from the dataset at build time, until the live list arrives.
 
 ## Team assumptions
 

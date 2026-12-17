@@ -19,23 +19,27 @@ Run on a local build. The API used the in-memory store for the browser suite and
 | Shared logic and ID/EN messages | 97 | 0 | 0 |
 | API, memory and Postgres stores | 50 | 0 | 0 |
 | AI service (`ai/`, pytest) | 372, plus 4 expected failures (FAQ search limits) | 0 | 0 |
-| Browser, shop and cashier | 37 | 0 | 0 |
+| Browser, shop and cashier (dev server, and again on the prerendered build) | 39 | 0 | 0 |
 | Type check, oxlint, Glaze lint, build | pass | | |
 
 The 70-question chatbot evaluation gave accuracy 1.0, hallucination 0.0 and correct refusals 1.0 on the template path, without Gemini. The same questions were used to fix failures, so expect lower numbers on new ones ([report](../ai/reports/chatbot_eval.md)).
 
-### Lighthouse 12, mobile with slow 4G simulation, local preview build
+### Lighthouse 12, mobile with slow 4G simulation, deployed site
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-|-|-|-|-|-|-|-|
-| `/` | 79 | 100 | 100 | 100 | 4.1 s | 0.004 |
-| `/katalog` | 73 | 98 | 100 | 100 | 5.3 s | 0 |
-| `/produk/BRK-021` | 73 | 100 | 100 | 100 | 5.4 s | 0 |
-| `/checkout` (empty cart) | 79 | 98 | 100 | 69 | 4.1 s | 0 |
-| `/pesanan` | 79 | 100 | 100 | 69 | 4.2 s | 0 |
-| `/favorit` (empty) | 82 | 98 | 100 | 69 | 3.8 s | 0 |
+Performance is the median, with the lowest and highest run beside it. LCP is from the last run.
 
-Layout shift on the catalog and product pages was 0.53 before the main area got a minimum height. SEO is 69 on the last three because they are `noindex` on purpose. Performance stays under 90 because pages render in the browser after the JavaScript loads; fixing that needs server rendering.
+| Page | Runs | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|-|-|-|-|-|-|-|-|
+| `/` | 8 | 99.5 (87 to 100) | 100 | 100 | 100 | 1.1 s | 0.003 |
+| `/katalog` | 5 | 100 (98 to 100) | 100 | 100 | 100 | 1.3 s | 0.001 |
+| `/produk/BRK-021` | 5 | 100 (98 to 100) | 100 | 100 | 100 | 1.3 s | 0.001 |
+| `/checkout` (empty cart) | 3 | 100 | 100 | 100 | 69 | 1.2 s | 0 |
+| `/pesanan` | 3 | 100 (99 to 100) | 100 | 100 | 69 | 1.3 s | 0.001 |
+| `/favorit` (empty) | 3 | 100 | 100 | 100 | 69 | 1.0 s | 0 |
+| `/tentang` | 3 | 99 (99 to 100) | 100 | 100 | 100 | 1.6 s | 0.001 |
+| `/panduan` | 3 | 99 (98 to 99) | 100 | 100 | 100 | 1.3 s | 0.006 |
+
+SEO is 69 on three pages because they are `noindex` on purpose. The lowest runs came right after a deploy, when Netlify's edge cache was empty, or while the test computer was busy. Before the pages were prerendered, performance was 73 to 82 on a local build.
 
 ## Results, 16 December 2026
 
@@ -165,6 +169,5 @@ Product questions (price, stock, care), sold-out product gives pre-order terms a
 
 - The browser suite against the AI team's real service; the service is covered by its own pytest suite, and live answers on the deployed site were checked by hand after each deploy.
 - With shoppers aged 35 to 70, and on real phones; the browser tests use a 390 px window.
-- The deployed site with the changes of 17 December 2026, until the next deploy.
 - Orders on the deployed site (checked there: health, catalog, filters, chat and saving chat to Neon; orders are covered by the API tests only).
 - English copy has not been reviewed by a native speaker.
