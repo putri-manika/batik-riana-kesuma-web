@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type CSSProperties, type TouchEvent} from 'react';
 import {Link} from 'react-router';
-import {ArrowRight, ChevronLeft, ChevronRight, Handmade, Icon, Package, Pause, Play, Store, Truck} from '@/components/glaze/icon';
+import {ArrowRight, ChevronLeft, ChevronRight, Handmade, Icon, Package, Store, Truck} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {ProductRail} from '@/components/shop/product-rail';
 import {KawungHeroWeave, ParangFrieze} from '@/components/site/parang-frieze';
@@ -49,19 +49,10 @@ function CampaignCarousel({slides, alt}: {slides: readonly string[]; alt: string
   const maxIndex = Math.max(0, slides.length - 2);
   const totalPositions = maxIndex + 1;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const prev = () => setIndex(i => (i <= 0 ? maxIndex : i - 1));
   const next = () => setIndex(i => (i >= maxIndex ? 0 : i + 1));
-
-  useEffect(() => {
-    if (paused || hovered || maxIndex === 0) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => setIndex(i => (i >= maxIndex ? 0 : i + 1)), 4000);
-    return () => window.clearInterval(id);
-  }, [paused, hovered, maxIndex]);
 
   const onTouchStart = (e: TouchEvent) => { touchStartX.current = e.touches[0]?.clientX ?? null; };
   const onTouchEnd = (e: TouchEvent) => {
@@ -78,10 +69,6 @@ function CampaignCarousel({slides, alt}: {slides: readonly string[]; alt: string
     role="region"
     aria-roledescription="carousel"
     aria-label={t('home.carouselAria')}
-    onMouseEnter={() => setHovered(true)}
-    onMouseLeave={() => setHovered(false)}
-    onFocus={() => setHovered(true)}
-    onBlur={() => setHovered(false)}
     className="flex flex-col gap-3"
   >
     <div className="overflow-hidden rounded-panel" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
@@ -105,14 +92,6 @@ function CampaignCarousel({slides, alt}: {slides: readonly string[]; alt: string
         {String(index + 1).padStart(2, '0')} / {String(totalPositions).padStart(2, '0')}
       </span>
       <div className="flex items-center gap-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setPaused(p => !p)}
-          aria-label={paused ? t('home.carouselPlay') : t('home.carouselPause')}
-        >
-          <Icon icon={paused ? Play : Pause} size={14}/>
-        </Button>
         <Button variant="ghost" size="icon" onClick={prev} aria-label={t('home.carouselPrev')}>
           <Icon icon={ChevronLeft} size={16}/>
         </Button>

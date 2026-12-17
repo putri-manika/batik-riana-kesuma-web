@@ -101,6 +101,23 @@ for (const width of [390, 1280]) {
       await page.close();
     });
 
+    it('returns to the top when a link points to the catalog that is already open', async () => {
+      const {page, errors} = await open(width, '/katalog');
+      const toFooter = async () => {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await page.waitForFunction(() => window.scrollY > 1000);
+      };
+      const link = page.locator('footer').getByRole('link', {name: 'Stok tersedia'});
+      for (let i = 0; i < 2; i++) {
+        await toFooter();
+        await link.click();
+        await page.waitForURL(/stok=1/);
+        await page.waitForFunction(() => window.scrollY === 0);
+      }
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+
     it('hides size check on one-size items and shows the product photo', async () => {
       const {page, errors} = await open(width, '/produk/BRK-015');
       assert.equal(await page.getByRole('button', {name: 'Cek ukuran saya'}).count(), 0);

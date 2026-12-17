@@ -34,18 +34,21 @@ export function ViewTransitionRouter({children}: {children: ReactNode}) {
     action: history.action,
     location: history.location,
   }));
-  const currentPathRef = useRef(history.location.pathname);
+  const currentRef = useRef(history.location);
 
   useLayoutEffect(() => {
     let activeTransition: ViewTransition | null = null;
 
     return history.listen(next => {
-      const prevPath = currentPathRef.current;
+      const prev = currentRef.current;
+      const prevPath = prev.pathname;
       const nextPath = next.location.pathname;
-      currentPathRef.current = nextPath;
+      currentRef.current = next.location;
 
       if (prevPath === nextPath) {
         setState(next);
+        const sameUrlClick = next.action === 'REPLACE' && prev.search === next.location.search;
+        if (next.action === 'PUSH' || sameUrlClick) window.scrollTo(0, 0);
         return;
       }
 
