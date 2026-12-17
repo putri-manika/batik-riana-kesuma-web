@@ -84,11 +84,11 @@ export function CartPage() {
     setTimeout(finish, 400);
   };
 
-  if (!rows.length) return <div className="cart-screen mx-auto max-w-xl px-4 py-16">
+  if (!rows.length) return <div className="mx-auto max-w-xl px-4 py-16">
     <h1 className="sr-only">{t('nav.cart')}</h1>
     <Empty>
       <EmptyHeader>
-        <EmptyTitle>{t('cart.emptyTitle')}</EmptyTitle>
+        <EmptyTitle role="heading" aria-level={2}>{t('cart.emptyTitle')}</EmptyTitle>
         <EmptyDescription>{t('cart.emptyText')}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent><Button render={<a {...link('/katalog', {viewTransition: true})}/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button></EmptyContent>

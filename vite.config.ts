@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import Beasties from 'beasties';
+import sharp from 'sharp';
 import {build, defineConfig, type Plugin} from 'vite';
 import {formatRupiah} from './shared/format.ts';
 import {
@@ -69,20 +70,46 @@ async function buildRenderer(): Promise<(path: string) => Promise<string>> {
   return entry.render;
 }
 
-function loadScriptsAfterPaint(html: string): string {
+async function shrinkImages(outDir: string) {
+  const products = path.join(outDir, 'images/products');
+  const categories = path.join(outDir, 'images/categories');
+  await Promise.all([
+    ...fs.readdirSync(products).filter(f => /^BRK-\d+\.webp$/.test(f)).map(f =>
+      sharp(path.join(products, f)).resize(400).webp({quality: 75}).toFile(path.join(products, f.replace('.webp', '-400.webp')))),
+    ...fs.readdirSync(categories).filter(f => f.endsWith('.webp')).map(async f => {
+      const file = path.join(categories, f);
+      fs.writeFileSync(file, await sharp(fs.readFileSync(file)).resize(160).webp({quality: 75}).toBuffer());
+    }),
+  ]);
+}
+
+function loadAssetsAfterContent(html: string): string {
   const scripts: string[] = [];
-  const stripped = html.replace(/\s*<(?:script type="module"|link rel="modulepreload") crossorigin (?:src|href)="([^"]+)">(?:<\/script>)?/g, (_, url: string) => {
+  let stylesheet = '';
+  const stripped = html.replace(/<link rel="stylesheet" crossorigin href="([^"]+)" media="print"[^>]*>/, (_, url: string) => {
+    stylesheet = url;
+    return '';
+  }).replace(/\s*<(?:script type="module"|link rel="modulepreload") crossorigin (?:src|href)="([^"]+)">(?:<\/script>)?/g, (_, url: string) => {
     scripts.push(url);
     return '';
   });
   return stripped.replace('</body>', () => `<script>
       (() => {
-        const load = () => ${JSON.stringify(scripts)}.forEach((href, i) => {
-          if (!i) return import(href);
-          document.head.append(Object.assign(document.createElement('link'), {rel: 'modulepreload', crossOrigin: '', href}));
-        });
-        if ('client' in document.documentElement.dataset) load();
-        else requestAnimationFrame(() => setTimeout(load));
+        const add = (rel, href) => document.head.append(Object.assign(document.createElement('link'), {rel, crossOrigin: '', href}));
+        const early = ['pointerdown', 'keydown', 'touchstart'];
+        let started = false;
+        const start = () => {
+          if (started) return;
+          started = true;
+          early.forEach(type => removeEventListener(type, start));
+          add('stylesheet', '${stylesheet}');
+          const [entry, ...chunks] = ${JSON.stringify(scripts)};
+          chunks.forEach(href => add('modulepreload', href));
+          import(entry);
+        };
+        if ('client' in document.documentElement.dataset) return start();
+        early.forEach(type => addEventListener(type, start, {passive: true}));
+        addEventListener('load', () => setTimeout(start));
       })();
     </script>
   </body>`);
@@ -130,6 +157,7 @@ function seoStaticArtifactsPlugin(): Plugin {
         fs.readFileSync(path.join(rootDir, 'shared/data/catalog.json'), 'utf8'),
       ) as RawCatalogItem[];
 
+      await shrinkImages(outDir);
       const render = await buildRenderer();
       const beasties = new Beasties({path: outDir, preload: 'media', pruneSource: false, logLevel: 'warn'});
 
@@ -138,9 +166,9 @@ function seoStaticArtifactsPlugin(): Plugin {
         let html = replaceSeoBlock(template, seo, siteUrl);
         if (pagePath) {
           const body = await render(pagePath);
-          html = await beasties.process(loadScriptsAfterPaint(html)
+          html = loadAssetsAfterContent(await beasties.process(html
             .replace('<html ', () => `<html data-page="${pagePath}" `)
-            .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
+            .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)));
         }
         fs.mkdirSync(path.dirname(target), {recursive: true});
         fs.writeFileSync(target, html, 'utf8');
@@ -331,8 +359,6 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            {name: 'vendor-icons', test: /node_modules\/lucide-react/},
-            {name: 'vendor-ui', test: /node_modules\/@base-ui/},
             {name: 'vendor-react', test: /node_modules\/(?:react|react-dom|react-router|scheduler)\//},
           ],
         },

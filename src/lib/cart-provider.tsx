@@ -19,7 +19,7 @@ function readStored(): CartLine[] {
 
 export function CartProvider({children}: {children: ReactNode}) {
   const [stored, setLines] = useState<CartLine[]>(readStored);
-  const lines = useHydrated() ? stored : noLines;
+  const lines = useHydrated() && stored.length ? stored : noLines;
   const {findProduct} = useCatalog();
 
   useEffect(() => {

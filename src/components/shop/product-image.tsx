@@ -1,5 +1,5 @@
 import {useId, useState} from 'react';
-import {productPhoto} from '@/data/products';
+import {productPhoto, productPhotoSet} from '@/data/products';
 import {cn} from '@/lib/glaze/utils';
 
 type MotifKey = 'parang' | 'kawung' | 'truntum' | 'megamendung' | 'sido' | 'sekar' | 'lasem' | 'runway' | 'pengrajin' | 'sogan';
@@ -103,12 +103,14 @@ function MotifPatternPaths({kind, size}: {kind: MotifKey; size: number}) {
   }
 }
 
-export function ProductImage({id, label, motif, priority = false, className}: {id: string; label: string; motif?: string; priority?: boolean; className?: string}) {
+export function ProductImage({id, label, motif, priority = false, sizes = '(min-width: 1152px) 272px, (min-width: 768px) 33vw, 50vw', className}: {id: string; label: string; motif?: string; priority?: boolean; sizes?: string; className?: string}) {
   const [failed, setFailed] = useState(false);
   return <div className={cn('relative aspect-4/5 w-full overflow-hidden rounded-panel border border-line-faint bg-field', className)}>
     {failed
       ? <MotifArt label={label} motif={motif}/>
       : <img
+          srcSet={productPhotoSet(id)}
+          sizes={sizes}
           src={productPhoto(id)}
           alt={label}
           width={720}
@@ -149,7 +151,7 @@ function MotifArt({label, motif}: {label: string; motif?: string}) {
 export function ProductThumb({id, motif}: {id: string; motif?: string}) {
   const svgId = useId().replace(/:/g, '');
   const [failed, setFailed] = useState(false);
-  if (!failed) return <img src={productPhoto(id)} alt="" width={720} height={720} loading="lazy" decoding="async" onError={() => setFailed(true)} className="size-full object-cover"/>;
+  if (!failed) return <img srcSet={productPhotoSet(id)} sizes="64px" src={productPhoto(id)} alt="" width={720} height={720} loading="lazy" decoding="async" onError={() => setFailed(true)} className="size-full object-cover"/>;
   const kind = resolveMotif(motif);
   return <svg aria-hidden="true" viewBox="0 0 32 32" className="size-full text-text-2">
     <defs>

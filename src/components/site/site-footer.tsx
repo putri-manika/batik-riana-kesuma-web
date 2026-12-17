@@ -75,7 +75,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
-          <BrandLogo variant="full" className="h-10"/>
+          <BrandLogo variant="full" loading="lazy" className="h-10"/>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privasi" className="type-caption text-text-3 transition-colors duration-(--dur-state) ease-out hover:text-text-1">{t('nav.privacy')}</Link>
             <Link to="/pos" className="type-caption text-text-3 transition-colors duration-(--dur-state) ease-out hover:text-text-1">{t('pos.title')}</Link>

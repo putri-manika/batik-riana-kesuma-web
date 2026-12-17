@@ -152,6 +152,7 @@ function ProductView({product}: {product: Product}) {
           label={t('shop.photoOf', {name: product.name})}
           motif={product.name}
           priority
+          sizes="(min-width: 1152px) 640px, (min-width: 768px) 58vw, 100vw"
           className="max-md:rounded-none [view-transition-name:product-photo]"
         />
       </div>

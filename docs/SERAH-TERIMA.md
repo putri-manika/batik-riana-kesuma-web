@@ -53,7 +53,7 @@ Status izin semua aset UMKM masih **menunggu**. Dataset menandai setiap foto pro
 
 | Aset | File | Sumber | Status izin |
 |-|-|-|-|
-| Logo dan logo wordmark | `src/assets/logo.png`, `src/assets/logo-wordmark.png` | Logo Batik Riana Kesuma; asal file belum tercatat di repositori | Menunggu |
+| Logo dan logo wordmark | `src/assets/logo.webp`, `src/assets/logo-wordmark.webp` | Logo Batik Riana Kesuma; asal file belum tercatat di repositori | Menunggu |
 | Nama brand | Seluruh website | Batik Riana Kesuma | Menunggu |
 | Foto produk (78) | `public/images/products/BRK-xxx.webp` | Foto toko dari Drive tim, asalnya Shopee resmi dan batikrianakesuma.com | Menunggu (`izin_diminta_via_dicoding`) |
 | Foto runway IFW 2026 | `public/images/campaign/runway-1.webp`, `runway-2.webp` | Drive tim; asal foto belum tercatat | Menunggu |

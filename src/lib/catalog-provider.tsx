@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useState, type ReactNode} from 'react';
+import {startTransition, useCallback, useEffect, useMemo, useState, type ReactNode} from 'react';
 import {seedProducts, similarProducts, totalStock, type Product} from '@/data/products';
 import {api} from '@/lib/api';
 import {CatalogContext, type CatalogStatus, type CatalogValue} from './catalog-context';
@@ -22,10 +22,10 @@ export function CatalogProvider({children}: {children: ReactNode}) {
     (async () => {
       try {
         const res = await api.get<{items: Product[]}>('/products');
-        if (!cancelled) {
+        if (!cancelled) startTransition(() => {
           setProducts(res.data.items);
           setStatus('live');
-        }
+        });
       } catch {
         if (!cancelled) setStatus('offline');
       }

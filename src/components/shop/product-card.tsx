@@ -1,5 +1,6 @@
 import {useMatch} from 'react-router';
 import type {Product} from '@/data/products';
+import {cn} from '@/lib/glaze/utils';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useNavLink} from '@/lib/use-nav-link';
@@ -8,7 +9,7 @@ import {ProductBadges} from './product-badges';
 import {ProductImage} from './product-image';
 import {WishlistButton} from './wishlist-button';
 
-export function ProductCard({product}: {product: Product}) {
+export function ProductCard({product, priority}: {product: Product; priority?: boolean}) {
   const link = useNavLink();
   const {t} = useLocale();
   const labels = useLabels();
@@ -17,7 +18,7 @@ export function ProductCard({product}: {product: Product}) {
   return <article className="group relative flex w-full flex-col gap-2.5">
     <div className="relative">
       <div data-product-photo={product.id}>
-        <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
+        <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name} priority={priority}/>
       </div>
       <ProductBadges product={product} className="absolute start-2 top-2"/>
       <WishlistButton product={product} className="absolute end-2 top-2 z-(--z-raised)"/>
@@ -42,8 +43,8 @@ export function ProductCard({product}: {product: Product}) {
   </article>;
 }
 
-export function ProductGrid({products, label}: {products: Product[]; label: string}) {
+export function ProductGrid({products, label, priority}: {products: Product[]; label: string; priority?: boolean}) {
   return <ul aria-label={label} className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9 lg:grid-cols-4">
-    {products.map(p => <li key={p.id} className="flex"><ProductCard product={p}/></li>)}
+    {products.map((p, i) => <li key={p.id} className={cn('flex', i > 7 && 'product-cell-offscreen')}><ProductCard product={p} priority={priority && i < 2}/></li>)}
   </ul>;
 }

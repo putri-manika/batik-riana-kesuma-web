@@ -348,6 +348,7 @@ body { margin: 0; }
   45% { scale: 1.12; }
   100% { scale: 1; }
 }
+.product-cell-offscreen { content-visibility: auto; contain-intrinsic-size: auto 320px; overflow-clip-margin: 8px; }
 .cart-screen { animation: cart-fade-in 160ms ease-out both; }
 .cart-content { animation: cart-content-in 200ms cubic-bezier(0.2, 0.8, 0, 1) 120ms both; }
 .cart-sheet {

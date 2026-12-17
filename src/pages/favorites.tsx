@@ -22,7 +22,7 @@ export function FavoritesPage() {
     <h1 className="sr-only">{t('wishlist.title')}</h1>
     <Empty>
       <EmptyHeader>
-        <EmptyTitle>{t('wishlist.emptyTitle')}</EmptyTitle>
+        <EmptyTitle role="heading" aria-level={2}>{t('wishlist.emptyTitle')}</EmptyTitle>
         <EmptyDescription>{t('wishlist.emptyText')}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent><Button render={<a {...link('/katalog', {viewTransition: true})}/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button></EmptyContent>

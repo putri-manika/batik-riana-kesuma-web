@@ -313,8 +313,9 @@ export function CatalogPage() {
       </SheetContent>
     </Sheet>
 
+    <h2 className="sr-only">{t('catalog.products')}</h2>
     {sorted.length > 0
-      ? <ProductGrid products={sorted} label={title}/>
+      ? <ProductGrid products={sorted} label={title} priority/>
       : <Empty reason="no-results">
           <EmptyHeader>
             <EmptyTitle>{t('catalog.emptyTitle')}</EmptyTitle>
