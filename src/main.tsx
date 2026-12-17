@@ -1,4 +1,4 @@
-import {StrictMode} from 'react';
+import {startTransition, StrictMode} from 'react';
 import {createRoot, hydrateRoot} from 'react-dom/client';
 import '@/components/glaze/styles.css';
 import './brand.css';
@@ -19,7 +19,7 @@ const app = <StrictMode>
 </StrictMode>;
 
 if (html.dataset.page && html.dataset.client === undefined) {
-  void preloadPage(location.pathname).then(() => hydrateRoot(root, app));
+  void preloadPage(location.pathname).then(() => startTransition(() => { hydrateRoot(root, app); }));
 } else {
   root.textContent = '';
   delete html.dataset.client;

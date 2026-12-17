@@ -71,15 +71,20 @@ async function buildRenderer(): Promise<(path: string) => Promise<string>> {
 }
 
 async function shrinkImages(outDir: string) {
-  const products = path.join(outDir, 'images/products');
-  const categories = path.join(outDir, 'images/categories');
+  const shrink = (dir: string, sizes: Record<string, number>) => {
+    const folder = path.join(outDir, 'images', dir);
+    return fs.readdirSync(folder).filter(f => f.endsWith('.webp')).map(async f => {
+      const original = fs.readFileSync(path.join(folder, f));
+      for (const [suffix, width] of Object.entries(sizes)) {
+        const small = await sharp(original).resize({width, withoutEnlargement: true}).webp({quality: 75, effort: 6}).toBuffer();
+        fs.writeFileSync(path.join(folder, f.replace('.webp', `${suffix}.webp`)), small);
+      }
+    });
+  };
   await Promise.all([
-    ...fs.readdirSync(products).filter(f => /^BRK-\d+\.webp$/.test(f)).map(f =>
-      sharp(path.join(products, f)).resize(400).webp({quality: 75}).toFile(path.join(products, f.replace('.webp', '-400.webp')))),
-    ...fs.readdirSync(categories).filter(f => f.endsWith('.webp')).map(async f => {
-      const file = path.join(categories, f);
-      fs.writeFileSync(file, await sharp(fs.readFileSync(file)).resize(160).webp({quality: 75}).toBuffer());
-    }),
+    ...shrink('products', {'': 720, '-400': 400}),
+    ...shrink('campaign', {'': 720}),
+    ...shrink('categories', {'': 160}),
   ]);
 }
 
