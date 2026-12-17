@@ -7,7 +7,11 @@
   --field: #ebe4d7;
   --line-faint: rgb(44 34 22 / 0.08);
   --line: rgb(44 34 22 / 0.12);
-  --line-control: rgb(44 34 22 / 0.17);
+  --line-control: rgb(44 34 22 / 0.55);
+  --line-focus: rgb(44 34 22 / 0.68);
+  --line-strong: rgb(44 34 22 / 0.8);
+  --text-2: rgb(5 5 5 / 0.7);
+  --text-3: rgb(5 5 5 / 0.58);
   --sogan: #9a6516;
   --font-sans: "Gantari Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Gambarino", ui-serif, Georgia, serif;
@@ -15,11 +19,11 @@
   --type-heading: 400 clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem)/1.1 var(--font-display);
   --type-heading-sm: 400 22px/26px var(--font-display);
   --type-body: 400 16px/24px var(--font-sans);
-  --type-body-sm: 400 14px/20px var(--font-sans);
+  --type-body-sm: 400 16px/24px var(--font-sans);
   --type-label: 600 14px/18px var(--font-sans);
-  --type-label-sm: 600 13px/16px var(--font-sans);
+  --type-label-sm: 600 14px/18px var(--font-sans);
   --type-label-lg: 600 16px/20px var(--font-sans);
-  --type-caption: 400 12px/16px var(--font-sans);
+  --type-caption: 400 14px/20px var(--font-sans);
   --tracking-heading: -0.01em;
   --tracking-body: 0em;
   --tracking-label: 0em;
@@ -47,7 +51,11 @@
   --field: #292622;
   --line-faint: rgb(246 242 234 / 0.08);
   --line: rgb(246 242 234 / 0.12);
-  --line-control: rgb(246 242 234 / 0.18);
+  --line-control: rgb(246 242 234 / 0.42);
+  --line-focus: rgb(246 242 234 / 0.58);
+  --line-strong: rgb(246 242 234 / 0.72);
+  --text-2: rgb(244 244 243 / 0.75);
+  --text-3: rgb(244 244 243 / 0.56);
   --sogan: #d8a245;
 }
 

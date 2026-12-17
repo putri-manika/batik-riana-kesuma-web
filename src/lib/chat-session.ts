@@ -140,8 +140,10 @@ export function restoreChat(key: string, snapshot: ChatSnapshot) {
 }
 
 export function useChatSession(key: string) {
+  const read = () => session(key).state;
   return useSyncExternalStore(
     listener => { const s = session(key); s.listeners.add(listener); return () => { s.listeners.delete(listener); }; },
-    () => session(key).state,
+    read,
+    read,
   );
 }

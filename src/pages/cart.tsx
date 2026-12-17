@@ -7,9 +7,12 @@ import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle} from '@/
 import {Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemLink, ItemMedia, ItemTitle} from '@/components/glaze/ui/item';
 import {NumberInput} from '@/components/glaze/ui/number-input';
 import {OrderSummary} from '@/components/shop/order-summary';
+import {ProductGrid} from '@/components/shop/product-card';
 import {ProductThumb} from '@/components/shop/product-image';
-import type {Size} from '@/data/products';
+import {priceFor, type Size} from '@/data/products';
 import {useCart} from '@/lib/cart';
+import {useCatalog} from '@/lib/catalog';
+import {completeTheLook} from '@/lib/commerce';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useNavLink} from '@/lib/use-nav-link';
@@ -66,6 +69,8 @@ export function CartPage() {
   const {t, locale} = useLocale();
   usePageSeo(buildNoIndexSeo(t('nav.cart'), '/keranjang', locale));
   const {rows, setQuantity, remove} = useCart();
+  const {products} = useCatalog();
+  const pairs = completeTheLook(rows.map(r => r.product), products, 4);
   const link = useNavLink();
   const removeLine = (row: HTMLElement | null, productId: string, size: Size) => {
     if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return remove(productId, size);
@@ -80,6 +85,7 @@ export function CartPage() {
   };
 
   if (!rows.length) return <div className="cart-screen mx-auto max-w-xl px-4 py-16">
+    <h1 className="sr-only">{t('nav.cart')}</h1>
     <Empty>
       <EmptyHeader>
         <EmptyTitle>{t('cart.emptyTitle')}</EmptyTitle>
@@ -106,8 +112,8 @@ export function CartPage() {
             <ItemTitle><ItemLink {...link(`/produk/${r.productId}`)}>{r.product.name}</ItemLink></ItemTitle>
             <ItemDescription>
               {r.quantity > 1
-                ? t('cart.lineMulti', {size: r.size, price: formatRupiah(r.product.price), total: formatRupiah(r.lineTotal)})
-                : t('cart.lineSingle', {size: r.size, price: formatRupiah(r.product.price)})}
+                ? t('cart.lineMulti', {size: r.size, price: formatRupiah(priceFor(r.product, r.size)), total: formatRupiah(r.lineTotal)})
+                : t('cart.lineSingle', {size: r.size, price: formatRupiah(priceFor(r.product, r.size))})}
             </ItemDescription>
           </ItemContent>
           <ItemActions className="ms-auto">
@@ -125,6 +131,10 @@ export function CartPage() {
         </>}/>
       </div>
     </div>
+    {pairs.length > 0 && <section aria-labelledby="lengkapi" className="flex flex-col gap-4 pt-6">
+      <h2 id="lengkapi" className="type-heading text-text-1">{t('shop.completeLook')}</h2>
+      <ProductGrid products={pairs} label={t('shop.completeLook')}/>
+    </section>}
     <MobileCheckoutSheet/>
   </div>;
 }

@@ -1,3 +1,5 @@
+import {STORE_LOCATIONS} from './showrooms.ts';
+
 export const SITE_NAME = 'Batik Riana Kesuma';
 export const DEFAULT_SITE_URL = 'https://batik-riana-kesuma.netlify.app';
 export const DEFAULT_OG_IMAGE_PATH = '/og-image.jpg';
@@ -5,12 +7,12 @@ export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 export const INSTAGRAM_SAME_AS = 'https://www.instagram.com/batik.rianakesuma/';
 
-export const DEFAULT_HOME_TITLE_ID = 'Batik Riana Kesuma - Batik Tulis & Cap Pengrajin Solo';
-export const DEFAULT_HOME_TITLE_EN = 'Batik Riana Kesuma - Hand-Drawn & Stamped Batik from Solo';
-export const DEFAULT_DESCRIPTION_ID = 'Koleksi batik tulis dan cap karya pengrajin Solo & Lasem. Kemeja, dress, kebaya, outer, dan kain batik sutra. Gratis ongkir mulai Rp 1.000.000.';
-export const DEFAULT_DESCRIPTION_EN = 'Hand-drawn and hand-stamped batik by Solo and Lasem artisans. Shirts, dresses, kebaya, outerwear, and silk fabrics. Free shipping from Rp 1,000,000.';
-export const DEFAULT_OG_IMAGE_ALT_ID = 'Koleksi Batik Riana Kesuma, batik tulis dan cap karya pengrajin Solo';
-export const DEFAULT_OG_IMAGE_ALT_EN = 'Batik Riana Kesuma collection, hand-drawn and stamped batik from Solo';
+export const DEFAULT_HOME_TITLE_ID = 'Batik Riana Kesuma - Busana dan Kain Batik dari Solo';
+export const DEFAULT_HOME_TITLE_EN = 'Batik Riana Kesuma - Batik Clothing and Fabric from Solo';
+export const DEFAULT_DESCRIPTION_ID = 'Busana batik perempuan dan laki-laki, kebaya, dan kain batik dari Batik Riana Kesuma, brand batik asal Solo. Gratis ongkir mulai Rp 1.000.000.';
+export const DEFAULT_DESCRIPTION_EN = 'Batik clothing for women and men, kebaya, and batik fabric from Batik Riana Kesuma, a batik brand from Solo. Free shipping from Rp 1,000,000.';
+export const DEFAULT_OG_IMAGE_ALT_ID = 'Koleksi busana dan kain Batik Riana Kesuma';
+export const DEFAULT_OG_IMAGE_ALT_EN = 'Batik Riana Kesuma clothing and fabric collection';
 
 export type SeoLocale = 'id' | 'en';
 
@@ -77,38 +79,15 @@ export function organizationJsonLd(siteUrl = DEFAULT_SITE_URL): Record<string, u
     logo: `${base}/icon-512.png`,
     image: `${base}${DEFAULT_OG_IMAGE_PATH}`,
     description: DEFAULT_DESCRIPTION_ID,
-    priceRange: 'Rp 500.000 - Rp 5.000.000',
+    priceRange: 'Rp 135.000 - Rp 5.750.000',
     sameAs: [INSTAGRAM_SAME_AS],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Kepatihan',
-      addressLocality: 'Surakarta',
-      addressRegion: 'Jawa Tengah',
-      addressCountry: 'ID',
-    },
+    address: {'@type': 'PostalAddress', addressLocality: 'Bintaro', addressCountry: 'ID'},
     areaServed: 'ID',
-    department: [
-      {
-        '@type': 'ClothingStore',
-        name: 'Batik Riana Kesuma Solo',
-        address: {'@type': 'PostalAddress', streetAddress: 'Kepatihan', addressLocality: 'Solo', addressCountry: 'ID'},
-      },
-      {
-        '@type': 'ClothingStore',
-        name: 'Batik Riana Kesuma Jakarta',
-        address: {'@type': 'PostalAddress', streetAddress: 'Plaza Indonesia', addressLocality: 'Jakarta', addressCountry: 'ID'},
-      },
-      {
-        '@type': 'ClothingStore',
-        name: 'Batik Riana Kesuma Surabaya',
-        address: {'@type': 'PostalAddress', streetAddress: 'Tunjungan Plaza', addressLocality: 'Surabaya', addressCountry: 'ID'},
-      },
-      {
-        '@type': 'ClothingStore',
-        name: 'Batik Riana Kesuma Tangerang',
-        address: {'@type': 'PostalAddress', streetAddress: 'Bintaro Jaya', addressLocality: 'Tangerang', addressCountry: 'ID'},
-      },
-    ],
+    department: STORE_LOCATIONS.map(l => ({
+      '@type': 'ClothingStore',
+      name: `Batik Riana Kesuma ${l.name}`,
+      address: {'@type': 'PostalAddress', streetAddress: l.address, addressLocality: l.city, addressCountry: 'ID'},
+    })),
   };
 }
 
@@ -183,8 +162,8 @@ export function buildCatalogSeo(
     ? (locale === 'en' ? `${opts.totalCount} pieces. ` : `${opts.totalCount} koleksi pilihan. `)
     : '';
   const description = locale === 'en'
-    ? `Explore ${opts.title} by ${SITE_NAME}. ${countPart}Hand-drawn and stamped Solo batik with free shipping from Rp 1,000,000.`
-    : `Jelajahi ${opts.title} dari ${SITE_NAME}. ${countPart}Batik tulis dan cap asli pengrajin Solo, gratis ongkir mulai Rp 1.000.000.`;
+    ? `Explore ${opts.title} by ${SITE_NAME}. ${countPart}Free shipping from Rp 1,000,000.`
+    : `Jelajahi ${opts.title} dari ${SITE_NAME}. ${countPart}Gratis ongkir mulai Rp 1.000.000.`;
 
   return {
     title: `${opts.title} - ${SITE_NAME}`,

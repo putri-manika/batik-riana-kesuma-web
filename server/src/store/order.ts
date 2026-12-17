@@ -1,5 +1,5 @@
 import {randomBytes} from 'node:crypto';
-import {totalStock, type Product} from '../../../shared/catalog';
+import {priceFor, totalStock, type Product} from '../../../shared/catalog';
 import {computeDiscount, POS_PAYMENT_METHODS, type OrderPaymentMethod, type PosLowStockItem, type PosPaymentBreakdown, type PosRange, type PosSale, type PosSaleInput, type PosSummary, type PosTopProduct} from '../../../shared/pos';
 import {shippingFor} from '../../../shared/pricing';
 import {InsufficientTenderError, StockError, UnknownProductError, type Order, type OrderInput, type PosActor, type PosSalesFilter} from './types';
@@ -36,7 +36,8 @@ export function buildOrder(input: OrderInput, lookup: (id: string) => Product | 
 
   const items = lines.map(l => {
     const p = lookup(l.productId)!;
-    return {productId: p.id, name: p.name, size: l.size, quantity: l.quantity, price: p.price, lineTotal: p.price * l.quantity};
+    const price = priceFor(p, l.size);
+    return {productId: p.id, name: p.name, size: l.size, quantity: l.quantity, price, lineTotal: price * l.quantity};
   });
   const subtotal = items.reduce((n, i) => n + i.lineTotal, 0);
   const shippingFee = shippingFor(subtotal, input.shipping === 'ambil');
@@ -77,7 +78,8 @@ export function buildPosSale(input: PosSaleInput, actor: PosActor, lookup: (id: 
 
   const items = lines.map(l => {
     const p = lookup(l.productId)!;
-    return {productId: p.id, name: p.name, size: l.size, quantity: l.quantity, price: p.price, lineTotal: p.price * l.quantity};
+    const price = priceFor(p, l.size);
+    return {productId: p.id, name: p.name, size: l.size, quantity: l.quantity, price, lineTotal: price * l.quantity};
   });
   const subtotal = items.reduce((n, i) => n + i.lineTotal, 0);
   const discount = computeDiscount(subtotal, input.discountType, input.discountValue);

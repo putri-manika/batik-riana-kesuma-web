@@ -51,6 +51,7 @@ function ChatProductCard({product, onNavigate}: {product: Product; onNavigate: (
   const addedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [picking, setPicking] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
+  const madeToOrder = product.sizeMode === 'request_po';
   const sizes = inStockSizes(product);
   const href = `/produk/${product.id}`;
 
@@ -94,10 +95,12 @@ function ChatProductCard({product, onNavigate}: {product: Product; onNavigate: (
     </a>
     <div className="flex flex-col gap-1">
       <a {...link(href)} onClick={open} className="line-clamp-2 min-h-10 type-body-sm text-text-1 hover:underline hover:decoration-1 hover:underline-offset-2">{product.name}</a>
-      <Price price={product.price} size="sm"/>
+      <Price price={product.priceFrom ?? product.price} prefix={product.priceFrom ? t('shop.from') : undefined} size="sm"/>
     </div>
     <div className="mt-auto pt-0.5">
-      {sizes.length === 0
+      {madeToOrder
+        ? <Button size="sm" variant="secondary" className="w-full" render={<a {...link(href)} onClick={open}/>} nativeButton={false}>{t('chat.poSize')}</Button>
+        : sizes.length === 0
         ? <p className="flex h-(--control-sm) items-center type-caption text-text-3">{product.preorder ? t('shop.preorder') : t('shop.soldOut')}</p>
         : picking
           ? <div
@@ -276,7 +279,7 @@ function ChatInner({product, sessionKey, onNavigate}: {product?: Product; sessio
       <span className="h-12.5 w-10 shrink-0 overflow-hidden rounded-tag border border-line-faint bg-field"><ProductThumb id={product.id} motif={product.name}/></span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate type-label text-text-1">{product.name}</span>
-        <Price price={product.price} size="sm" muted/>
+        <Price price={product.priceFrom ?? product.price} prefix={product.priceFrom ? t('shop.from') : undefined} size="sm" muted/>
       </span>
     </div>}
     <Conversation className="min-h-0 flex-1">

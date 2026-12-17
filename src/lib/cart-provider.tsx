@@ -1,9 +1,12 @@
 import {useEffect, useMemo, useState, type ReactNode} from 'react';
-import type {Size} from '@/data/products';
+import {priceFor, type Size} from '@/data/products';
 import {useCatalog} from '@/lib/catalog';
+import {useHydrated} from '@/lib/use-hydrated';
 import {CartContext, type CartContextValue, type CartLine} from './cart-context';
 
 const STORAGE_KEY = 'brk-cart';
+
+const noLines: CartLine[] = [];
 
 function readStored(): CartLine[] {
   try {
@@ -15,17 +18,18 @@ function readStored(): CartLine[] {
 }
 
 export function CartProvider({children}: {children: ReactNode}) {
-  const [lines, setLines] = useState<CartLine[]>(readStored);
+  const [stored, setLines] = useState<CartLine[]>(readStored);
+  const lines = useHydrated() ? stored : noLines;
   const {findProduct} = useCatalog();
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
-  }, [lines]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+  }, [stored]);
 
   const value = useMemo<CartContextValue>(() => {
     const rows = lines.flatMap(line => {
       const product = findProduct(line.productId);
-      return product ? [{...line, product, lineTotal: product.price * line.quantity}] : [];
+      return product ? [{...line, product, lineTotal: priceFor(product, line.size) * line.quantity}] : [];
     });
     const stockFor = (productId: string, size: Size) => findProduct(productId)?.stock[size] ?? 0;
     return {

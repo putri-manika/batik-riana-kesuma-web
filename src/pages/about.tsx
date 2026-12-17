@@ -1,4 +1,5 @@
-import {Link} from 'react-router';
+import {useEffect} from 'react';
+import {Link, useLocation} from 'react-router';
 import {buildStaticPageSeo} from '@shared/seo';
 import {ArrowRight, ArrowUpRight, Icon} from '@/components/glaze/icon';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
@@ -11,6 +12,10 @@ import {SITE_URL, usePageSeo} from '@/lib/use-seo';
 export function AboutPage() {
   const {t, locale} = useLocale();
   const link = useNavLink();
+  const {hash} = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
   usePageSeo(buildStaticPageSeo({
     title: t('about.title'),

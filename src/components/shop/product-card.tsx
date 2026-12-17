@@ -6,6 +6,7 @@ import {useNavLink} from '@/lib/use-nav-link';
 import {Price} from './price';
 import {ProductBadges} from './product-badges';
 import {ProductImage} from './product-image';
+import {WishlistButton} from './wishlist-button';
 
 export function ProductCard({product}: {product: Product}) {
   const link = useNavLink();
@@ -19,6 +20,7 @@ export function ProductCard({product}: {product: Product}) {
         <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name}/>
       </div>
       <ProductBadges product={product} className="absolute start-2 top-2"/>
+      <WishlistButton product={product} className="absolute end-2 top-2 z-(--z-raised)"/>
     </div>
     <div className="flex flex-1 flex-col gap-1">
       <h3 className="line-clamp-2 type-label text-text-1">

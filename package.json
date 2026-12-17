@@ -37,6 +37,7 @@
     "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-react": "^6.3.0",
     "agentation": "^3.1.2",
+    "beasties": "^0.5.7",
     "eslint": "^10.16.0",
     "oxlint": "^1.94.0",
     "playwright-core": "^1.65.2",

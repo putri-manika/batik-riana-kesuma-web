@@ -71,9 +71,11 @@ const PRODUCT_SQL = `
   SELECT p.*, (SELECT json_object_agg(s.size, s.quantity) FROM product_stock s WHERE s.product_id = p.id) AS stock
   FROM products p`;
 
+const seedById = new Map(seedProducts.map(p => [p.id, p]));
+
 function toProduct(r: ProductRow): Product {
   return {
-    id: r.id, name: r.name, category: r.category, ...(r.technique ? {technique: r.technique} : {}),
+    ...seedById.get(r.id), id: r.id, name: r.name, category: r.category, ...(r.technique ? {technique: r.technique} : {}),
     colours: r.colours, occasions: r.occasions, price: r.price,
     stock: (r.stock ?? {}) as Product['stock'],
     ...(r.material ? {material: r.material} : {}), ...(r.size_chart ? {sizeChart: r.size_chart} : {}), preorder: r.preorder,

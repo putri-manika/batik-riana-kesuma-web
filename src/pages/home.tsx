@@ -10,6 +10,8 @@ import {STORE_LOCATIONS, storeCities} from '@/data/showrooms';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
+import {readRecent} from '@/lib/recent';
+import {useHydrated} from '@/lib/use-hydrated';
 import {cn} from '@/lib/glaze/utils';
 import {buildHomeSeo} from '@shared/seo';
 import {SITE_URL, usePageSeo} from '@/lib/use-seo';
@@ -145,7 +147,10 @@ export function HomePage() {
   const {t, locale} = useLocale();
   usePageSeo(buildHomeSeo(locale, SITE_URL));
   const labels = useLabels();
-  const {products} = useCatalog();
+  const {products, findProduct} = useCatalog();
+  const [recentIds] = useState(readRecent);
+  const hydrated = useHydrated();
+  const recent = (hydrated ? recentIds : []).flatMap(id => findProduct(id) ?? []);
   const inStock = products.filter(p => totalStock(p) > 0);
   const formal = inStock.filter(p => p.occasions.includes('formal')).slice(0, 8);
   const casual = inStock.filter(p => p.occasions.includes('kasual')).slice(0, 8);
@@ -183,6 +188,10 @@ export function HomePage() {
           </li>)}
         </ul>
       </section>
+
+      {recent.length > 0 && <div className="relative">
+        <ProductRail id="baru-dilihat" title={t('home.recent')} products={recent}/>
+      </div>}
 
       <div className="relative">
         <ProductRail id="formal" title={t('home.formal')} products={formal} href="/katalog?acara=formal"/>

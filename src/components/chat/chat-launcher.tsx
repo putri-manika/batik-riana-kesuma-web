@@ -44,7 +44,7 @@ export function ChatLauncher() {
   const {count} = useCart();
   const {products, findProduct} = useCatalog();
   const {pathname} = useLocation();
-  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktop, () => true);
+  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktop, () => false);
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [width, setWidth] = useState(readChatWidth);

@@ -5,19 +5,26 @@ import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPa
 import {Button} from '@/components/glaze/ui/button';
 import {Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/glaze/ui/card';
 import {CopyButton} from '@/components/glaze/ui/copy-button';
-import {DataList, DataListItem, DataListLabel, DataListValue} from '@/components/glaze/ui/data-list';
 import {Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet, Form, FormActions, FormStatus, LabelHint} from '@/components/glaze/ui/field';
 import {Input} from '@/components/glaze/ui/input';
 import {RadioGroup, RadioGroupOption} from '@/components/glaze/ui/radio-group';
 import {Textarea} from '@/components/glaze/ui/textarea';
+import {Icon, WhatsApp} from '@/components/glaze/icon';
+import {LoyaltyDetails} from '@/components/shop/loyalty-details';
+import {OrderDetails} from '@/components/shop/order-details';
 import {OrderSummary} from '@/components/shop/order-summary';
-import {PICKUP_LOCATIONS, STORE_LOCATIONS} from '@/data/showrooms';
-import {ApiError, placeTestOrder, type CheckoutPayload, type Order} from '@/lib/api';
+import {ProductCard} from '@/components/shop/product-card';
+import {PICKUP_LOCATIONS} from '@/data/showrooms';
+import {ApiError, fetchLoyalty, placeTestOrder, type CheckoutPayload, type Order} from '@/lib/api';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
+import {completeTheLook} from '@/lib/commerce';
+import {pickupName} from '@/lib/orders';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
+import {whatsappUrl} from '@/lib/social';
 import {useNavLink} from '@/lib/use-nav-link';
+import {RUPIAH_PER_POINT, type LoyaltySummary} from '@shared/loyalty';
 import {buildNoIndexSeo} from '@shared/seo';
 import {usePageSeo} from '@/lib/use-seo';
 import {CartPage} from './cart';
@@ -40,7 +47,7 @@ export function CheckoutPage() {
   usePageSeo(buildNoIndexSeo(t('checkout.title'), '/checkout', locale));
   const {rows, clear} = useCart();
   const link = useNavLink();
-  const {findProduct, refresh} = useCatalog();
+  const {findProduct, products, refresh} = useCatalog();
   const [shipping, setShipping] = useState<CheckoutPayload['shipping']>('kirim');
   const [payment, setPayment] = useState<CheckoutPayload['payment']>('transfer');
   const [pickupLocation, setPickupLocation] = useState<NonNullable<CheckoutPayload['pickupLocation']>>(PICKUP_LOCATIONS[0].id);
@@ -48,33 +55,52 @@ export function CheckoutPage() {
   const [failure, setFailure] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [order, setOrder] = useState<Order | null>(null);
+  const [phone, setPhone] = useState('');
+  const [loyalty, setLoyalty] = useState<LoyaltySummary | null>(null);
 
-  if (order) return <div className="mx-auto max-w-xl px-4 py-16 transition-[opacity,translate] duration-(--dur-overlay) ease-out starting:opacity-0 motion-safe:starting:translate-y-2">
-    <Card role="group" aria-labelledby="sukses">
-      <CardHeader>
-        <CardTitle id="sukses">{t('checkout.successTitle', {id: order.id})}</CardTitle>
-        <CardAction>
-          <CopyButton value={order.id} label={t('checkout.copyLabel')}/>
-        </CardAction>
-        <CardDescription>
-          {t('checkout.successNote')}
-          {order.local && ` ${t('checkout.localNote')}`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent><DataList>
-        {order.items.map(i => <DataListItem key={`${i.productId}-${i.size}`}>
-          <DataListLabel>{t('checkout.line', {name: i.name, size: i.size, quantity: i.quantity})}</DataListLabel>
-          <DataListValue>{formatRupiah(i.lineTotal)}</DataListValue>
-        </DataListItem>)}
-        <DataListItem><DataListLabel>{t('checkout.delivery')}</DataListLabel><DataListValue>{order.shipping === 'ambil' ? t('checkout.pickup') : t('checkout.ship')}</DataListValue></DataListItem>
-        {order.pickupLocation && <DataListItem><DataListLabel>{t('checkout.pickupLocation')}</DataListLabel><DataListValue>{STORE_LOCATIONS.find(l => l.id === order.pickupLocation)?.name}</DataListValue></DataListItem>}
-        <DataListItem><DataListLabel>{t('checkout.payment')}</DataListLabel><DataListValue>{order.payment === 'cod' ? t('checkout.cod') : t('checkout.transfer')}</DataListValue></DataListItem>
-        <DataListItem><DataListLabel>{t('summary.shipping')}</DataListLabel><DataListValue>{order.shippingFee ? formatRupiah(order.shippingFee) : t('summary.free')}</DataListValue></DataListItem>
-        <DataListItem><DataListLabel>{t('summary.total')}</DataListLabel><DataListValue>{formatRupiah(order.total)}</DataListValue></DataListItem>
-      </DataList></CardContent>
-      <CardFooter><Button render={<Link to="/katalog"/>} nativeButton={false} size="sm">{t('checkout.backToCatalog')}</Button></CardFooter>
-    </Card>
-  </div>;
+  if (order) {
+    const delivery = order.shipping === 'ambil' ? `${t('checkout.pickup')}: ${pickupName(order)}` : t('checkout.ship');
+    const summaryText = t('checkout.waSummary', {
+      id: order.id,
+      items: order.items.map(i => t('checkout.line', {name: i.name, size: i.size, quantity: i.quantity})).join('\n'),
+      total: formatRupiah(order.total),
+      delivery,
+    });
+    const ordered = order.items.flatMap(i => findProduct(i.productId) ?? []);
+    const pairs = completeTheLook(ordered, products, 3);
+    return <div className="mx-auto flex max-w-xl flex-col gap-10 px-4 py-16 transition-[opacity,translate] duration-(--dur-overlay) ease-out starting:opacity-0 motion-safe:starting:translate-y-2">
+      <Card role="group" aria-labelledby="sukses">
+        <CardHeader>
+          <CardTitle id="sukses">{t('checkout.successTitle', {id: order.id})}</CardTitle>
+          <CardAction>
+            <CopyButton value={order.id} label={t('checkout.copyLabel')}/>
+          </CardAction>
+          <CardDescription>
+            {t('checkout.successNote')}
+            {order.local && ` ${t('checkout.localNote')}`}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-6">
+          <OrderDetails order={order}/>
+          {loyalty && <section aria-labelledby="poin" className="flex flex-col gap-2">
+            <h2 id="poin" className="type-heading-sm text-text-1">{t('loyalty.title')}</h2>
+            <p className="type-body-sm text-text-2">{t('loyalty.proposal')}</p>
+            <LoyaltyDetails summary={loyalty} earned={Math.floor(order.total / RUPIAH_PER_POINT)}/>
+          </section>}
+        </CardContent>
+        <CardFooter className="flex-wrap">
+          <Button render={<Link to="/pesanan" state={{order, phone}}/>} nativeButton={false} size="sm" variant="secondary">{t('orders.title')}</Button>
+          <Button render={<a href={whatsappUrl(summaryText)} target="_blank" rel="noreferrer"/>} nativeButton={false} size="sm"><Icon icon={WhatsApp}/>{t('checkout.sendSummary')}</Button>
+        </CardFooter>
+      </Card>
+      {pairs.length > 0 && <section aria-labelledby="lengkapi" className="flex flex-col gap-4">
+        <h2 id="lengkapi" className="type-heading text-text-1">{t('shop.completeLook')}</h2>
+        <ul aria-label={t('shop.completeLook')} className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3">
+          {pairs.map(p => <li key={p.id} className="flex"><ProductCard product={p}/></li>)}
+        </ul>
+      </section>}
+    </div>;
+  }
 
   if (!rows.length) return <CartPage/>;
 
@@ -91,6 +117,8 @@ export function CheckoutPage() {
       }, findProduct);
       clear();
       setOrder(res);
+      setPhone(String(values.phone));
+      fetchLoyalty(String(values.phone)).then(setLoyalty, () => {});
       void refresh();
     } catch (err) {
       const apiErr = err instanceof ApiError ? err : null;
@@ -149,7 +177,7 @@ export function CheckoutPage() {
           </RadioGroup>
           {shipping === 'ambil' && <FieldSet>
             <FieldLegend variant="label">{t('checkout.pickupLocation')}</FieldLegend>
-            <RadioGroup value={pickupLocation} onValueChange={v => setPickupLocation(v as typeof pickupLocation)}>
+            <RadioGroup aria-label={t('checkout.pickupLocation')} value={pickupLocation} onValueChange={v => setPickupLocation(v as typeof pickupLocation)}>
               {PICKUP_LOCATIONS.map(l => <RadioGroupOption key={l.id} value={l.id} label={l.name}/>)}
             </RadioGroup>
           </FieldSet>}

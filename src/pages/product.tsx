@@ -15,11 +15,13 @@ import {ProductBadges} from '@/components/shop/product-badges';
 import {ProductGrid} from '@/components/shop/product-card';
 import {ProductImage} from '@/components/shop/product-image';
 import {SizeCheckDialog} from '@/components/shop/size-check-dialog';
+import {WishlistButton} from '@/components/shop/wishlist-button';
 import {buildProductSeo} from '@shared/seo';
 import {inStockSizes, productPhoto, sizeOrder, totalStock, type Product, type Size} from '@/data/products';
 import {formatRupiah} from '@/lib/format';
 import {useCart} from '@/lib/cart';
 import {chartSizes, useCatalog} from '@/lib/catalog';
+import {completeTheLook} from '@/lib/commerce';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {pushRecent} from '@/lib/recent';
@@ -57,7 +59,7 @@ export function ProductPage() {
 function ProductView({product}: {product: Product}) {
   const {t, locale} = useLocale();
   const labels = useLabels();
-  const {add, count} = useCart();
+  const {add, count, lines} = useCart();
   const navigate = useNavigate();
   const link = useNavLink();
   const soldOut = totalStock(product) === 0;
@@ -88,7 +90,9 @@ function ProductView({product}: {product: Product}) {
   const photoRef = useRef<HTMLDivElement>(null);
   const [quantity, setQuantity] = useState<number | null>(1);
   const stock = size ? product.stock[size as Size] ?? 0 : 0;
-  const related = useCatalog().similarTo(product);
+  const {similarTo, products} = useCatalog();
+  const related = similarTo(product);
+  const pairs = completeTheLook([product], products, 4, lines.map(l => l.productId));
   const colours = product.colours.map(c => labels.colour[c] ?? c).join(', ');
   const preorderText = t('product.poWa', {name: product.name, id: product.id, size: size ?? t('product.poSizeLater'), days: t('preorder.days'), deposit: t('preorder.deposit')});
 
@@ -155,7 +159,10 @@ function ProductView({product}: {product: Product}) {
       <div className="flex flex-col gap-6 md:col-span-5">
         <div className="flex flex-col gap-2">
           <ProductBadges product={product}/>
-          <h1 className="type-title text-balance text-text-1">{product.name}</h1>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="type-title text-balance text-text-1">{product.name}</h1>
+            <WishlistButton product={product} size="icon-lg" className="shrink-0"/>
+          </div>
           <Price price={product.priceFrom ?? product.price} prefix={product.priceFrom ? t('shop.from') : undefined} size="lg"/>
         </div>
 
@@ -236,6 +243,11 @@ function ProductView({product}: {product: Product}) {
         </div>
       </div>
     </div>
+
+    {pairs.length > 0 && <section aria-labelledby="lengkapi" className="flex flex-col gap-4">
+      <h2 id="lengkapi" className="type-heading text-text-1">{t('shop.completeLook')}</h2>
+      <ProductGrid products={pairs} label={t('shop.completeLook')}/>
+    </section>}
 
     <section aria-labelledby="serupa" className="flex flex-col gap-4">
       <h2 id="serupa" className="type-heading text-text-1">{soldOut ? t('product.similarSoldOut') : t('product.similar')}</h2>

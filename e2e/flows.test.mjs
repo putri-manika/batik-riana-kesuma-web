@@ -77,7 +77,7 @@ for (const width of [390, 1280]) {
     it('renders all primary pages without horizontal overflow', async () => {
       const {page, errors} = await open(width, '/');
       await putInCart(page, [{productId: 'BRK-021', size: 'M', quantity: 1}]);
-      for (const path of ['/', '/katalog', '/produk/BRK-021', '/keranjang', '/checkout']) {
+      for (const path of ['/', '/katalog', '/produk/BRK-021', '/keranjang', '/checkout', '/pesanan', '/favorit']) {
         await page.goto(BASE + path, {waitUntil: 'networkidle'});
         await page.locator('h1').first().waitFor();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -123,6 +123,26 @@ for (const width of [390, 1280]) {
       await page.close();
     });
 
+    it('saves a favorite and lists it on the favorites page', async () => {
+      const {page, errors} = await open(width, '/produk/BRK-021');
+      await page.locator('main').getByRole('button', {name: /^Simpan .* ke favorit$/}).first().click();
+      await page.goto(`${BASE}/favorit`, {waitUntil: 'networkidle'});
+      await page.getByRole('heading', {name: 'Favorit'}).waitFor();
+      await page.getByRole('button', {name: 'Kirim daftar ke admin WhatsApp'}).waitFor();
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+
+    it('orders a made-to-order piece over WhatsApp instead of the cart', async () => {
+      const {page, errors} = await open(width, '/produk/BRK-001');
+      await page.getByText('Dibuat sesuai pesanan (PO)').first().waitFor();
+      const href = await page.getByRole('button', {name: 'Pesan lewat WhatsApp'}).first().getAttribute('href');
+      assert.match(href, /^https:\/\/wa\.me\/\d+\?text=.*BRK-001/);
+      assert.equal(await page.getByRole('button', {name: 'Tambah ke keranjang'}).count(), 0);
+      assert.deepEqual(errors, []);
+      await page.close();
+    });
+
     it('blocks an incomplete checkout, then creates a test order with a summary', async () => {
       const {page, errors} = await open(width);
       const {price, ...line} = await inStockLine();
@@ -136,6 +156,11 @@ for (const width of [390, 1280]) {
       await title.waitFor();
       const total = price + (price >= 1_000_000 ? 0 : 25_000);
       assert.ok(await page.getByText(rupiah(total)).last().isVisible(), `total ${rupiah(total)} shown`);
+      const id = (await title.textContent()).match(/BRK-[A-F0-9]{8}/)[0];
+      await page.getByText('Dari pesanan ini').waitFor();
+      await page.getByRole('button', {name: 'Cek pesanan'}).last().click();
+      await page.getByText(`Pesanan ${id}`).waitFor();
+      await page.getByText('Uji coba', {exact: true}).waitFor();
       assert.deepEqual(errors, []);
       await page.close();
     });
@@ -376,7 +401,7 @@ describe('chat at 390px', () => {
     assert.ok(href.startsWith('https://wa.me/6280000000000?text='), href);
     assert.match(decodeURIComponent(href), /Halo admin Batik Riana Kesuma, saya butuh bantuan: mau ngomong sama orang aja kak/);
     await ask(page, box, 'kecewa banget, pesanan saya belum sampe!!');
-    await log.getByText(/Maaf ya, pengalamannya jadi tidak enak/).waitFor();
+    await log.getByText(/Mohon maaf atas pengalaman yang kurang menyenangkan/).waitFor();
     assert.equal(await log.getByRole('button', {name: 'Hubungi admin'}).count(), 2);
     const url = 'https://wa.me/6280000000000?text=Halo%20admin%2C%20batik%20saya%20robek';
     recordChat(page, () => chatReply({text: 'Maaf atas ketidaknyamanannya.', intent: 'komplain', handoff: {text: 'Halo admin, batik saya robek', url}}));

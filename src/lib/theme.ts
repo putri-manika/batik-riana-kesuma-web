@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
+import {useHydrated} from './use-hydrated';
 
 export type Theme = 'light' | 'dark';
 
@@ -32,5 +33,6 @@ export function useTheme() {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
-  return {theme, setTheme, toggleTheme};
+  const hydrated = useHydrated();
+  return {theme: hydrated ? theme : 'light', setTheme, toggleTheme};
 }

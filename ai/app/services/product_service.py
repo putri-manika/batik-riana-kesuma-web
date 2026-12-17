@@ -149,4 +149,4 @@ def is_product_id(text: str) -> bool:
 
 def display_name(p: dict) -> str:
     """Nama tampilan: segmen pertama product_name (nama Shopee memuat beberapa judul dipisah '|')."""
-    return p["product_name"].split("|")[0].strip()
+    return p.get("display_name") or p["product_name"].split("|")[0].strip()

@@ -260,7 +260,7 @@ describe('chat', () => {
     assert.ok(search.body.products.length > 0);
     assert.ok(search.body.products.every((p: {category: string; price: number}) => p.category === 'kemeja-pria' && p.price <= 1_000_000));
     const emoji = await ask(appWith(), {message: '🙏🙏'}).expect(200);
-    assert.match(emoji.body.text, /Ada yang bisa aku bantu/);
+    assert.match(emoji.body.text, /ada yang bisa saya bantu/i);
   });
 
   it('ignores a product id that does not exist and says when a typed code is unknown', async () => {

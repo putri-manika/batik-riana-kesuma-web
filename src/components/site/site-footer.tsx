@@ -1,8 +1,6 @@
-import {useState, type FormEvent} from 'react';
 import {Link, useLocation} from 'react-router';
-import {ArrowRight, ArrowUpRight, Icon, Instagram, WhatsApp} from '@/components/glaze/icon';
-import {InputAction, InputControl, InputRoot, InputTrailing} from '@/components/glaze/ui/input';
-import {toast} from '@/components/glaze/ui/toast';
+import {ArrowUpRight, Icon, Instagram, WhatsApp} from '@/components/glaze/icon';
+import {Button} from '@/components/glaze/ui/button';
 import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
 import {showroomMapsUrl, STORE_LOCATIONS} from '@/data/showrooms';
 import {useLocale} from '@/lib/i18n/locale-context';
@@ -16,7 +14,6 @@ export function SiteFooter() {
   const {t} = useLocale();
   const labels = useLabels();
   const {pathname} = useLocation();
-  const [email, setEmail] = useState('');
 
   const groups = [
     {title: t('footer.shop'), links: [
@@ -37,27 +34,15 @@ export function SiteFooter() {
     {href: whatsappUrl(t('social.waGreeting')), label: WHATSAPP_DISPLAY, aria: t('social.whatsappAria'), icon: WhatsApp},
   ];
 
-  const subscribe = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.includes('@')) return toast.fail(t('footer.emailInvalid'));
-    toast.success(t('footer.thanks'));
-    setEmail('');
-  };
-
   return <footer data-theme="dark" className={cn(pathname !== '/' && 'mt-16')}>
     <ParangFrieze/>
     <div className="glaze bg-page text-text-1">
       <div className="mx-auto flex max-w-288 flex-col gap-14 px-4 pt-14 pb-20 sm:pb-16 md:gap-20 md:pt-20">
         <div className="grid gap-14 md:grid-cols-12 md:gap-16">
-          <form onSubmit={subscribe} className="flex flex-col gap-5 md:col-span-5">
+          <section aria-labelledby="footer-news" className="flex flex-col items-start gap-5 md:col-span-5">
             <h2 id="footer-news" className="type-title text-text-1">{t('footer.newsletter')}</h2>
-            <InputRoot size="lg">
-              <InputControl type="email" value={email} onChange={e => setEmail(e.currentTarget.value)} placeholder={t('footer.emailPlaceholder')} aria-labelledby="footer-news" autoComplete="email"/>
-              <InputTrailing>
-                <InputAction type="submit" variant="primary" aria-label={t('footer.subscribe')}><Icon icon={ArrowRight}/></InputAction>
-              </InputTrailing>
-            </InputRoot>
-          </form>
+            <Button render={<a href={whatsappUrl(t('footer.newsWa'))} target="_blank" rel="noreferrer"/>} nativeButton={false} size="lg"><Icon icon={WhatsApp}/>{t('footer.newsCta')}<Icon icon={ArrowUpRight}/></Button>
+          </section>
 
           <section aria-labelledby="footer-showroom" className="flex flex-col gap-3 md:col-span-7">
             <h2 id="footer-showroom" className="type-label text-text-2">{t('footer.showroom')}</h2>

@@ -1,10 +1,12 @@
 import axios, {isAxiosError} from 'axios';
 import type {AssistantAnswer, Handoff} from '@shared/assistant';
 import {answerFromCatalog} from '@shared/assistant';
-import type {Product, Size} from '@shared/catalog';
+import {priceFor, type Product, type Size} from '@shared/catalog';
+import {loyaltySummary, type LoyaltySummary} from '@shared/loyalty';
 import {shippingFor} from '@shared/pricing';
 import type {PickupLocationId} from '@shared/showrooms';
 import type {Locale} from '@/lib/i18n/locale';
+import {saveOrder, savedOrdersFor} from '@/lib/orders';
 
 // Express + Joi API (server/). In development Vite forwards /api to port 3000.
 // TODO-UPDATE-COMMENT: the API base path is now /api/v1
@@ -67,21 +69,46 @@ export function toApiError(err: unknown): ApiError {
 export async function placeTestOrder(payload: CheckoutPayload, lookup: (id: string) => Product | undefined): Promise<Order> {
   try {
     const res = await api.post<Order>('/orders', payload);
+    saveOrder(res.data, payload.phone);
     return res.data;
   } catch (err) {
     if (!unreachable(err)) throw toApiError(err);
     const items = payload.items.flatMap(i => {
       const p = lookup(i.productId);
-      return p ? [{productId: p.id, name: p.name, size: i.size, quantity: i.quantity, price: p.price, lineTotal: p.price * i.quantity}] : [];
+      return p ? [{productId: p.id, name: p.name, size: i.size, quantity: i.quantity, price: priceFor(p, i.size), lineTotal: priceFor(p, i.size) * i.quantity}] : [];
     });
     const subtotal = items.reduce((n, i) => n + i.lineTotal, 0);
     const shippingFee = shippingFor(subtotal, payload.shipping === 'ambil');
-    return {
+    const order: Order = {
       id: `BRK-${Date.now().toString(36).toUpperCase()}`, createdAt: new Date().toISOString(), status: 'test',
       shipping: payload.shipping, payment: payload.payment,
       pickupLocation: payload.shipping === 'ambil' ? payload.pickupLocation ?? null : null,
       items, subtotal, shippingFee, total: subtotal + shippingFee, local: true,
     };
+    saveOrder(order, payload.phone);
+    return order;
+  }
+}
+
+export async function lookupOrder(id: string, phone: string): Promise<Order | null> {
+  try {
+    const res = await api.get<Order>(`/orders/${encodeURIComponent(id)}`, {params: {phone}});
+    return res.data;
+  } catch (err) {
+    if (isAxiosError(err) && err.response?.status === 404) return null;
+    if (!unreachable(err)) throw toApiError(err);
+    const order = savedOrdersFor(phone).find(o => o.id === id);
+    return order ? {...order, local: true} : null;
+  }
+}
+
+export async function fetchLoyalty(phone: string): Promise<LoyaltySummary & {local?: boolean}> {
+  try {
+    const res = await api.get<LoyaltySummary>('/loyalty', {params: {phone}});
+    return res.data;
+  } catch (err) {
+    if (!unreachable(err)) throw toApiError(err);
+    return {...loyaltySummary(phone, savedOrdersFor(phone).filter(o => o.status !== 'void').map(o => o.total)), local: true};
   }
 }
 

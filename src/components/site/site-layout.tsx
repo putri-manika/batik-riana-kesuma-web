@@ -20,7 +20,7 @@ export function SiteLayout() {
       {t('layout.skip')}
     </a>
     <SiteHeader/>
-    <main id="main-content" className="flex-1">
+    <main id="main-content" className="min-h-dvh flex-1">
       <ErrorBoundary key={pathname}>
         <Suspense fallback={RouteFallback}>
           <Outlet/>

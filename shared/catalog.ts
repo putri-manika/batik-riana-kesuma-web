@@ -143,6 +143,8 @@ export const seedProducts: Product[] = dataset.map(fromDataset);
 
 export const variantPrices = dataset.flatMap(r => ('variants' in r ? r.variants : []).map(v => v.price_idr));
 
+export const priceFor = (p: Product, size: string) => p.variants?.find(v => v.size === size)?.price ?? p.price;
+
 export const inStockSizes = (p: Product) => sizeOrder.filter(s => (p.stock[s] ?? 0) > 0);
 export const totalStock = (p: Product) => Object.values(p.stock).reduce((a, b) => a + (b ?? 0), 0);
 

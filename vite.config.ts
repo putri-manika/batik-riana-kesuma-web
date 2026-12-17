@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import {defineConfig, type Plugin} from 'vite';
+import Beasties from 'beasties';
+import {build, defineConfig, type Plugin} from 'vite';
 import {formatRupiah} from './shared/format.ts';
 import {
   absoluteUrl,
@@ -49,6 +51,43 @@ const occasionLabelByName: Record<string, string> = {
 
 const SEO_HEAD_RE = /<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/;
 
+const alias = {
+  '@shared': path.resolve(import.meta.dirname, './shared'),
+  '@': path.resolve(import.meta.dirname, './src'),
+};
+
+async function buildRenderer(): Promise<(path: string) => Promise<string>> {
+  const outDir = path.resolve(import.meta.dirname, 'node_modules/.prerender');
+  await build({
+    configFile: false,
+    logLevel: 'warn',
+    plugins: [react()],
+    resolve: {alias},
+    build: {ssr: 'src/entry-server.tsx', outDir, emptyOutDir: true, copyPublicDir: false},
+  });
+  const entry = await import(pathToFileURL(path.join(outDir, 'entry-server.js')).href) as {render: (path: string) => Promise<string>};
+  return entry.render;
+}
+
+function loadScriptsAfterPaint(html: string): string {
+  const scripts: string[] = [];
+  const stripped = html.replace(/\s*<(?:script type="module"|link rel="modulepreload") crossorigin (?:src|href)="([^"]+)">(?:<\/script>)?/g, (_, url: string) => {
+    scripts.push(url);
+    return '';
+  });
+  return stripped.replace('</body>', () => `<script>
+      (() => {
+        const load = () => ${JSON.stringify(scripts)}.forEach((href, i) => {
+          if (!i) return import(href);
+          document.head.append(Object.assign(document.createElement('link'), {rel: 'modulepreload', crossOrigin: '', href}));
+        });
+        if ('client' in document.documentElement.dataset) load();
+        else requestAnimationFrame(() => setTimeout(load));
+      })();
+    </script>
+  </body>`);
+}
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -77,7 +116,7 @@ function seoStaticArtifactsPlugin(): Plugin {
       rootDir = config.root;
       outDir = path.resolve(config.root, config.build.outDir);
     },
-    closeBundle() {
+    async closeBundle() {
       const indexPath = path.join(outDir, 'index.html');
       if (!fs.existsSync(indexPath)) return;
 
@@ -91,14 +130,24 @@ function seoStaticArtifactsPlugin(): Plugin {
         fs.readFileSync(path.join(rootDir, 'shared/data/catalog.json'), 'utf8'),
       ) as RawCatalogItem[];
 
-      const writeRouteHtml = (relFile: string, seo: PageSeo) => {
+      const render = await buildRenderer();
+      const beasties = new Beasties({path: outDir, preload: 'media', pruneSource: false, logLevel: 'warn'});
+
+      const writeRouteHtml = async (relFile: string, seo: PageSeo, pagePath?: string) => {
         const target = path.join(outDir, relFile);
+        let html = replaceSeoBlock(template, seo, siteUrl);
+        if (pagePath) {
+          const body = await render(pagePath);
+          html = await beasties.process(loadScriptsAfterPaint(html)
+            .replace('<html ', () => `<html data-page="${pagePath}" `)
+            .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
+        }
         fs.mkdirSync(path.dirname(target), {recursive: true});
-        fs.writeFileSync(target, replaceSeoBlock(template, seo, siteUrl), 'utf8');
+        fs.writeFileSync(target, html, 'utf8');
       };
 
       // 1. Enrich index.html with Home JSON-LD and canonical for the configured site URL
-      writeRouteHtml('index.html', buildHomeSeo('id', siteUrl));
+      await writeRouteHtml('index.html', buildHomeSeo('id', siteUrl), '/');
 
       // 2. Static route snapshots under /_seo/ + Netlify _redirects so uppercase product IDs
       //    serve HTTP 200 directly without Netlify's case-normalization 301 redirect.
@@ -107,7 +156,7 @@ function seoStaticArtifactsPlugin(): Plugin {
           path: '/tentang',
           file: '_seo/tentang.html',
           title: 'Tentang Batik Riana Kesuma',
-          description: 'Cerita Batik Riana Kesuma, pengrajin batik tulis dan cap di Solo dan Lasem, serta daftar showroom di Solo, Jakarta, Surabaya, dan Tangerang.',
+          description: 'Batik Riana Kesuma, brand fashion batik asal Solo yang dirintis Ibu Riana Kusuma, dengan showroom di Bintaro dan Solo serta counter di Jakarta dan Surabaya.',
           pageType: 'AboutPage' as const,
           priority: '0.7',
         },
@@ -115,15 +164,15 @@ function seoStaticArtifactsPlugin(): Plugin {
           path: '/panduan',
           file: '_seo/panduan.html',
           title: 'Panduan ukuran & perawatan',
-          description: 'Tabel ukuran resmi kemeja dan busana Batik Riana Kesuma untuk wanita dan pria, serta cara merawat batik tulis, cap, katun, dan sutra.',
+          description: 'Tabel ukuran resmi kemeja dan busana Batik Riana Kesuma untuk wanita dan pria, serta cara mencuci dan menjemur batik.',
           pageType: 'WebPage' as const,
           priority: '0.7',
         },
         {
           path: '/pengiriman-retur',
           file: '_seo/pengiriman-retur.html',
-          title: 'Pengiriman & tukar ukuran',
-          description: 'Informasi ongkos kirim, gratis ongkir mulai Rp 1.000.000, ambil di showroom, garansi tukar ukuran 7 hari, dan ketentuan pre-order Batik Riana Kesuma.',
+          title: 'Pengiriman & pengembalian',
+          description: 'Ongkos kirim, ambil di showroom, syarat pengembalian, dan ketentuan pre-order Batik Riana Kesuma.',
           pageType: 'WebPage' as const,
           priority: '0.6',
         },
@@ -131,7 +180,7 @@ function seoStaticArtifactsPlugin(): Plugin {
           path: '/privasi',
           file: '_seo/privasi.html',
           title: 'Privasi & ketentuan',
-          description: 'Kebijakan privasi data pelanggan dan syarat ketentuan berbelanja di Batik Riana Kesuma.',
+          description: 'Data yang disimpan prototipe toko Batik Riana Kesuma dan cara memakainya.',
           pageType: 'WebPage' as const,
           priority: '0.4',
         },
@@ -141,21 +190,26 @@ function seoStaticArtifactsPlugin(): Plugin {
         '/katalog /_seo/katalog.html 200',
         '/keranjang /_seo/keranjang.html 200',
         '/checkout /_seo/checkout.html 200',
+        '/pesanan /_seo/pesanan.html 200',
+        '/favorit /_seo/favorit.html 200',
         '/pos /_seo/pos.html 200',
         '/pos/masuk /_seo/pos-masuk.html 200',
         ...staticPages.map(p => `${p.path} /${p.file} 200`),
       ];
 
-      writeRouteHtml(
+      await writeRouteHtml(
         '_seo/katalog.html',
         buildCatalogSeo({title: 'Semua koleksi', totalCount: rawCatalog.length, locale: 'id'}, siteUrl),
+        '/katalog',
       );
-      writeRouteHtml('_seo/keranjang.html', buildNoIndexSeo('Keranjang', '/keranjang', 'id'));
-      writeRouteHtml('_seo/checkout.html', buildNoIndexSeo('Checkout', '/checkout', 'id'));
-      writeRouteHtml('_seo/pos.html', buildNoIndexSeo('Kasir', '/pos', 'id'));
-      writeRouteHtml('_seo/pos-masuk.html', buildNoIndexSeo('Masuk kasir', '/pos/masuk', 'id'));
+      await writeRouteHtml('_seo/keranjang.html', buildNoIndexSeo('Keranjang', '/keranjang', 'id'), '/keranjang');
+      await writeRouteHtml('_seo/checkout.html', buildNoIndexSeo('Checkout', '/checkout', 'id'), '/checkout');
+      await writeRouteHtml('_seo/pesanan.html', buildNoIndexSeo('Cek pesanan', '/pesanan', 'id'), '/pesanan');
+      await writeRouteHtml('_seo/favorit.html', buildNoIndexSeo('Favorit', '/favorit', 'id'), '/favorit');
+      await writeRouteHtml('_seo/pos.html', buildNoIndexSeo('Kasir', '/pos', 'id'));
+      await writeRouteHtml('_seo/pos-masuk.html', buildNoIndexSeo('Masuk kasir', '/pos/masuk', 'id'));
       for (const page of staticPages) {
-        writeRouteHtml(
+        await writeRouteHtml(
           page.file,
           buildStaticPageSeo({
             title: page.title,
@@ -164,6 +218,7 @@ function seoStaticArtifactsPlugin(): Plugin {
             pageType: page.pageType,
             locale: 'id',
           }, siteUrl),
+          page.path,
         );
       }
 
@@ -208,7 +263,7 @@ function seoStaticArtifactsPlugin(): Plugin {
         );
 
         const slug = item.product_id.toLowerCase();
-        writeRouteHtml(`_seo/produk/${slug}.html`, seo);
+        await writeRouteHtml(`_seo/produk/${slug}.html`, seo, `/produk/${item.product_id}`);
         redirectLines.push(`/produk/${item.product_id} /_seo/produk/${slug}.html 200`);
         if (slug !== item.product_id) {
           redirectLines.push(`/produk/${slug} /_seo/produk/${slug}.html 200`);
@@ -230,7 +285,7 @@ function seoStaticArtifactsPlugin(): Plugin {
         );
       }
 
-      writeRouteHtml('404.html', buildNoIndexSeo('Halaman tidak ditemukan', '/404', 'id'));
+      await writeRouteHtml('404.html', buildNoIndexSeo('Halaman tidak ditemukan', '/404', 'id'));
       redirectLines.push('/produk/* /404.html 404');
 
       // TODO-UPDATE-COMMENT: _redirects now also answers unknown /produk/* ids with a real 404 that renders the SPA not-found page
@@ -265,10 +320,7 @@ function seoStaticArtifactsPlugin(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), seoStaticArtifactsPlugin()],
   resolve: {
-    alias: {
-      '@shared': path.resolve(import.meta.dirname, './shared'),
-      '@': path.resolve(import.meta.dirname, './src'),
-    },
+    alias,
   },
   server: {
     // In development the API runs on port 3000 (npm run dev in server/).

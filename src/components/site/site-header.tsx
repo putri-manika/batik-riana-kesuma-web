@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {useLocation, useSearchParams} from 'react-router';
-import {Bag, Dark, Icon, Light, Menu, Search} from '@/components/glaze/icon';
+import {Bag, Dark, Heart, Icon, Light, Menu, Search} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
 import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
@@ -10,6 +10,8 @@ import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
+import {useHydrated} from '@/lib/use-hydrated';
+import {useWishlist} from '@/lib/wishlist';
 import {BrandLogo} from '@/components/site/brand-logo';
 import {SiteSearch} from '@/components/site/site-search';
 import {FloatingCart} from '@/components/shop/floating-cart';
@@ -17,6 +19,7 @@ import {flyToCart, type CartAddDetail} from '@/lib/fly-to-cart';
 
 export function SiteHeader() {
   const {count} = useCart();
+  const favorites = useWishlist().length;
   const {theme, toggleTheme} = useTheme();
   const {t, locale, toggleLocale} = useLocale();
   const labels = useLabels();
@@ -29,7 +32,9 @@ export function SiteHeader() {
   const [heroSearch, setHeroSearch] = useState<{path: string; shown: boolean}>({path: '/', shown: true});
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [firstCount] = useState(count);
+  const hydrated = useHydrated();
+  const [firstCount, setFirstCount] = useState<number | null>(null);
+  if (hydrated && firstCount === null) setFirstCount(count);
   const [held, setHeld] = useState<number | null>(null);
   const [bouncing, setBouncing] = useState(false);
   const shown = held ?? count;
@@ -43,6 +48,7 @@ export function SiteHeader() {
     {href: '/tentang', label: t('nav.about')},
     {href: '/panduan', label: t('nav.guide')},
     {href: '/keranjang', label: t('nav.cart')},
+    {href: '/pesanan', label: t('orders.title')},
   ];
   const categoryLinks = [
     {href: `/katalog?kategori=${IFW_COLLECTION_SLUG}`, label: t('catalog.ifwTab')},
@@ -162,13 +168,19 @@ export function SiteHeader() {
           aria-label={t('search.label')}
           onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
         ><Icon icon={Search} size={16}/></Button>
+        {favorites > 0 && <Button render={<a {...link('/favorit')} aria-current={isActive('/favorit') ? 'page' : undefined}/>} nativeButton={false} variant="ghost" size="icon" aria-label={t('nav.favoritesAria', {count: favorites})}>
+          <span className="relative inline-flex">
+            <Icon icon={Heart} size={16}/>
+            <span aria-hidden className="absolute -end-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse">{favorites}</span>
+          </span>
+        </Button>}
         <Button render={<a {...link('/keranjang', {viewTransition: true})}/>} nativeButton={false} variant="ghost" size="icon" className="hidden md:inline-flex" aria-label={t('nav.cartAria', {count})}>
           <span ref={bagRef} className="relative inline-flex">
             <Icon icon={Bag} size={16}/>
             {shown > 0 && <span
               key={shown}
               aria-hidden
-              className={cn('absolute -end-2.5 -top-2 flex h-4 min-w-4 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse', shown !== firstCount && 'count-pop')}
+              className={cn('absolute -end-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse', shown !== firstCount && 'count-pop')}
             >{shown}</span>}
           </span>
         </Button>
