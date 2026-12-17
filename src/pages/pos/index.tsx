@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useState} from 'react';
 import {Navigate, useNavigate} from 'react-router';
 import {SHOWROOMS, type PosSale, type PosSummary, type ShowroomName} from '@shared/pos';
 import {buildNoIndexSeo} from '@shared/seo';
-import {Dark, Globe, Icon, Light, LogOut, Store, UserAvatar, Users} from '@/components/glaze/icon';
+import {Dark, Globe, Icon, Light, LogOut, Retry, Store, UserAvatar, Users} from '@/components/glaze/icon';
 import {Badge} from '@/components/glaze/ui/badge';
 import {Button} from '@/components/glaze/ui/button';
 import {DataList, DataListItem, DataListLabel, DataListValue} from '@/components/glaze/ui/data-list';
@@ -26,12 +26,15 @@ import {StockView} from '@/components/pos/stock-view';
 import {SummaryView} from '@/components/pos/summary-view';
 import {TransactionsView} from '@/components/pos/transactions-view';
 import {BrandLogo} from '@/components/site/brand-logo';
+import {toast} from '@/components/glaze/ui/toast';
 import {totalStock} from '@/data/products';
+import {ApiError} from '@/lib/api';
 import {usePosAuth} from '@/lib/auth-client';
 import {useCatalog} from '@/lib/catalog';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
-import {getPosSummary} from '@/lib/pos-api';
+import {getPosConfig, getPosSummary, resetPosDemo} from '@/lib/pos-api';
+import {resetDemoHeldOrders} from '@/lib/pos-held';
 import {useTheme} from '@/lib/theme';
 import {usePageSeo} from '@/lib/use-seo';
 
@@ -46,7 +49,7 @@ export function PosPage() {
   const {theme, toggleTheme} = useTheme();
   const navigate = useNavigate();
   const {user, loading, signOut} = usePosAuth();
-  const {products} = useCatalog();
+  const {products, refresh: refreshCatalog} = useCatalog();
   usePageSeo(buildNoIndexSeo(t('pos.title'), '/pos', locale));
 
   const [tab, setTab] = useState<PosTab>('register');
@@ -54,6 +57,8 @@ export function PosPage() {
   const [staffOpen, setStaffOpen] = useState(false);
   const [stockTargetId, setStockTargetId] = useState<string | null>(null);
   const [refreshSignal, setRefreshSignal] = useState(0);
+  const [heldResetKey, setHeldResetKey] = useState(0);
+  const [demoAvailable, setDemoAvailable] = useState(false);
   const [pendingOnlineCount, setPendingOnlineCount] = useState(0);
   const [printTarget, setPrintTarget] = useState<PrintTarget>(null);
 
@@ -64,6 +69,14 @@ export function PosPage() {
     () => products.filter(p => totalStock(p) <= 3 || Object.values(p.stock).some(v => (v ?? 0) <= 1)).length,
     [products],
   );
+
+  useEffect(() => {
+    let active = true;
+    getPosConfig()
+      .then(cfg => { if (active) setDemoAvailable(cfg.demoAvailable); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -77,6 +90,19 @@ export function PosPage() {
   const bumpRefresh = useCallback(() => {
     setRefreshSignal(n => n + 1);
   }, []);
+
+  const handleResetDemo = useCallback(async () => {
+    try {
+      await resetPosDemo();
+      resetDemoHeldOrders(activeShowroom);
+      setHeldResetKey(k => k + 1);
+      bumpRefresh();
+      await refreshCatalog();
+      toast.success(t('pos.demoResetDone'));
+    } catch (err) {
+      toast.fail(err instanceof ApiError ? err.message : 'Gagal mereset data demo.');
+    }
+  }, [activeShowroom, bumpRefresh, refreshCatalog, t]);
 
   const triggerPrint = useCallback((target: NonNullable<PrintTarget>) => {
     setPrintTarget(target);
@@ -171,6 +197,10 @@ export function PosPage() {
                     <Icon icon={Users}/>
                     {t('pos.manageStaff')}
                   </DropdownMenuItem>}
+                  {isOwner && demoAvailable && <DropdownMenuItem onClick={() => void handleResetDemo()}>
+                    <Icon icon={Retry}/>
+                    {t('pos.resetDemo')}
+                  </DropdownMenuItem>}
                   <DropdownMenuItem onClick={() => navigate('/')}>
                     <Icon icon={Store}/>
                     {t('pos.viewStore')}
@@ -202,6 +232,8 @@ export function PosPage() {
       <main className="flex flex-1 flex-col">
         {tab === 'register' && <RegisterView
           showroom={activeShowroom}
+          demoAvailable={demoAvailable}
+          heldResetKey={heldResetKey}
           onSaleCreated={() => bumpRefresh()}
           onPrintSale={sale => triggerPrint({kind: 'sale', sale})}
         />}

@@ -1,7 +1,8 @@
 import pg from 'pg';
-import type {Product, Size} from '../../../shared/catalog';
+import {seedProducts, type Product, type Size} from '../../../shared/catalog';
 import {normalizePhone} from '../../../shared/loyalty';
 import type {OrderChannel, OrderPaymentMethod, OrderStatus, PosSale, StockAdjustment} from '../../../shared/pos';
+import {createDemoAdjustments, createDemoSales} from './demo-seed';
 import {buildOrder, buildPosSale, computeSummaryFromSales, newAdjustmentId, rangeStartDate} from './order';
 import {ConflictError, type Order, type Store} from './types';
 
@@ -470,6 +471,60 @@ export function createPostgresStore(connectionString: string): Store & {pool: pg
         'INSERT INTO chat_messages (message, product_id, lang, reply, product_ids, source, reason, intent) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
         [l.message, l.productId, l.lang, l.reply, l.productIds, l.source, l.reason, l.intent],
       );
+    },
+    async resetDemo() {
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query('DELETE FROM stock_adjustments');
+        await client.query('DELETE FROM orders');
+        for (const p of seedProducts) {
+          await client.query('DELETE FROM product_stock WHERE product_id = $1', [p.id]);
+          for (const [size, qty] of Object.entries(p.stock)) {
+            await client.query(
+              'INSERT INTO product_stock (product_id, size, quantity) VALUES ($1,$2,$3)',
+              [p.id, size, qty],
+            );
+          }
+        }
+        const demoSales = createDemoSales(seedProducts);
+        for (const s of demoSales) {
+          const c = s.customer;
+          await client.query(
+            `INSERT INTO orders (
+               id, created_at, channel, status, name, phone, email, address, city,
+               shipping, payment, payment_ref, note, subtotal, discount, discount_reason,
+               shipping_fee, total, amount_tendered, change_due, showroom, cashier_id, cashier_name,
+               voided_at, void_reason, voided_by, pickup_location
+             ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)`,
+            [
+              s.id, s.createdAt, s.channel, s.status, c.name, c.phone, c.email, c.address, c.city,
+              s.shipping, s.payment, s.paymentRef, s.note, s.subtotal, s.discount, s.discountReason,
+              s.shippingFee, s.total, s.amountTendered, s.changeDue, s.showroom, s.cashierId, s.cashierName,
+              s.voidedAt, s.voidReason, s.voidedBy, s.id === 'BRK-DEMO0001' ? 'solo' : null,
+            ],
+          );
+          for (const i of s.items) {
+            await client.query(
+              'INSERT INTO order_items (order_id, product_id, name, size, quantity, price, line_total) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+              [s.id, i.productId, i.name, i.size, i.quantity, i.price, i.lineTotal],
+            );
+          }
+        }
+        for (const a of createDemoAdjustments(seedProducts)) {
+          await client.query(
+            `INSERT INTO stock_adjustments (id, created_at, product_id, size, previous, quantity, delta, reason, actor_id, actor_name)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+            [a.id, a.createdAt, a.productId, a.size, a.previous, a.quantity, a.delta, a.reason, a.actorId, a.actorName],
+          );
+        }
+        await client.query('COMMIT');
+      } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+      } finally {
+        client.release();
+      }
     },
     async ping() {
       try { await pool.query('SELECT 1'); return true; } catch { return false; }

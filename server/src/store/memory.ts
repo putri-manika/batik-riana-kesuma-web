@@ -1,6 +1,7 @@
 import {seedProducts, type Product} from '../../../shared/catalog';
 import {normalizePhone} from '../../../shared/loyalty';
 import type {PosSale, StockAdjustment} from '../../../shared/pos';
+import {createDemoAdjustments, createDemoSales} from './demo-seed';
 import {buildOrder, buildPosSale, computeSummaryFromSales, filterPosSales, newAdjustmentId, orderToPosSale} from './order';
 import {ConflictError, type ChatLog, type Order, type Store} from './types';
 
@@ -28,12 +29,31 @@ function toPublicOrder(s: PosSale, pickupLocation: Order['pickupLocation']): Ord
 }
 
 // In-memory store for local runs and tests. Data resets when the server restarts.
-export function createMemoryStore(seed: Product[] = seedProducts): Store {
-  const products = new Map(seed.map(p => [p.id, structuredClone(p)]));
+export function createMemoryStore(seed: Product[] = seedProducts, opts: {seedDemo?: boolean} = {}): Store {
+  const products = new Map<string, Product>();
   const sales = new Map<string, PosSale>();
   const pickups = new Map<string, Order['pickupLocation']>();
   const adjustments: StockAdjustment[] = [];
   const chats: ChatLog[] = [];
+
+  const populate = () => {
+    products.clear();
+    sales.clear();
+    pickups.clear();
+    adjustments.length = 0;
+    for (const p of seed) {
+      products.set(p.id, structuredClone(p));
+    }
+    if (opts.seedDemo) {
+      for (const s of createDemoSales(seed)) {
+        sales.set(s.id, s);
+      }
+      pickups.set('BRK-DEMO0001', 'solo');
+      adjustments.push(...createDemoAdjustments(seed));
+    }
+  };
+
+  populate();
 
   return {
     kind: 'memory',
@@ -128,6 +148,9 @@ export function createMemoryStore(seed: Product[] = seedProducts): Store {
       return computeSummaryFromSales([...sales.values()], [...products.values()], range, showroom ?? 'all');
     },
     async saveChat(log) { chats.push(structuredClone(log)); },
+    async resetDemo() {
+      populate();
+    },
     async ping() { return true; },
     async close() {},
   };

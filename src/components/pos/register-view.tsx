@@ -62,9 +62,10 @@ import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {createPosSale} from '@/lib/pos-api';
-import {readHeldOrders, removeHeldOrder, saveHeldOrder} from '@/lib/pos-held';
-import {ReceiptView} from './receipt-view';
+import {ensureDemoHeldOrders, removeHeldOrder, saveHeldOrder} from '@/lib/pos-held';
 import {posReceiptWhatsappUrl} from '@/lib/pos-receipt';
+import {QrisCodeSvg} from './qris-preview';
+import {ReceiptView} from './receipt-view';
 
 type SlipLine = {
   product: Product;
@@ -73,6 +74,7 @@ type SlipLine = {
 };
 
 type SlipProps = {
+  showroom: ShowroomName;
   lines: SlipLine[];
   piecesCount: number;
   heldCount: number;
@@ -96,10 +98,12 @@ type SlipProps = {
   onOpenHold: () => void;
   onOpenCustomer: () => void;
   onOpenDiscount: () => void;
+  onOpenQris: () => void;
   onSubmitSale: () => void;
 };
 
 function OrderSlipBody({
+  showroom,
   lines,
   piecesCount,
   heldCount,
@@ -123,6 +127,7 @@ function OrderSlipBody({
   onOpenHold,
   onOpenCustomer,
   onOpenDiscount,
+  onOpenQris,
   onSubmitSale,
 }: SlipProps) {
   const {t} = useLocale();
@@ -267,13 +272,27 @@ function OrderSlipBody({
               </span>
             </div>}
           </div>
-        : <Input
-            size="sm"
-            value={paymentRef}
-            onValueChange={onPaymentRefChange}
-            placeholder={t('pos.paymentRef')}
-            aria-label={t('pos.paymentRef')}
-          />}
+        : <div className="flex flex-col gap-2">
+            {payment === 'qris' && total > 0 && <div className="panel flex items-center gap-3 p-2.5">
+              <div className="shrink-0 rounded-tag border border-line-faint bg-page p-1.5">
+                <QrisCodeSvg payload={`${showroom}:${total}:${piecesCount}`} className="size-12"/>
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="type-label-sm text-text-1">{t('pos.paymentQris')}</p>
+                <p className="type-caption text-text-2 data">{formatRupiah(total)}</p>
+              </div>
+              <Button variant="secondary" size="sm" onClick={onOpenQris}>
+                {t('pos.qrisExpand')}
+              </Button>
+            </div>}
+            <Input
+              size="sm"
+              value={paymentRef}
+              onValueChange={onPaymentRefChange}
+              placeholder={t('pos.paymentRef')}
+              aria-label={t('pos.paymentRef')}
+            />
+          </div>}
 
       <div className="flex flex-col gap-1 border-t border-line-faint pt-2">
         {discountAmount > 0 && <>
@@ -308,10 +327,14 @@ function OrderSlipBody({
 
 export function RegisterView({
   showroom,
+  demoAvailable = false,
+  heldResetKey = 0,
   onSaleCreated,
   onPrintSale,
 }: {
   showroom: ShowroomName;
+  demoAvailable?: boolean;
+  heldResetKey?: number;
   onSaleCreated: (sale: PosSale) => void;
   onPrintSale: (sale: PosSale) => void;
 }) {
@@ -337,15 +360,16 @@ export function RegisterView({
   const [customerPhone, setCustomerPhone] = useState('');
   const [orderNote, setOrderNote] = useState('');
 
-  const [heldState, setHeldState] = useState<{showroom: string; items: HeldOrder[]}>(() => ({
-    showroom,
-    items: readHeldOrders(showroom),
-  }));
-  const heldOrders = heldState.showroom === showroom ? heldState.items : readHeldOrders(showroom);
-  const setHeldOrders = (items: HeldOrder[]) => setHeldState({showroom, items});
+  const [heldRev, setHeldRev] = useState(0);
+  const heldOrders = useMemo(() => {
+    void heldRev;
+    void heldResetKey;
+    return ensureDemoHeldOrders(showroom, demoAvailable);
+  }, [showroom, demoAvailable, heldRev, heldResetKey]);
   const [mobileSlipOpen, setMobileSlipOpen] = useState(false);
   const [customerOpen, setCustomerOpen] = useState(false);
   const [discountOpen, setDiscountOpen] = useState(false);
+  const [qrisOpen, setQrisOpen] = useState(false);
   const [holdDialogOpen, setHoldDialogOpen] = useState(false);
   const [heldSheetOpen, setHeldSheetOpen] = useState(false);
   const [sizePickProduct, setSizePickProduct] = useState<Product | null>(null);
@@ -450,6 +474,7 @@ export function RegisterView({
         note: orderNote,
       });
       clearSlip();
+      setQrisOpen(false);
       setMobileSlipOpen(false);
       setCompletedSale(sale);
       onSaleCreated(sale);
@@ -541,7 +566,7 @@ export function RegisterView({
   const saveHold = () => {
     if (!lines.length) return;
     const label = holdLabel.trim() || customerName.trim() || `${lines.length} SKU`;
-    const next = saveHeldOrder({
+    saveHeldOrder({
       id: `HOLD-${Date.now().toString(36).toUpperCase()}`,
       createdAt: new Date().toISOString(),
       label,
@@ -554,7 +579,7 @@ export function RegisterView({
       customerPhone,
       note: orderNote,
     });
-    setHeldOrders(next);
+    setHeldRev(r => r + 1);
     setHoldLabel('');
     setHoldDialogOpen(false);
     clearSlip();
@@ -576,15 +601,18 @@ export function RegisterView({
     setCustomerName(held.customerName);
     setCustomerPhone(held.customerPhone);
     setOrderNote(held.note);
-    setHeldOrders(removeHeldOrder(held.id, showroom));
+    removeHeldOrder(held.id, showroom);
+    setHeldRev(r => r + 1);
     setHeldSheetOpen(false);
   };
 
   const deleteHeld = (id: string) => {
-    setHeldOrders(removeHeldOrder(id, showroom));
+    removeHeldOrder(id, showroom);
+    setHeldRev(r => r + 1);
   };
 
   const slipProps: SlipProps = {
+    showroom,
     lines,
     piecesCount,
     heldCount: heldOrders.length,
@@ -611,6 +639,7 @@ export function RegisterView({
     },
     onOpenCustomer: openCustomerModal,
     onOpenDiscount: openDiscountModal,
+    onOpenQris: () => setQrisOpen(true),
     onSubmitSale: () => void submitSale(),
   };
 
@@ -904,6 +933,44 @@ export function RegisterView({
         </DialogBody>
         <DialogFooter>
           <DialogClose>{t('pos.close')}</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+
+    <Dialog open={qrisOpen} onOpenChange={setQrisOpen}>
+      <DialogContent size="sm">
+        <DialogHeader>
+          <DialogTitle>{t('pos.qrisPreviewTitle')}</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <div className="panel flex flex-col items-center gap-3 p-4 text-center">
+            <p className="type-label text-text-1">{t('brand')}</p>
+            <p className="type-caption text-text-2">{showroom}</p>
+            <div className="rounded-panel border border-line-faint bg-page p-3">
+              <QrisCodeSvg payload={`${showroom}:${total}:${piecesCount}`} className="size-44"/>
+            </div>
+            <p className="type-heading text-text-1 data">{formatRupiah(total)}</p>
+          </div>
+          <Field>
+            <FieldLabel>{t('pos.paymentRef')}</FieldLabel>
+            <Input
+              size="sm"
+              value={paymentRef}
+              onValueChange={setPaymentRef}
+              placeholder="QR-904812"
+            />
+          </Field>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose>{t('pos.cancel')}</DialogClose>
+          <DialogAction
+            disabled={!canSubmit}
+            pending={submitting}
+            pendingLabel={t('pos.charging')}
+            onAction={submitSale}
+          >
+            {t('pos.qrisConfirm')}
+          </DialogAction>
         </DialogFooter>
       </DialogContent>
     </Dialog>

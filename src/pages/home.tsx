@@ -155,22 +155,10 @@ export function HomePage() {
     <div className="relative flex flex-col gap-16 pb-16 md:gap-20 md:pb-20">
       <KawungHeroWeave/>
       <section className="relative">
-        <div className={`${fullBleed} grid items-center gap-6 pt-12 pb-6 md:grid-cols-12 md:gap-x-12 md:pt-16 md:pb-8`}>
-          <div className="flex flex-col items-center gap-6 text-center md:col-span-7 md:items-start md:text-start">
-            <h1 className="type-display text-text-1">{t('home.title')}</h1>
-            <HeroSearch/>
-          </div>
-          <div className="order-last overflow-hidden rounded-panel bg-field md:order-none md:col-span-5">
-            <img
-              src="/images/campaign/spotlight-1.webp"
-              alt={t('home.spotlightPhoto')}
-              width={720}
-              height={1280}
-              decoding="async"
-              className="aspect-4/3 size-full object-cover object-top campaign-photo md:aspect-4/5"
-            />
-          </div>
-          <nav aria-label={t('home.categoriesAria')} className="w-full pt-4 md:col-span-12">
+        <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 pt-12 pb-6 text-center md:pt-20 md:pb-8">
+          <h1 className="type-display text-text-1">{t('home.title')}</h1>
+          <HeroSearch/>
+          <nav aria-label={t('home.categoriesAria')} className="w-full pt-4">
             <ul className="category-list -mx-4 flex gap-x-6 gap-y-5 overflow-x-auto px-4 pt-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
               {categories.map(category => <li key={category} className="shrink-0">
                 <Link to={`/katalog?kategori=${category}`} className="category-chip flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">

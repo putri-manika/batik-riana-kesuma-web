@@ -307,10 +307,11 @@ export function createAuthController({store, corsOrigin = '*', baseURL, secret}:
 
   let seedPromise: Promise<void> | null = null;
   const ensureSeeded = async () => {
-    if (store.kind !== 'memory') return;
+    const shouldSeed = store.kind === 'memory' || process.env.POS_DEMO_MODE === '1';
+    if (!shouldSeed) return;
     if (!seedPromise) {
       seedPromise = (async () => {
-        if (memoryDb.user.length > 0) return;
+        if ((await countUsers()) > 0) return;
         await createStaff({
           name: 'Riana Kesuma',
           email: DEV_OWNER_EMAIL,

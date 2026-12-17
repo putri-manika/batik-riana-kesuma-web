@@ -16,8 +16,10 @@ function findChrome() {
       for (const rel of [
         'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
         'chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+        'chrome-mac/Chromium.app/Contents/MacOS/Chromium',
         'chrome-headless-shell-mac-arm64/chrome-headless-shell',
         'chrome-headless-shell-mac-x64/chrome-headless-shell',
+        'chrome-mac/headless_shell',
         'chrome-headless-shell-linux/chrome-headless-shell',
         'chrome-linux/chrome',
       ]) {
@@ -58,7 +60,7 @@ async function assertNoOverflow(page, label) {
 }
 
 describe('POS end-to-end with Better Auth', () => {
-  it('completes login, register checkout, hold/resume, void, stock adjust, summary, staff, and sign-out at 1280px', async () => {
+  it('completes demo owner flow, QRIS preview, hold/resume, void, stock, summary, reset, and cashier RBAC at 1280px', async () => {
     const {context, page, errors} = await openContext(1280);
 
     // Unauthenticated /pos redirects to /pos/masuk
@@ -67,13 +69,19 @@ describe('POS end-to-end with Better Auth', () => {
     await page.getByRole('heading', {name: 'Masuk kasir'}).waitFor();
     await assertNoOverflow(page, '/pos/masuk at 1280px');
 
-    // Sign in with 1-tap demo owner account via Better Auth
-    await page.getByRole('button', {name: 'Akun demo'}).click();
+    // Sign in with 1-tap Demo owner button via Better Auth
+    await page.getByRole('button', {name: 'Demo owner'}).click();
     await page.waitForURL('**/pos');
     await page.getByRole('heading', {name: 'Pesanan'}).waitFor();
     await assertNoOverflow(page, '/pos register at 1280px');
 
-    // Search SKU, pick first item, add 1 size via 1-tap button
+    // Pre-seeded fitting-room order is already in Ditahan (1)
+    await page.getByRole('button', {name: /Ditahan \(1\)/}).click();
+    const initialHeld = page.getByRole('dialog', {name: 'Pesanan ditahan'});
+    await initialHeld.getByText('Ibu Kartika - Ruang pas').waitFor();
+    await page.keyboard.press('Escape');
+
+    // Search SKU, pick BRK-021 size M
     const searchBox = page.getByRole('searchbox', {name: 'Cari nama, motif, atau SKU...'});
     await searchBox.fill('BRK-021');
     const card = page.locator('article', {hasText: 'BRK-021'});
@@ -92,14 +100,17 @@ describe('POS end-to-end with Better Auth', () => {
     await holdDialog.getByLabel('Catatan penahanan').fill('Tamu VIP');
     await holdDialog.getByRole('button', {name: 'Simpan pesanan'}).click();
 
-    await page.getByRole('button', {name: /Ditahan \(1\)/}).click();
+    await page.getByRole('button', {name: /Ditahan \(2\)/}).click();
     const heldDialog = page.getByRole('dialog', {name: 'Pesanan ditahan'});
     await heldDialog.getByText('Tamu VIP').waitFor();
-    await heldDialog.getByRole('button', {name: 'Lanjutkan'}).click();
+    await heldDialog.getByRole('button', {name: 'Lanjutkan'}).first().click();
 
-    // Charge with exact cash
-    await page.getByRole('button', {name: 'Uang pas'}).click();
-    await page.getByRole('button', {name: /^Bayar Rp /}).click();
+    // Charge with QRIS dynamic preview dialog
+    await page.getByRole('radio', {name: 'QRIS'}).click();
+    await page.getByRole('button', {name: 'Perbesar QR'}).click();
+    const qrisDialog = page.getByRole('dialog', {name: 'Pembayaran QRIS'});
+    await qrisDialog.waitFor();
+    await qrisDialog.getByRole('button', {name: 'Konfirmasi QRIS'}).click();
 
     // Receipt dialog appears
     const receiptDialog = page.getByRole('dialog', {name: /Struk POS-/});
@@ -109,8 +120,9 @@ describe('POS end-to-end with Better Auth', () => {
     assert.match(receiptId, /^POS-\d{8}-[A-F0-9]{4}$/);
     await receiptDialog.getByRole('button', {name: 'Transaksi baru'}).click();
 
-    // Switch to Transaksi, open receipt detail, and void it
+    // Switch to Transaksi, verify seeded pending online order + newly created receipt, and void it
     await page.getByRole('radio', {name: /Transaksi/}).click();
+    await page.getByText('BRK-DEMO0001').first().waitFor();
     await page.getByText(receiptId).first().waitFor();
     await assertNoOverflow(page, '/pos transactions at 1280px');
     await page.getByRole('link', {name: receiptId}).click();
@@ -138,9 +150,10 @@ describe('POS end-to-end with Better Auth', () => {
     await stockSheet.getByRole('button', {name: 'Simpan stok'}).click();
     await page.getByText(/diperbarui\./).waitFor();
 
-    // Switch to Ringkasan, toggle dark mode, open staff management
+    // Switch to Ringkasan, verify pre-seeded revenue, toggle dark mode, open staff management & reset demo
     await page.getByRole('radio', {name: 'Ringkasan'}).click();
     await page.getByText('Penjualan bersih').waitFor();
+    await page.getByText('Kas tunai di laci').waitFor();
     await assertNoOverflow(page, '/pos summary at 1280px');
 
     await page.getByRole('button', {name: 'Ubah ke tema gelap'}).click();
@@ -153,10 +166,20 @@ describe('POS end-to-end with Better Auth', () => {
     await staffSheet.getByText('owner@rianakesuma.id').waitFor();
     await page.keyboard.press('Escape');
 
-    // Sign out returns to /pos/masuk
+    await page.getByRole('button', {name: 'Riana Kesuma'}).click();
+    await page.getByRole('menuitem', {name: 'Reset data demo'}).click();
+    await page.getByText('Data demo dikembalikan ke kondisi awal.').waitFor();
+
+    // Sign out, then sign in as Demo kasir to confirm locked showroom & hidden owner items
     await page.getByRole('button', {name: 'Riana Kesuma'}).click();
     await page.getByRole('menuitem', {name: 'Keluar'}).click();
     await page.waitForURL('**/pos/masuk');
+
+    await page.getByRole('button', {name: 'Demo kasir'}).click();
+    await page.waitForURL('**/pos');
+    await page.getByRole('button', {name: 'Sari Kasir'}).click();
+    assert.equal(await page.getByRole('menuitem', {name: 'Kelola staf'}).count(), 0);
+    assert.equal(await page.getByRole('menuitem', {name: 'Reset data demo'}).count(), 0);
 
     assert.deepEqual(errors, []);
     await context.close();
@@ -167,7 +190,7 @@ describe('POS end-to-end with Better Auth', () => {
     await page.goto(`${BASE}/pos/masuk`, {waitUntil: 'networkidle'});
     await assertNoOverflow(page, '/pos/masuk at 390px');
 
-    await page.getByRole('button', {name: 'Akun demo'}).click();
+    await page.getByRole('button', {name: 'Demo owner'}).click();
     await page.waitForURL('**/pos');
 
     for (const tabName of [/^Kasir$/, /^Transaksi/, /^Stok/, /^Ringkasan$/]) {

@@ -100,6 +100,7 @@ export interface Store {
   listStockAdjustments(limit?: number): Promise<StockAdjustment[]>;
   getPosSummary(opts: {range: PosRange; showroom?: string}): Promise<PosSummary>;
   saveChat(log: ChatLog): Promise<void>;
+  resetDemo?(): Promise<void>;
   ping(): Promise<boolean>;
   close(): Promise<void>;
 }

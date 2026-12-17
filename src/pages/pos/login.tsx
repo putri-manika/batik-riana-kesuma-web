@@ -66,15 +66,15 @@ export function PosLoginPage() {
     }
   };
 
-  const handleDemoSignIn = async () => {
+  const handleDemoSignIn = async (role: 'owner' | 'cashier') => {
     setPending(true);
     setErrorMsg(null);
     setFieldErrors({});
     try {
-      const res = await authClient.signIn.email({
-        email: 'owner@rianakesuma.id',
-        password: 'BatikRiana2026!',
-      });
+      const credentials = role === 'owner'
+        ? {email: 'owner@rianakesuma.id', password: 'BatikRiana2026!'}
+        : {email: 'kasir@rianakesuma.id', password: 'KasirSolo2026!'};
+      const res = await authClient.signIn.email(credentials);
       if (res.error) {
         setErrorMsg(t('pos.loginFailed'));
         return;
@@ -187,14 +187,24 @@ export function PosLoginPage() {
                   </FieldGroup>
                   {errorMsg && <FormStatus status="fail">{errorMsg}</FormStatus>}
                   <FormActions className="justify-end pt-2">
-                    {config?.demoAvailable && <Button
-                      type="button"
-                      variant="secondary"
-                      disabled={pending}
-                      onClick={handleDemoSignIn}
-                    >{t('pos.demoAccount')}</Button>}
                     <Button type="submit" pending={pending} pendingLabel={t('pos.signingIn')}>{t('pos.signIn')}</Button>
                   </FormActions>
+                  {config?.demoAvailable && <div className="flex flex-wrap gap-2 border-t border-line-faint pt-3">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={pending}
+                      onClick={() => void handleDemoSignIn('owner')}
+                    >{t('pos.demoOwner')}</Button>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={pending}
+                      onClick={() => void handleDemoSignIn('cashier')}
+                    >{t('pos.demoCashier')}</Button>
+                  </div>}
                 </Form>}
           </CardContent>
         </Card>

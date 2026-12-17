@@ -75,3 +75,6 @@ export const updateStaff = (id: string, payload: {role?: StaffRole; showroom?: S
 
 export const deleteStaff = (id: string) =>
   run(() => posApi.delete<{deleted: boolean}>(`/pos/staff/${encodeURIComponent(id)}`));
+
+export const resetPosDemo = () =>
+  run(() => posApi.post<{reset: boolean}>('/pos/demo/reset'));

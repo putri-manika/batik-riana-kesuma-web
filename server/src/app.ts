@@ -168,13 +168,14 @@ export function createApp({
 
   // POS & Better Auth session-protected endpoints
   const pos = express.Router();
+  const demoAvailable = (store.kind === 'memory' && process.env.NODE_ENV !== 'production') || process.env.POS_DEMO_MODE === '1';
 
   pos.get('/config', async (_req, res) => {
     await auth.ensureSeeded();
     const totalUsers = await auth.countUsers();
     res.json({
       needsSetup: totalUsers === 0,
-      demoAvailable: store.kind === 'memory' && process.env.NODE_ENV !== 'production',
+      demoAvailable,
       showrooms: SHOWROOMS,
     });
   });
@@ -372,6 +373,14 @@ export function createApp({
       if (err instanceof ConflictError) return res.status(409).json({error: 'conflict', message: err.message});
       throw err;
     }
+  });
+
+  pos.post('/demo/reset', requireOwner, async (_req, res) => {
+    if (!demoAvailable || !store.resetDemo) {
+      return notFound(res, 'Mode demo tidak aktif.');
+    }
+    await store.resetDemo();
+    res.json({reset: true});
   });
 
   api.use('/pos', pos);

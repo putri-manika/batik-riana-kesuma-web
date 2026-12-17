@@ -214,4 +214,57 @@ describe('POS & Better Auth', () => {
     assert.equal(history.body.items.length, 1);
     assert.equal(history.body.items[0].reason, 'Kiriman pengrajin Solo');
   });
+
+  it('seeds demo data when seedDemo is enabled and supports owner-only reset', async () => {
+    const app = createApp({store: createMemoryStore(undefined, {seedDemo: true})});
+
+    const cashier = request.agent(app);
+    await cashier
+      .post('/api/auth/sign-in/email')
+      .send({email: DEV_CASHIER_EMAIL, password: DEV_CASHIER_PASSWORD})
+      .expect(200);
+    await cashier.post('/api/v1/pos/demo/reset').send({}).expect(403);
+
+    const owner = request.agent(app);
+    await owner
+      .post('/api/auth/sign-in/email')
+      .send({email: DEV_OWNER_EMAIL, password: DEV_OWNER_PASSWORD})
+      .expect(200);
+
+    const seededSales = await owner.get('/api/v1/pos/sales').expect(200);
+    assert.equal(seededSales.body.items.length, 7);
+
+    const todaySummary = await owner.get('/api/v1/pos/summary?range=today&showroom=all').expect(200);
+    assert.equal(todaySummary.body.paidCount, 3);
+    assert.equal(todaySummary.body.pendingOnlineCount, 1);
+    assert.equal(todaySummary.body.voidCount, 1);
+    assert.ok(todaySummary.body.netRevenue > 0);
+
+    const weekSummary = await owner.get('/api/v1/pos/summary?range=7d&showroom=all').expect(200);
+    assert.equal(weekSummary.body.paidCount, 5);
+
+    const beforeProduct = await request(app).get('/api/v1/products/BRK-021').expect(200);
+    assert.equal(beforeProduct.body.stock.M, 1);
+
+    await owner
+      .post('/api/v1/pos/sales')
+      .send({
+        items: [{productId: 'BRK-021', size: 'M', quantity: 1}],
+        payment: 'qris',
+        discountType: 'none',
+        discountValue: 0,
+        showroom: 'Solo - Kepatihan',
+      })
+      .expect(201);
+
+    const depleted = await request(app).get('/api/v1/products/BRK-021').expect(200);
+    assert.equal(depleted.body.stock.M, 0);
+
+    await owner.post('/api/v1/pos/demo/reset').send({}).expect(200);
+
+    const restored = await request(app).get('/api/v1/products/BRK-021').expect(200);
+    assert.equal(restored.body.stock.M, 1);
+    const afterResetSales = await owner.get('/api/v1/pos/sales').expect(200);
+    assert.equal(afterResetSales.body.items.length, 7);
+  });
 });
