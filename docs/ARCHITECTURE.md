@@ -13,13 +13,15 @@
  PostgreSQL on Neon (products, product_stock, orders, order_items)
 ```
 
-`shared/` holds the catalog types and the Data Science team's dataset (`shared/data/catalog.json`, `shared/data/size_chart.json`), the filter and sort, the template assistant, the number check and the shipping rules. The web app and the API both import it, so a filter or a total never differs between them.
+`shared/` holds the catalog types and the Data Science team's dataset (`shared/data/catalog.json`, `faq.json`, `size_chart.json`), the filter and sort, the template assistant, the number check and the shipping rules. The web app and the API both import it, so a filter or a total never differs between them.
 
 ## Web app
 
 - `CatalogProvider` (`src/lib/catalog.tsx`) loads `GET /api/v1/products` once and gives pages the live list and stock. Until it answers, and if it fails, pages use the dataset bundled in `shared/catalog.ts`.
 - The cart lives in localStorage and checks quantities against the stock it knows. The server checks again at checkout.
 - The catalog page filters in the browser with Glaze's `useFilteredRows`, so each filter shows how many products it would leave. It uses the same match and sort as the API.
+- Favourites (`src/lib/wishlist.ts`) and the last orders (`src/lib/orders.ts`) live in localStorage, like the cart. `/pesanan` asks the API for an order by number and phone, and uses the device copy only when the API is unreachable.
+- "Lengkapi gaya Anda" pairs categories with a fixed map (`src/lib/commerce.ts`) and ranks by shared occasion and colour.
 - The chat sheet sends the open product's id when the shopper is on a product page.
 - The chat keeps each conversation, with the dialog `slots`, in sessionStorage per product and language (`src/lib/chat-session.ts`), so closing the sheet or reloading the page keeps it until the tab closes. The unsent text is kept as a draft in localStorage. A question cut off by a reload shows "belum dijawab" with Coba lagi.
 - Messages sent while an answer is loading cancel that request and go out again together as one question, so the shopper gets one answer, never two and never out of order. After 4 s the chat says the AI is slow; when the API answers from templates because the AI timed out, or the browser answers offline, the answer has a "Tanya lagi" button.
@@ -53,7 +55,7 @@ Each reply says where it came from, and the chat shows a short note under templa
 
 ## Design choices
 
-- **No login.** The plan rules out customer accounts, so the cart sits in localStorage and checkout asks only for contact and address.
+- **No shopper login.** The plan rules out customer accounts, so the cart sits in localStorage and checkout asks only for contact and address. Loyalty points hang on the WhatsApp number. Only the cashier pages (`/pos`) have a login.
 - **The server sets prices.** The client sends product, size and quantity; the server prices the order and checks stock inside one transaction with row locks.
 - **The site keeps working without the API.** For a demo on weak connections, every screen falls back to the sample data and says so, instead of failing.
 - **The number check sits in the API**, not only in the AI service, so the store never shows a price the catalog does not have, whatever the model writes.
@@ -66,10 +68,28 @@ Each reply says where it came from, and the chat shows a short note under templa
 - No real payment, shipping, or stock sync with the shop. Orders are tests.
 - Product photos (`public/images/products/BRK-xxx.webp`) and the runway photos (`public/images/campaign/`) come from the team Drive. The dataset still marks them `izin_diminta_via_dicoding`, so the client's permission is pending. A product without a photo file shows the motif artwork instead.
 - Stock in the dataset is simulated (`is_stock_dummy`) and recorded per product, so each listed size gets the product's stock.
-- The dataset has no ratings, discounts, descriptions or care notes per product, so the site shows none and uses the general care guide from the FAQ.
+- The dataset has no ratings or discounts, so the site shows none. 31 of 78 products have no material in any public source, so they show "Belum tercatat". Care is one general text from the FAQ.
 - "Cek ukuran saya" uses the dataset's size chart (chest plus 4 cm ease, the AE team's assumption). Products in All size, kain, or "Request by PO" have no size check.
-- The flat Rp 25.000 shipping fee and the pre-order terms (14 to 21 working days, 50% deposit) are our guesses, waiting for the client to confirm.
-- "Kabari saat tersedia", "Pre-order" and the newsletter only show a confirmation; nothing is stored or sent.
+- "Kabari saat tersedia", "Pre-order lewat WhatsApp", "Pesan lewat WhatsApp" and "Minta kabar lewat WhatsApp" open WhatsApp with the message filled in. The site stores nothing for them.
 - The "Hubungi admin" buttons open WhatsApp to `VITE_ADMIN_WA`. Without it they use the fake placeholder `6280000000000`, which belongs to no one, so a test chat never reaches a real person.
-- The rate limit lives in memory, so it resets on restart and is per server instance.
-- The site is in Indonesian only. English (ID/EN) was an optional extra in the plan and is not built yet.
+- The chat rate limit lives in memory, so it resets on restart and is per server instance. Order lookup and points have no rate limit; anyone who knows a phone number can see its points total, not its orders.
+- The ID/EN button translates the interface. Product data, template answers and server messages stay in Indonesian.
+- Pages render in the browser, so the first view on a slow phone takes about 4 seconds in Lighthouse ([TESTING.md](TESTING.md)).
+
+## Team assumptions
+
+Nothing here comes from the client. Each one needs a yes or a correction from them.
+
+| Assumption | Where it lives |
+|-|-|
+| Shipping Rp 25.000, free from Rp 1.000.000 | FAQ-026, `shared/pricing.ts` |
+| Pickup at the Bintaro or Solo showroom, free | FAQ-027, `shared/showrooms.ts` |
+| Test payment by transfer or cash on delivery | FAQ-028 |
+| Pre-order takes 14 to 21 working days with a 50% deposit | FAQ-029, `shared/pricing.ts` |
+| Shopee prices can differ from shop prices; admin contact through the WhatsApp button | FAQ-013, FAQ-014 |
+| Stock numbers are simulated for all 78 products | `is_stock_dummy` in the dataset |
+| Chest plus 4 cm ease for a regular fit | `shared/size.ts` |
+| One point per Rp 10.000, tiers Kerabat, Sahabat, Keluarga | `shared/loyalty.ts` |
+| Product descriptions, built from each product's own fields | `description_source = "tim"` |
+| 30 translated display names | `display_name` in the dataset |
+| Which categories go together in "Lengkapi gaya Anda" | `src/lib/commerce.ts` |

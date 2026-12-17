@@ -2,11 +2,40 @@
 
 | Suite | Command | Where |
 |-|-|-|
-| Shared logic | `npm test` | `tests/logic.test.ts` |
+| Shared logic, catalog, assistant, pairing, SEO, data sync | `npm test` | `tests/` |
 | ID/EN messages | `npm test` | `tests/i18n.test.ts` |
 | API | `npm run test:api` (add `TEST_DATABASE_URL` for Postgres) | `server/test/` |
-| Browser, phone and desktop | `npm run e2e` | `e2e/flows.test.mjs` |
+| Browser, phone and desktop | `npm run e2e` | `e2e/flows.test.mjs`, `e2e/pos.test.mjs` |
+| AI service | `python -m pytest -q tests` in `ai/` | `ai/tests/` |
+| Chatbot answers, 70 questions | `python scripts/evaluate_chatbot.py` in `ai/` | `ai/data/eval/chatbot_questions.csv` |
 | Types, Glaze lint, build | `npm run typecheck`, `npm run lint:glaze`, `npm run build` | |
+
+## Results, 17 December 2026
+
+Run on a local build. The API used the in-memory store for the browser suite and a local PostgreSQL 17 for the Postgres suite. No AI service was connected, so chat answers came from the templates unless a case stubs the AI.
+
+| Suite | Passed | Failed | Skipped |
+|-|-|-|-|
+| Shared logic and ID/EN messages | 97 | 0 | 0 |
+| API, memory and Postgres stores | 50 | 0 | 0 |
+| AI service (`ai/`, pytest) | 372, plus 4 expected failures (FAQ search limits) | 0 | 0 |
+| Browser, shop and cashier | 37 | 0 | 0 |
+| Type check, oxlint, Glaze lint, build | pass | | |
+
+The 70-question chatbot evaluation gave accuracy 1.0, hallucination 0.0 and correct refusals 1.0 on the template path, without Gemini. The same questions were used to fix failures, so expect lower numbers on new ones ([report](../ai/reports/chatbot_eval.md)).
+
+### Lighthouse 12, mobile with slow 4G simulation, local preview build
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|-|-|-|-|-|-|-|
+| `/` | 79 | 100 | 100 | 100 | 4.1 s | 0.004 |
+| `/katalog` | 73 | 98 | 100 | 100 | 5.3 s | 0 |
+| `/produk/BRK-021` | 73 | 100 | 100 | 100 | 5.4 s | 0 |
+| `/checkout` (empty cart) | 79 | 98 | 100 | 69 | 4.1 s | 0 |
+| `/pesanan` | 79 | 100 | 100 | 69 | 4.2 s | 0 |
+| `/favorit` (empty) | 82 | 98 | 100 | 69 | 3.8 s | 0 |
+
+Layout shift on the catalog and product pages was 0.53 before the main area got a minimum height. SEO is 69 on the last three because they are `noindex` on purpose. Performance stays under 90 because pages render in the browser after the JavaScript loads; fixing that needs server rendering.
 
 ## Results, 16 December 2026
 
@@ -135,6 +164,7 @@ Product questions (price, stock, care), sold-out product gives pre-order terms a
 ## Not yet tested
 
 - The browser suite against the AI team's real service; the service is covered by its own pytest suite, and live answers on the deployed site were checked by hand after each deploy.
-- On real phones; the browser tests use a 390 px window.
+- With shoppers aged 35 to 70, and on real phones; the browser tests use a 390 px window.
+- The deployed site with the changes of 17 December 2026, until the next deploy.
 - Orders on the deployed site (checked there: health, catalog, filters, chat and saving chat to Neon; orders are covered by the API tests only).
 - English copy has not been reviewed by a native speaker.

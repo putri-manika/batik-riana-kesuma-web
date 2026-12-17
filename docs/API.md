@@ -22,10 +22,10 @@ Base path `/api/v1`. JSON in and out. Every error has the same shape:
 ## GET /api/v1/health
 
 ```json
-{"status": "ok", "store": "postgres", "database": "up", "ai": "configured"}
+{"status": "ok", "store": "postgres", "database": "up", "ai": "configured", "aiService": "up"}
 ```
 
-Answers 503 with `"status": "degraded"` when the database is down.
+Answers 503 with `"status": "degraded"` when the database is down. `ai` says whether `AI_SERVICE_URL` is set; `aiService` says whether that service answers: `up`, `down` or `not_configured`.
 
 ## GET /api/v1/products
 
@@ -33,8 +33,8 @@ Query parameters, all optional:
 
 | Name | Values |
 |-|-|
-| `q` | Text, up to 100 characters. Matches name, category, technique, material and colour |
-| `category` | `kemeja-wanita`, `kemeja-pria`, `kain`, `dress`, `outer`, `blouse` |
+| `q` | Text, up to 100 characters. Every word must match the name, category, occasion, technique, material or colour, with synonyms such as "kondangan" for formal |
+| `category` | `kemeja-wanita`, `kemeja-pria`, `kain`, `dress`, `outer`, `blouse`, `kebaya`, `shawl` |
 | `occasion` | `formal`, `semi-formal`, `kasual` |
 | `budget` | `lt-1000` (under Rp 1.000.000), `1000-2000`, `gt-2000` (over Rp 2.000.000) |
 | `size` | `XS`, `S`, `M`, `L`, `XL`, `3L`, `All size`; only products with stock in that size |
@@ -46,11 +46,18 @@ Query parameters, all optional:
 {"total": 1, "items": [{
   "id": "BRK-005", "name": "Atasan Kemeja Formal Kerja Pria Batik Katun", "category": "kemeja-pria",
   "colours": ["Merah"], "occasions": ["formal"], "price": 775000,
-  "stock": {"XL": 1}, "material": "Katun", "sizeChart": "men", "preorder": false
+  "stock": {"XL": 1}, "material": "Katun", "sizeChart": "men", "preorder": false,
+  "sizeMode": "stock", "stockSimulated": true, "care": "...", "description": "...", "descriptionSource": "tim", "sourceName": "..."
 }]}
 ```
 
-The products come from the Data Science team's dataset, `shared/data/catalog.json` (`data/processed/catalog.json` in the AI repo). `technique` appears only when the dataset says batik tulis; `material` and `sizeChart` only when the dataset has them. `preorder` is the dataset's `is_preorder_available`. Products sold as "Request by PO" have no ready stock. No match gives `total: 0`, not an error.
+The products come from the Data Science team's dataset, `shared/data/catalog.json` (`data/processed/catalog.json` in the AI repo). `technique` appears only when the dataset says batik tulis; `material` and `sizeChart` only when the dataset has them. `preorder` is the dataset's `is_preorder_available`. No match gives `total: 0`, not an error.
+
+- `sizeMode`: `stock` (stock per size), `all_size`, or `request_po` (made to order, so the web app offers WhatsApp instead of the cart).
+- `stockSimulated`: the stock number is made up for the prototype.
+- `variants` and `priceFrom`: only on products whose price depends on the option. Orders use the price of the chosen option.
+- `sizeDetail`: size in centimetres, when the source gives it.
+- `care` is the general care text from the FAQ; `description` is written by the team (`descriptionSource: "tim"`); `sourceName` is the name on the source page.
 
 ## GET /api/v1/products/:id
 
@@ -82,7 +89,7 @@ Creates a test order. No payment happens. The server prices every line from the 
 }
 ```
 
-Rules: `name` 2 to 100 characters; `phone` starts with 08 or +62 (spaces and dashes are removed); `email` optional; `shipping` is `kirim` or `ambil`; `address` (10+ characters) and `city` are required for `kirim`; `payment` is `transfer` or `cod`; `items` holds 1 to 20 lines, each with a quantity of 1 to 10. Repeated lines for the same product and size are added together.
+Rules: `name` 2 to 100 characters; `phone` starts with 08 or +62 (spaces and dashes are removed); `email` optional; `shipping` is `kirim` or `ambil`; `address` (10+ characters) and `city` are required for `kirim`; `pickupLocation` is `bintaro` or `solo` for `ambil`; `payment` is `transfer` or `cod`; `items` holds 1 to 20 lines, each with a quantity of 1 to 10. Repeated lines for the same product and size are added together.
 
 Answers 201 with a `Location` header:
 
@@ -90,7 +97,7 @@ Answers 201 with a `Location` header:
 {
   "id": "BRK-139C7B5B", "createdAt": "2026-12-06T13:40:00.000Z", "status": "test",
   "customer": {"name": "Sinta Dewi", "phone": "081234567890", "email": null, "address": "...", "city": "Solo"},
-  "shipping": "kirim", "payment": "transfer", "note": null,
+  "shipping": "kirim", "payment": "transfer", "pickupLocation": null, "note": null,
   "items": [{"productId": "BRK-030", "name": "Blus Opnesel", "size": "L", "quantity": 1, "price": 775000, "lineTotal": 775000}],
   "subtotal": 775000, "shippingFee": 25000, "total": 800000
 }
@@ -106,7 +113,17 @@ Shipping is free from Rp 1.000.000 and for showroom pickup, otherwise a flat Rp 
 
 ## GET /api/v1/orders/:id
 
-The order in the shape above. `id` must look like `BRK-XXXXXXXX`.
+Query parameter `phone`, required: the WhatsApp number used at checkout. Answers the order in the shape above. A wrong number gets the same 404 as an unknown order, so an order number alone shows nobody's data. `id` must look like `BRK-XXXXXXXX`.
+
+## GET /api/v1/loyalty
+
+Query parameter `phone`, required. Points of one WhatsApp number, counted from its orders that are not cancelled:
+
+```json
+{"phone": "0812*****890", "orders": 2, "totalSpent": 2050000, "points": 205, "tier": "Sahabat", "nextTier": "Keluarga", "pointsToNext": 95}
+```
+
+One point per Rp 10.000. Tiers: Kerabat from 0, Sahabat from 100, Keluarga from 300 points (`shared/loyalty.ts`). The rule is the team's proposal and is not in use in the shop. A number without orders gets zero points, not 404.
 
 ## POST /api/v1/chat
 

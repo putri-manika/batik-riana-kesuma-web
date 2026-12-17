@@ -1,5 +1,7 @@
 # Batik Riana Kesuma
 
+[![CI](https://github.com/putri-manika/batik-riana-kesuma-web/actions/workflows/ci.yml/badge.svg)](https://github.com/putri-manika/batik-riana-kesuma-web/actions/workflows/ci.yml)
+
 Phone-friendly store prototype with an AI shopping assistant. Asah 2026 capstone, team A26-CS290.
 
 Live: https://batik-riana-kesuma.netlify.app
@@ -8,6 +10,10 @@ Mockup: [Batik Riana Kesuma - Asah Capstone](https://www.figma.com/design/tVhUhy
 
 - Web app: React 19, Vite, Tailwind 4, axios, and the [Glaze](https://design.how/systems/glaze) design system.
 - API (`server/`): Express 5, Joi, PostgreSQL on Neon, running as a Netlify Function next to the web app. It serves the catalog, takes test orders, and passes chat questions to the AI team's FastAPI service, with template answers when that service fails.
+
+## Scope
+
+The team took the Batik Riana Kesuma use case only; Batik Tjah Ayoe is not part of this project. Checkout is a simulation, stock is simulated, and nothing connects to the shop's own systems. [docs/BRIEF-FIT.md](docs/BRIEF-FIT.md) maps every point of the clinic brief to the feature that covers it.
 
 ## Run it locally
 
@@ -34,6 +40,7 @@ If the API is not running, the web app still works: it shows the bundled catalog
 
 ```bash
 npm run typecheck   # web app and API
+npm run lint        # oxlint
 npm run lint:glaze  # Glaze lint, must report nothing
 npm test            # shared logic: filters, template answers, number check, shipping, size helper
 npm run test:api    # API tests; set TEST_DATABASE_URL to also test against Postgres
@@ -48,14 +55,22 @@ Results from the last run are in [docs/TESTING.md](docs/TESTING.md).
 | Route | Screen |
 |-|-|
 | `/` | Landing |
-| `/katalog` | Catalog with search and filters: category, occasion, budget, size, colour, technique, in stock |
-| `/produk/:id` | Product detail, "Cek ukuran saya" size helper, sold-out state with pre-order and similar products |
+| `/katalog` | Catalog with search and filters: category, occasion, budget, size, colour, material, in stock |
+| `/produk/:id` | Product detail, "Cek ukuran saya" size helper, made-to-order products, sold-out state with pre-order and similar products |
 | `/keranjang` | Cart (kept in localStorage) |
-| `/checkout` | Test checkout without login, with an order summary |
+| `/checkout` | Test checkout without login, with an order summary to send to WhatsApp |
+| `/favorit` | Saved products (kept in localStorage) |
+| `/pesanan` | Order lookup by number and phone, loyalty points |
+| `/panduan`, `/pengiriman-retur`, `/tentang`, `/privasi` | Size and care guide, shipping and returns, about, privacy |
+| `/pos` | Cashier, behind a login |
 | chat button | Assistant on every page. On a product page it sends that product with the question |
 
 ## Docs
 
+- [docs/BRIEF-FIT.md](docs/BRIEF-FIT.md): clinic brief against what is built, and the project brief (Indonesian)
+- [docs/KV.md](docs/KV.md): key visual proposal (Indonesian)
+- [docs/DEMO.md](docs/DEMO.md): demo checklist and script (Indonesian)
+- [docs/SERAH-TERIMA.md](docs/SERAH-TERIMA.md): handover, access, data sources and permissions (Indonesian)
 - [docs/API.md](docs/API.md): endpoints, request and answer shapes, errors
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the parts fit, database schema, AI integration, design choices, limits
 - [docs/TESTING.md](docs/TESTING.md): what we test and the recorded results
