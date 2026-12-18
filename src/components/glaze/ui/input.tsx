@@ -65,7 +65,7 @@ function InputRoot({size = 'default', disabled, readOnly, className, onPointerDo
   </SizeContext.Provider>;
 }
 
-const slotClass = 'flex shrink-0 items-center gap-1 text-text-2 select-none [&_svg]:shrink-0 [&_svg]:text-text-3 group-data-disabled/input:text-text-disabled [unicode-bidi:plaintext]';
+const slotClass = 'flex shrink-0 items-center gap-1 text-text-2 select-none [&_svg]:shrink-0 [&>svg]:text-text-3 group-data-disabled/input:text-text-disabled [unicode-bidi:plaintext]';
 
 function InputLeading({className, ...props}: ComponentProps<'span'>) {
   const size = useContext(SizeContext);
@@ -114,7 +114,7 @@ function InputAction({className, size = 'icon', variant = 'ghost', ...props}: In
     variant={variant}
     size={size === 'icon' ? 'icon-sm' : 'sm'}
     className={mergeClass([
-      'h-(--action-h)',
+      'h-(--action-h) [&_svg]:text-current',
       size === 'icon' ? 'w-(--action-h)' : 'px-2.5',
       box === 'lg' ? 'type-label [&_svg]:size-(--icon)' : 'type-label-sm [&_svg]:size-(--icon-sm)',
     ], className)}

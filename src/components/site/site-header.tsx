@@ -1,13 +1,16 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {useLocation, useSearchParams} from 'react-router';
-import {Bag, Dark, Heart, Icon, Light, Menu, Search} from '@/components/glaze/icon';
+import {useLocation, useMatch, useSearchParams} from 'react-router';
+import {Bag, Dark, Heart, Icon, Light, Menu, Pending, Search, Sparkle} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger} from '@/components/glaze/ui/sheet';
 import {IFW_COLLECTION_SLUG, type Category} from '@/data/products';
 import {useCart} from '@/lib/cart';
+import {useCatalog} from '@/lib/catalog';
+import {chatSessionKey, useChatSession} from '@/lib/chat-session';
 import {cn} from '@/lib/glaze/utils';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
+import {openAssistant} from '@/lib/search-intent';
 import {useTheme} from '@/lib/theme';
 import {useNavLink} from '@/lib/use-nav-link';
 import {useHydrated} from '@/lib/use-hydrated';
@@ -24,6 +27,10 @@ export function SiteHeader() {
   const {t, locale, toggleLocale} = useLocale();
   const labels = useLabels();
   const {pathname, search: locationSearch} = useLocation();
+  const {findProduct} = useCatalog();
+  const productId = useMatch('/produk/:id')?.params.id;
+  const resolvedProduct = productId ? findProduct(productId) : undefined;
+  const {pending: chatPending} = useChatSession(chatSessionKey(resolvedProduct?.id, locale));
   const [params] = useSearchParams();
   const link = useNavLink();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -194,6 +201,13 @@ export function SiteHeader() {
           aria-label={t('search.label')}
           onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
         ><Icon icon={Search} size={16}/></Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className={cn('md:hidden', (searchAway || searchOpen) && 'hidden')}
+          aria-label={t('chat.launcher')}
+          onClick={() => openAssistant()}
+        ><Icon icon={chatPending ? Pending : Sparkle} size={16} className={chatPending ? 'animate-spin motion-reduce:animate-none' : undefined}/></Button>
         <Button
           render={<a {...link('/favorit', {viewTransition: true})} aria-current={isActive('/favorit') ? 'page' : undefined}/>}
           nativeButton={false}

@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import {useSearchParams} from 'react-router';
-import {Filter, Icon} from '@/components/glaze/icon';
+import {Filter, Icon, Sparkle} from '@/components/glaze/icon';
 import {Alert, AlertDescription, AlertTitle} from '@/components/glaze/ui/alert';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
 import {Button} from '@/components/glaze/ui/button';
@@ -18,6 +18,7 @@ import {useLocale} from '@/lib/i18n/locale-context';
 import type {MessageKey} from '@/lib/i18n/messages';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {useNavLink} from '@/lib/use-nav-link';
+import {openAssistant} from '@/lib/search-intent';
 import {buildCatalogSeo} from '@shared/seo';
 import {SITE_URL, usePageSeo} from '@/lib/use-seo';
 
@@ -321,7 +322,12 @@ export function CatalogPage() {
             <EmptyTitle>{t('catalog.emptyTitle')}</EmptyTitle>
             <EmptyDescription>{t('catalog.emptyText')}</EmptyDescription>
           </EmptyHeader>
-          <EmptyContent><Button variant="secondary" size="sm" onClick={clear}>{t('catalog.emptyClear')}</Button></EmptyContent>
+          <EmptyContent className="flex flex-wrap justify-center gap-2">
+            <Button variant="secondary" size="sm" onClick={clear}>{t('catalog.emptyClear')}</Button>
+            <Button size="sm" onClick={() => openAssistant(search || undefined)}>
+              <Icon icon={Sparkle}/>{search ? t('search.askWithQuery', {query: search}) : t('chat.launcher')}
+            </Button>
+          </EmptyContent>
         </Empty>}
   </div>;
 }

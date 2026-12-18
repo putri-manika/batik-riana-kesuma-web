@@ -18,7 +18,7 @@ import {inStockSizes, type Product, type Size} from '@/data/products';
 import {wakeAssistant, type ChatReply} from '@/lib/api';
 import {useCart} from '@/lib/cart';
 import {useCatalog} from '@/lib/catalog';
-import {askAgain, CHAT_MAX, retry, sendMessage, stopRequest, useChatSession} from '@/lib/chat-session';
+import {askAgain, CHAT_MAX, chatSessionKey, retry, sendMessage, stopRequest, useChatSession} from '@/lib/chat-session';
 import {cn} from '@/lib/glaze/utils';
 import {useLocale, type LocaleValue} from '@/lib/i18n/locale-context';
 import {whatsappUrl} from '@/lib/social';
@@ -350,7 +350,7 @@ export function ChatPanel({productId, onNavigate}: {productId?: string; onNaviga
   const {locale} = useLocale();
   const {findProduct} = useCatalog();
   const product = productId ? findProduct(productId) : undefined;
-  const sessionKey = `${product?.id ?? 'umum'}-${locale}`;
+  const sessionKey = chatSessionKey(product?.id, locale);
   const {messages, pending} = useChatSession(sessionKey);
   const last = messages.at(-1);
   useEffect(wakeAssistant, []);

@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {Link, useNavigate, useParams} from 'react-router';
-import {ArrowUpRight, Icon, Store, Truck, WhatsApp} from '@/components/glaze/icon';
+import {ArrowUpRight, Icon, Sparkle, Store, Truck, WhatsApp} from '@/components/glaze/icon';
 import {Alert, AlertDescription, AlertTitle} from '@/components/glaze/ui/alert';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
 import {Button} from '@/components/glaze/ui/button';
@@ -25,6 +25,7 @@ import {completeTheLook} from '@/lib/commerce';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {pushRecent} from '@/lib/recent';
+import {openAssistant} from '@/lib/search-intent';
 import {whatsappUrl} from '@/lib/social';
 import type {CartAddDetail} from '@/lib/fly-to-cart';
 import {navigateWithViewTransition, useNavLink} from '@/lib/use-nav-link';
@@ -212,6 +213,10 @@ function ProductView({product}: {product: Product}) {
                 </Field>
                 <Button size="lg" className="flex-1" onClick={addToCart}>{t('product.addToCart')}</Button>
               </div>}
+
+        <Button variant="secondary" className="w-full" onClick={() => openAssistant()}>
+          <Icon icon={Sparkle}/>{t('chat.launcherProduct')}
+        </Button>
 
         <ul aria-label={t('product.servicesAria')} className="flex flex-col gap-3">
           {services.map(s => <li key={s.text} className="flex items-center gap-2 type-body-sm text-text-2"><Icon icon={s.icon} size={16}/>{t(s.text)}</li>)}

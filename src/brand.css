@@ -367,9 +367,6 @@ body { margin: 0; }
 ::view-transition-group(floating-cart) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0, 1); z-index: 30; }
 ::view-transition-old(floating-cart):only-child { animation: floating-cart-out 320ms cubic-bezier(0.2, 0.8, 0, 1) both; }
 ::view-transition-new(floating-cart):only-child { animation: floating-cart-in 360ms cubic-bezier(0.2, 0.8, 0, 1) both; }
-::view-transition-group(floating-chat) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0, 1); z-index: 30; }
-::view-transition-old(floating-chat):only-child { animation: floating-cart-out 280ms cubic-bezier(0.2, 0.8, 0, 1) both; }
-::view-transition-new(floating-chat):only-child { animation: floating-cart-in 360ms cubic-bezier(0.2, 0.8, 0, 1) both; }
 ::view-transition-group(cart-sheet) { animation-duration: 280ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0, 1); z-index: 25; }
 ::view-transition-old(cart-sheet):only-child { animation: cart-sheet-out 260ms cubic-bezier(0.2, 0.8, 0, 1) both; }
 ::view-transition-new(cart-sheet):only-child { animation: cart-sheet-in 300ms cubic-bezier(0.2, 0.8, 0, 1) both; }
@@ -421,16 +418,8 @@ body { margin: 0; }
   .floating-cart-wrap:not([data-hidden]) {
     view-transition-name: floating-cart;
   }
-  :root:not(:has([data-cart-fixed-checkout])) .floating-chat {
-    view-transition-name: floating-chat;
-  }
   [data-cart-fixed-checkout] {
     view-transition-name: cart-sheet;
-  }
-  :root:has([data-cart-fixed-checkout]) .floating-chat {
-    visibility: hidden;
-    pointer-events: none;
-    translate: 0 calc(100% + var(--floating-bottom) + var(--space-2));
   }
   :root:has([data-cart-fixed-checkout]) body {
     padding-bottom: var(--cart-sheet-clearance, 0px);
@@ -443,82 +432,6 @@ body { margin: 0; }
 @keyframes chat-row-in { from { opacity: 0; translate: 0 4px; } }
 .chat-row-in { animation: chat-row-in var(--dur-state) var(--ease-out) both; }
 .chat-dock { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
-
-.floating-chat {
-  background: transparent;
-}
-.floating-chat[data-hidden] {
-  translate: 0 calc(100% + var(--floating-bottom) + var(--space-2));
-}
-.floating-chat-pill {
-  transition:
-    padding-inline 260ms cubic-bezier(0.2, 0.8, 0, 1),
-    gap 260ms cubic-bezier(0.2, 0.8, 0, 1),
-    background-color var(--dur-state) var(--ease-out),
-    color var(--dur-state) var(--ease-out),
-    scale var(--dur-press) var(--ease-out);
-}
-.floating-chat-label {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-  transition:
-    grid-template-columns 260ms cubic-bezier(0.2, 0.8, 0, 1),
-    opacity 180ms var(--ease-out);
-}
-.floating-chat-label > span {
-  overflow: hidden;
-  white-space: nowrap;
-}
-.floating-chat[data-compact] .floating-chat-pill {
-  gap: 0;
-  padding-inline: calc((var(--control-lg) - var(--icon-lg)) / 2);
-}
-@media (max-width: 767px) {
-  .floating-chat-pill svg {
-    width: 20px;
-    height: 20px;
-  }
-  .floating-chat[data-compact] .floating-chat-pill {
-    padding-inline: calc((var(--control-lg) - 20px) / 2);
-  }
-}
-@media (min-width: 768px) {
-  .floating-chat[data-compact] .floating-chat-pill {
-    padding-inline: calc((var(--control) - var(--icon)) / 2);
-  }
-}
-.floating-chat[data-compact] .floating-chat-label {
-  grid-template-columns: 0fr;
-  opacity: 0;
-}
-.floating-chat[data-compact]:focus-within .floating-chat-pill {
-  gap: var(--space-1-5);
-  padding-inline: var(--space-5);
-}
-.floating-chat[data-compact]:focus-within .floating-chat-label {
-  grid-template-columns: 1fr;
-  opacity: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  .floating-chat[data-compact]:hover .floating-chat-pill {
-    gap: var(--space-1-5);
-    padding-inline: var(--space-5);
-  }
-  .floating-chat[data-compact]:hover .floating-chat-label {
-    grid-template-columns: 1fr;
-    opacity: 1;
-  }
-}
-@media (min-width: 768px) {
-  .floating-chat[data-compact]:focus-within .floating-chat-pill {
-    padding-inline: var(--space-4);
-  }
-}
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-  .floating-chat[data-compact]:hover .floating-chat-pill {
-    padding-inline: var(--space-4);
-  }
-}
 
 .segmented-hover-pill {
   display: none;
@@ -581,7 +494,7 @@ body { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .count-in, .count-pop, .cart-screen, .cart-content, .cart-sheet, .cart-bounce, .chat-row-in { animation: none; }
-  .carousel-track, .category-badge, .category-subject, .floating-control, .floating-cart-pill, .floating-chat-pill, .floating-chat-label, .search-hint-layer[data-scanning] .search-hint-char, .search-hint-closed, .search-hint-open, .wishlist-btn, .wishlist-heart, .fav-card { transition: none; }
+  .carousel-track, .category-badge, .category-subject, .floating-control, .floating-cart-pill, .search-hint-layer[data-scanning] .search-hint-char, .search-hint-closed, .search-hint-open, .wishlist-btn, .wishlist-heart, .fav-card { transition: none; }
   .wishlist-btn:active:not([data-disabled]),
   .wishlist-btn:active:not([data-disabled]) .wishlist-heart,
   .wishlist-btn:hover .wishlist-heart,

@@ -1,18 +1,21 @@
 import {useMemo, useState, type FormEvent, type KeyboardEvent, type RefObject} from 'react';
-import {Link, useLocation, useNavigate, useSearchParams} from 'react-router';
+import {Link, useLocation, useMatch, useNavigate, useSearchParams} from 'react-router';
 import {filterProducts} from '@shared/catalog';
-import {ArrowRight, Close, Icon, Search, Sparkle} from '@/components/glaze/icon';
+import {ArrowRight, Close, Icon, Pending, Search, Sparkle} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
 import {InputAction, InputControl, InputLeading, InputRoot, InputTrailing} from '@/components/glaze/ui/input';
+import {Kbd} from '@/components/glaze/ui/kbd';
 import {Price} from '@/components/shop/price';
 import {BlurredSearchPlaceholder} from '@/components/site/blurred-placeholder';
 import {productPhoto} from '@/data/products';
 import {useCatalog} from '@/lib/catalog';
+import {chatSessionKey, useChatSession} from '@/lib/chat-session';
 import {overlaySurface} from '@/lib/glaze/overlay';
 import {cn} from '@/lib/glaze/utils';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useLabels} from '@/lib/i18n/use-labels';
 import {clearRecent, readRecent} from '@/lib/recent';
+import {openAssistant, shouldAskAssistant} from '@/lib/search-intent';
 
 const hintKeys = [
   'search.hint1',
@@ -36,13 +39,19 @@ const popular = [
   {label: 'home.popular4', q: 'Outer'},
 ] as const;
 
+const generalAskKeys = ['chat.fg1', 'chat.fg2', 'chat.fg3'] as const;
+const productAskKeys = ['chat.fp1', 'chat.fp2', 'chat.fp3'] as const;
+
 export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused = false}: {open: boolean; onOpenChange: (open: boolean) => void; inputRef: RefObject<HTMLInputElement | null>; hero?: boolean; paused?: boolean}) {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
   const labels = useLabels();
   const navigate = useNavigate();
   const {pathname} = useLocation();
   const [params] = useSearchParams();
-  const {products} = useCatalog();
+  const {products, findProduct} = useCatalog();
+  const productId = useMatch('/produk/:id')?.params.id;
+  const resolvedProduct = productId ? findProduct(productId) : undefined;
+  const {pending} = useChatSession(chatSessionKey(resolvedProduct?.id, locale));
   const urlQuery = pathname === '/katalog' ? (params.get('q') ?? '') : '';
   const [draft, setDraft] = useState<{base: string; value: string} | null>(null);
   const [cleared, setCleared] = useState(false);
@@ -55,12 +64,24 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
   const q = query.trim();
   const allMatches = useMemo(() => (q ? filterProducts(products, {q}) : []), [products, q]);
   const matches = allMatches.slice(0, 5);
+  const exactTitleMatch = useMemo(() => {
+    if (!q || !allMatches.length) return false;
+    const lower = q.toLowerCase();
+    return allMatches.some(p => p.name.toLowerCase().includes(lower));
+  }, [allMatches, q]);
+  const willAsk = shouldAskAssistant(q, {matchCount: allMatches.length, exactTitleMatch});
   const activeIndex = activeState.query === q ? activeState.index : -1;
+  const askSuggestions = (resolvedProduct ? productAskKeys : generalAskKeys).map(key => t(key));
 
   const close = () => {
     setActiveState({query: '', index: -1});
     onOpenChange(false);
     inputRef.current?.blur();
+  };
+  const ask = (prompt?: string) => {
+    setDraft(null);
+    close();
+    openAssistant(prompt);
   };
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -71,13 +92,13 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
       navigate(`/produk/${target.id}`);
       return;
     }
+    if (willAsk) {
+      ask(q);
+      return;
+    }
     setDraft(null);
     close();
     navigate(q ? `/katalog?q=${encodeURIComponent(q)}` : '/katalog');
-  };
-  const ask = (prompt?: string) => {
-    close();
-    window.dispatchEvent(new CustomEvent('brk:chat', {detail: prompt ? {prompt} : undefined}));
   };
   const clearQuery = () => {
     setDraft({base: urlQuery, value: ''});
@@ -97,10 +118,12 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
     if (!open || !matches.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveState({query: q, index: (activeIndex + 1) % matches.length});
+      const next = activeIndex + 1 >= matches.length ? (willAsk ? -1 : 0) : activeIndex + 1;
+      setActiveState({query: q, index: next});
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setActiveState({query: q, index: activeIndex <= 0 ? matches.length - 1 : activeIndex - 1});
+      const next = activeIndex <= 0 ? (willAsk && activeIndex === 0 ? -1 : matches.length - 1) : activeIndex - 1;
+      setActiveState({query: q, index: next});
     }
   };
 
@@ -117,7 +140,7 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
     >
       <form role="search" onSubmit={submit}>
         <InputRoot size={hero ? 'lg' : 'default'}>
-          <InputLeading><Icon icon={Search}/></InputLeading>
+          <InputLeading><Icon icon={willAsk && activeIndex === -1 ? Sparkle : Search}/></InputLeading>
           <span className="relative flex h-full min-w-0 flex-1 items-center">
             <InputControl
               ref={inputRef}
@@ -126,14 +149,14 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
               onFocus={openSearch}
               onClick={openSearch}
               placeholder=""
-              aria-label={t('search.label')}
+              aria-label={t('search.focused')}
               type="search"
-              enterKeyHint="search"
+              enterKeyHint={willAsk && activeIndex === -1 ? 'send' : 'search'}
               autoComplete="off"
             />
             {!query && <BlurredSearchPlaceholder
               placeholders={placeholders}
-              focusedLabel={t('search.label')}
+              focusedLabel={t('search.focused')}
               open={open}
               paused={paused}
               className={hero ? 'type-body' : 'type-body-sm'}
@@ -143,9 +166,14 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
             {query
               ? <>
                   <InputAction type="button" variant="ghost" aria-label={t('search.clear')} onClick={clearQuery}><Icon icon={Close}/></InputAction>
-                  <InputAction type="submit" variant="primary" aria-label={t('search.submit')}><Icon icon={ArrowRight}/></InputAction>
+                  {willAsk && activeIndex === -1
+                    ? <InputAction size="text" type="submit" variant="primary" aria-label={t('search.askWithQuery', {query: q})}><Icon icon={Sparkle}/>{t('search.ask')}</InputAction>
+                    : <InputAction type="submit" variant="primary" aria-label={t('search.submit')}><Icon icon={ArrowRight}/></InputAction>}
                 </>
-              : <InputAction size="text" type="button" onClick={() => ask()}><Icon icon={Sparkle}/>{t('search.ask')}</InputAction>}
+              : <InputAction size="text" type="button" aria-label={t('chat.launcher')} onClick={() => ask()}>
+                  <Icon icon={pending ? Pending : Sparkle} className={pending ? 'animate-spin motion-reduce:animate-none' : undefined}/>
+                  {t('search.ask')}
+                </InputAction>}
           </InputTrailing>
         </InputRoot>
       </form>
@@ -155,9 +183,24 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
         className={cn(overlaySurface, 'absolute inset-x-0 top-full mt-2 flex max-h-[70dvh] flex-col overflow-y-auto overscroll-contain text-start transition-[opacity,translate] duration-(--dur-overlay) ease-out starting:-translate-y-1 starting:opacity-0')}
       >
         {q
-          ? matches.length > 0
-            ? <>
-                <section className="flex flex-col gap-2 p-4">
+          ? <>
+              {willAsk && <div className="p-3">
+                <Button
+                  type="button"
+                  variant={activeIndex === -1 ? 'secondary' : 'ghost'}
+                  onClick={() => ask(q)}
+                  onPointerMove={() => { if (activeIndex !== -1) setActiveState({query: q, index: -1}); }}
+                  className="w-full justify-between gap-3"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Icon icon={Sparkle} className="shrink-0"/>
+                    <span className="truncate">{t('search.askWithQuery', {query: q})}</span>
+                  </span>
+                  <Kbd className="shrink-0 max-md:hidden pointer-coarse:hidden">Enter</Kbd>
+                </Button>
+              </div>}
+              {matches.length > 0 && <>
+                <section className={cn('flex flex-col gap-2 p-4', willAsk && 'border-t border-line-faint')}>
                   <h2 className="type-label-sm text-text-2">{t('search.results')}</h2>
                   <ul className="-mx-2 flex flex-col">
                     {matches.map((p, index) => {
@@ -192,17 +235,12 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
                     {t('search.seeAll', {count: allMatches.length})}
                     <Icon icon={ArrowRight}/>
                   </Button>
-                  <Button variant="secondary" size="sm" onClick={() => ask(q)}>
+                  {!willAsk && <Button variant="secondary" size="sm" onClick={() => ask(q)}>
                     <Icon icon={Sparkle}/>{t('search.ask')}
-                  </Button>
+                  </Button>}
                 </div>
-              </>
-            : <div className="flex flex-col items-start gap-3 p-4">
-                <p className="type-body-sm text-text-2">{t('search.noResults')}</p>
-                <Button variant="secondary" size="sm" onClick={() => ask(q)}>
-                  <Icon icon={Sparkle}/>{t('search.askWithQuery', {query: q})}
-                </Button>
-              </div>
+              </>}
+            </>
           : <>
               {recentProducts.length > 0 && <section className="flex flex-col gap-2.5 p-4">
                 <div className="flex items-center justify-between gap-2">
@@ -234,6 +272,16 @@ export function SiteSearch({open, onOpenChange, inputRef, hero = false, paused =
                 <ul className="flex flex-wrap gap-2">
                   {popular.map(p => <li key={p.q}>
                     <Button render={<Link to={`/katalog?q=${encodeURIComponent(p.q)}`} onClick={close}/>} nativeButton={false} variant="secondary" size="sm">{t(p.label)}</Button>
+                  </li>)}
+                </ul>
+              </section>
+              <section className="flex flex-col gap-2.5 border-t border-line-faint p-4">
+                <h2 className="type-label-sm text-text-2">{t(resolvedProduct ? 'search.askSuggestionsProduct' : 'search.askSuggestions')}</h2>
+                <ul className="flex flex-wrap gap-2">
+                  {askSuggestions.map(prompt => <li key={prompt}>
+                    <Button type="button" variant="secondary" size="sm" onClick={() => ask(prompt)}>
+                      <Icon icon={Sparkle}/>{prompt}
+                    </Button>
                   </li>)}
                 </ul>
               </section>

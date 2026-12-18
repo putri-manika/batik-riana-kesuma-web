@@ -1,6 +1,6 @@
 import {useLayoutEffect, useRef} from 'react';
 import {Link} from 'react-router';
-import {Icon, TrashCan} from '@/components/glaze/icon';
+import {Icon, Sparkle, TrashCan} from '@/components/glaze/icon';
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
 import {Button} from '@/components/glaze/ui/button';
 import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle} from '@/components/glaze/ui/empty-state';
@@ -16,6 +16,7 @@ import {completeTheLook} from '@/lib/commerce';
 import {formatRupiah} from '@/lib/format';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {useNavLink} from '@/lib/use-nav-link';
+import {openAssistant} from '@/lib/search-intent';
 import {buildNoIndexSeo} from '@shared/seo';
 import {usePageSeo} from '@/lib/use-seo';
 import {shippingFor} from '@shared/pricing';
@@ -91,7 +92,12 @@ export function CartPage() {
         <EmptyTitle role="heading" aria-level={2}>{t('cart.emptyTitle')}</EmptyTitle>
         <EmptyDescription>{t('cart.emptyText')}</EmptyDescription>
       </EmptyHeader>
-      <EmptyContent><Button render={<a {...link('/katalog', {viewTransition: true})}/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button></EmptyContent>
+      <EmptyContent className="flex flex-wrap justify-center gap-2">
+        <Button variant="secondary" size="sm" onClick={() => openAssistant()}>
+          <Icon icon={Sparkle}/>{t('chat.launcher')}
+        </Button>
+        <Button render={<a {...link('/katalog', {viewTransition: true})}/>} nativeButton={false} size="sm">{t('cart.viewCatalog')}</Button>
+      </EmptyContent>
     </Empty>
   </div>;
 

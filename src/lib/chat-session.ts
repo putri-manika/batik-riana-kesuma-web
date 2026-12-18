@@ -129,6 +129,8 @@ export function restoreChat(key: string, snapshot: ChatSnapshot) {
   set(key, {messages: snapshot.messages, slots: snapshot.slots, pending: false, startedAt: null});
 }
 
+export const chatSessionKey = (productId: string | undefined, locale: Locale) => `${productId ?? 'umum'}-${locale}`;
+
 export function useChatSession(key: string) {
   const read = () => session(key).state;
   return useSyncExternalStore(
