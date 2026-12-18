@@ -142,8 +142,10 @@ for (const width of [390, 1280]) {
 
     it('saves a favorite and lists it on the favorites page', async () => {
       const {page, errors} = await open(width, '/produk/BRK-021');
+      await page.locator('header').getByRole('button', {name: 'Favorit, 0 produk'}).waitFor();
       await page.locator('main').getByRole('button', {name: /^Simpan .* ke favorit$/}).first().click();
-      await page.goto(`${BASE}/favorit`, {waitUntil: 'networkidle'});
+      await page.locator('header').getByRole('button', {name: 'Favorit, 1 produk'}).click();
+      await page.waitForURL(/\/favorit$/);
       await page.getByRole('heading', {name: 'Favorit'}).waitFor();
       await page.getByRole('button', {name: 'Kirim daftar ke admin WhatsApp'}).waitFor();
       assert.deepEqual(errors, []);

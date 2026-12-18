@@ -47,6 +47,7 @@ export function SiteHeader() {
     {href: '/katalog', label: t('nav.all')},
     {href: '/tentang', label: t('nav.about')},
     {href: '/panduan', label: t('nav.guide')},
+    {href: '/favorit', label: t('wishlist.title')},
     {href: '/keranjang', label: t('nav.cart')},
     {href: '/pesanan', label: t('orders.title')},
   ];
@@ -168,12 +169,12 @@ export function SiteHeader() {
           aria-label={t('search.label')}
           onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
         ><Icon icon={Search} size={16}/></Button>
-        {favorites > 0 && <Button render={<a {...link('/favorit')} aria-current={isActive('/favorit') ? 'page' : undefined}/>} nativeButton={false} variant="ghost" size="icon" aria-label={t('nav.favoritesAria', {count: favorites})}>
+        <Button render={<a {...link('/favorit')} aria-current={isActive('/favorit') ? 'page' : undefined}/>} nativeButton={false} variant="ghost" size="icon" aria-label={t('nav.favoritesAria', {count: favorites})}>
           <span className="relative inline-flex">
             <Icon icon={Heart} size={16}/>
-            <span aria-hidden className="absolute -end-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse">{favorites}</span>
+            {favorites > 0 && <span aria-hidden className="absolute -end-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse">{favorites}</span>}
           </span>
-        </Button>}
+        </Button>
         <Button render={<a {...link('/keranjang', {viewTransition: true})}/>} nativeButton={false} variant="ghost" size="icon" className="hidden md:inline-flex" aria-label={t('nav.cartAria', {count})}>
           <span ref={bagRef} className="relative inline-flex">
             <Icon icon={Bag} size={16}/>
