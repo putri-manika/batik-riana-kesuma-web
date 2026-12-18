@@ -172,11 +172,11 @@ body { margin: 0; }
     .category-chip:hover:not([data-force-reduced-motion], [data-force-reduced-motion] *) .category-subject {
       translate: 0 -9px;
       scale: 1.17;
-      rotate: var(--chip-tilt);
+      rotate: 0deg;
       transition:
         translate var(--dur-spring) var(--ease-spring),
         scale var(--dur-spring-pop) var(--ease-spring-pop),
-        rotate var(--dur-spring-sway) var(--ease-spring-sway);
+        rotate var(--dur-press) cubic-bezier(0.23, 1, 0.32, 1);
     }
     .category-chip:hover:active:not([data-force-reduced-motion], [data-force-reduced-motion] *) .category-badge {
       scale: 1;

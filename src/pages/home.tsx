@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type CSSProperties, type TouchEvent} from 'react';
+import {useEffect, useRef, useState, type CSSProperties, type PointerEvent, type TouchEvent} from 'react';
 import {Link} from 'react-router';
 import {ArrowRight, ChevronLeft, ChevronRight, Handmade, Icon, Package, Store, Truck} from '@/components/glaze/icon';
 import {Button} from '@/components/glaze/ui/button';
@@ -122,6 +122,125 @@ function CampaignPair({names, alt, flip = false}: {names: [string, string]; alt:
   </div>;
 }
 
+const SPRING_STIFFNESS = 190;
+const SPRING_DAMPING = 19;
+const TANH_NORM = Math.tanh(1.1);
+
+function softClamp(value: number) {
+  return Math.tanh(Math.max(-1, Math.min(1, value)) * 1.1) / TANH_NORM;
+}
+
+function CategoryChip({category, label}: {category: Category; label: string}) {
+  const subjectRef = useRef<HTMLImageElement>(null);
+  const discRef = useRef<HTMLSpanElement>(null);
+  const animRef = useRef<{
+    raf: number;
+    last: number;
+    x: number;
+    y: number;
+    r: number;
+    vx: number;
+    vy: number;
+    vr: number;
+    tx: number;
+    ty: number;
+    tr: number;
+  }>({raf: 0, last: 0, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, tr: 0});
+
+  useEffect(() => {
+    const state = animRef.current;
+    return () => {
+      if (state.raf) cancelAnimationFrame(state.raf);
+    };
+  }, []);
+
+  const canTrack = (el: HTMLElement) =>
+    matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    && !el.closest('[data-force-reduced-motion]');
+
+  const startLoop = () => {
+    const state = animRef.current;
+    if (state.raf) return;
+    state.last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min((now - state.last) / 1000, 0.032);
+      state.last = now;
+
+      state.vx += ((state.tx - state.x) * SPRING_STIFFNESS - state.vx * SPRING_DAMPING) * dt;
+      state.vy += ((state.ty - state.y) * SPRING_STIFFNESS - state.vy * SPRING_DAMPING) * dt;
+      state.vr += ((state.tr - state.r) * SPRING_STIFFNESS - state.vr * SPRING_DAMPING) * dt;
+      state.x += state.vx * dt;
+      state.y += state.vy * dt;
+      state.r += state.vr * dt;
+
+      const settled =
+        Math.abs(state.tx - state.x) < 0.02 && Math.abs(state.vx) < 0.05
+        && Math.abs(state.ty - state.y) < 0.02 && Math.abs(state.vy) < 0.05
+        && Math.abs(state.tr - state.r) < 0.02 && Math.abs(state.vr) < 0.05;
+
+      const subject = subjectRef.current;
+      const disc = discRef.current;
+
+      if (settled) {
+        state.x = state.tx;
+        state.y = state.ty;
+        state.r = state.tr;
+        state.vx = 0;
+        state.vy = 0;
+        state.vr = 0;
+        state.raf = 0;
+        const atRest = state.tx === 0 && state.ty === 0 && state.tr === 0;
+        if (subject) subject.style.transform = atRest ? '' : `translate3d(${state.x.toFixed(2)}px, ${state.y.toFixed(2)}px, 0) rotate(${state.r.toFixed(2)}deg)`;
+        if (disc) disc.style.transform = atRest ? '' : `translate3d(${(-state.x * 0.35).toFixed(2)}px, ${(-state.y * 0.35).toFixed(2)}px, 0)`;
+        return;
+      }
+
+      if (subject) subject.style.transform = `translate3d(${state.x.toFixed(2)}px, ${state.y.toFixed(2)}px, 0) rotate(${state.r.toFixed(2)}deg)`;
+      if (disc) disc.style.transform = `translate3d(${(-state.x * 0.35).toFixed(2)}px, ${(-state.y * 0.35).toFixed(2)}px, 0)`;
+      state.raf = requestAnimationFrame(step);
+    };
+    state.raf = requestAnimationFrame(step);
+  };
+
+  const track = (e: PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType !== 'mouse' || !canTrack(e.currentTarget)) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = softClamp((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2));
+    const ny = softClamp((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2));
+    const state = animRef.current;
+    state.tx = nx * 4.5;
+    state.ty = ny * 2.5;
+    state.tr = nx * 5.5;
+    startLoop();
+  };
+
+  const reset = () => {
+    const state = animRef.current;
+    if (state.tx === 0 && state.ty === 0 && state.tr === 0 && !state.raf) return;
+    state.tx = 0;
+    state.ty = 0;
+    state.tr = 0;
+    startLoop();
+  };
+
+  return <Link
+    to={`/katalog?kategori=${category}`}
+    onPointerEnter={track}
+    onPointerMove={track}
+    onPointerDown={reset}
+    onPointerLeave={reset}
+    onPointerCancel={reset}
+    className="category-chip flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1"
+  >
+    <span className="category-badge relative size-14 shrink-0 md:size-16">
+      <span ref={discRef} className="category-disc absolute inset-0 rounded-pill bg-field"/>
+      <img ref={subjectRef} src={`/images/categories/${category}.webp`} alt="" decoding="async" className="category-subject absolute -top-[16%] left-[8%] h-[110%] w-[84%] object-contain object-bottom"/>
+    </span>
+    {label}
+  </Link>;
+}
+
 export function HomePage() {
   const {t, locale} = useLocale();
   usePageSeo(buildHomeSeo(locale, SITE_URL));
@@ -145,13 +264,7 @@ export function HomePage() {
           <nav aria-label={t('home.categoriesAria')} className="w-full pt-4">
             <ul className="category-list -mx-4 flex gap-x-6 gap-y-5 overflow-x-auto px-4 pt-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
               {categories.map(category => <li key={category} className="shrink-0">
-                <Link to={`/katalog?kategori=${category}`} className="category-chip flex items-center gap-3 rounded-pill pe-1 type-label-lg whitespace-nowrap text-text-1">
-                  <span className="category-badge relative size-14 shrink-0 md:size-16">
-                    <span className="category-disc absolute inset-0 rounded-pill bg-field"/>
-                    <img src={`/images/categories/${category}.webp`} alt="" decoding="async" className="category-subject absolute -top-[16%] left-[8%] h-[110%] w-[84%] object-contain object-bottom"/>
-                  </span>
-                  {labels.category[category]}
-                </Link>
+                <CategoryChip category={category} label={labels.category[category]}/>
               </li>)}
             </ul>
           </nav>
