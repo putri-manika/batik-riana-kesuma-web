@@ -1,14 +1,16 @@
 import {Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator} from '@/components/glaze/ui/breadcrumb';
 import {Button} from '@/components/glaze/ui/button';
 import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle} from '@/components/glaze/ui/empty-state';
+import {toast} from '@/components/glaze/ui/toast';
 import {Icon, Store, WhatsApp} from '@/components/glaze/icon';
 import {ProductGrid} from '@/components/shop/product-card';
+import type {Product} from '@/data/products';
 import {useCatalog} from '@/lib/catalog';
 import {useLocale} from '@/lib/i18n/locale-context';
 import {whatsappUrl} from '@/lib/social';
 import {useNavLink} from '@/lib/use-nav-link';
 import {usePageSeo} from '@/lib/use-seo';
-import {useWishlist} from '@/lib/wishlist';
+import {restoreWishlist, toggleWishlist, useWishlist} from '@/lib/wishlist';
 import {buildNoIndexSeo} from '@shared/seo';
 
 export function FavoritesPage() {
@@ -16,9 +18,32 @@ export function FavoritesPage() {
   usePageSeo(buildNoIndexSeo(t('wishlist.title'), '/favorit', locale));
   const link = useNavLink();
   const {findProduct} = useCatalog();
-  const saved = useWishlist().flatMap(id => findProduct(id) ?? []);
+  const ids = useWishlist();
+  const saved = ids.flatMap(id => findProduct(id) ?? []);
 
-  if (!saved.length) return <div className="mx-auto max-w-xl px-4 py-16">
+  const removeFavorite = (product: Product, nextSaved: boolean, button: HTMLButtonElement) => {
+    if (nextSaved) {
+      toggleWishlist(product.id);
+      return;
+    }
+    const index = ids.indexOf(product.id);
+    const card = button.closest<HTMLElement>('li');
+    const commit = () => {
+      toggleWishlist(product.id);
+      toast(t('wishlist.removed', {name: product.name}), {
+        action: {label: t('wishlist.undo'), onClick: () => restoreWishlist(product.id, index)},
+      });
+    };
+    if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return commit();
+    if ('leaving' in card.dataset) return;
+    let done = false;
+    const finish = () => { if (!done) { done = true; commit(); } };
+    card.dataset.leaving = '';
+    card.addEventListener('transitionend', e => { if (e.target === card && e.propertyName === 'opacity') finish(); });
+    setTimeout(finish, 200);
+  };
+
+  if (!saved.length) return <div className="fav-empty mx-auto max-w-xl px-4 py-16">
     <h1 className="sr-only">{t('wishlist.title')}</h1>
     <Empty>
       <EmptyHeader>
@@ -45,6 +70,6 @@ export function FavoritesPage() {
         <Button render={<a href={whatsappUrl(t('wishlist.wa', {list}))} target="_blank" rel="noreferrer"/>} nativeButton={false}><Icon icon={WhatsApp}/>{t('wishlist.send')}</Button>
       </div>
     </div>
-    <ProductGrid products={saved} label={t('wishlist.title')}/>
+    <ProductGrid products={saved} label={t('wishlist.title')} onWishlistToggle={removeFavorite} itemClassName="fav-card"/>
   </div>;
 }

@@ -148,6 +148,10 @@ for (const width of [390, 1280]) {
       await page.waitForURL(/\/favorit$/);
       await page.getByRole('heading', {name: 'Favorit'}).waitFor();
       await page.getByRole('button', {name: 'Kirim daftar ke admin WhatsApp'}).waitFor();
+      await page.locator('main').getByRole('button', {name: /^Simpan .* ke favorit$/}).first().click();
+      await page.getByText('Belum ada favorit').waitFor();
+      await page.getByRole('button', {name: 'Urungkan'}).click();
+      await page.getByRole('button', {name: 'Kirim daftar ke admin WhatsApp'}).waitFor();
       assert.deepEqual(errors, []);
       await page.close();
     });

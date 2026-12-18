@@ -247,10 +247,70 @@ body { margin: 0; }
 }
 .carousel-slide { flex: 0 0 calc(50% - 6px); }
 
-@keyframes count-in { from { transform: translateY(60%); opacity: 0; } }
-.count-in { display: inline-block; animation: count-in 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-@keyframes count-pop { from { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } }
-.count-pop { animation: count-pop 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes count-in { from { transform: translateY(35%); opacity: 0; } }
+.count-in { display: inline-block; animation: count-in 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes count-pop { from { transform: scale(0.85); opacity: 0; } 65% { transform: scale(1.08); opacity: 1; } }
+.count-pop { animation: count-pop 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+.wishlist-btn {
+  transition: background-image var(--dur-press) var(--ease-out), color var(--dur-press) var(--ease-out), scale 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wishlist-btn:active:not([data-disabled]) {
+  scale: 0.95;
+}
+.wishlist-heart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: scale 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wishlist-btn:active:not([data-disabled]) .wishlist-heart {
+  scale: 0.88;
+  transition-duration: 100ms;
+}
+.wishlist-heart-fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 0.78;
+  transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1), scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wishlist-heart[data-saved] .wishlist-heart-fill {
+  opacity: 1;
+  scale: 1;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-badge {
+  transform-origin: center;
+  outline: 2px solid var(--page);
+  opacity: 1;
+  scale: 1;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), scale 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-badge[data-empty] {
+  opacity: 0;
+  scale: 0.85;
+  pointer-events: none;
+  transition-duration: 130ms, 140ms;
+}
+.fav-card {
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fav-card[data-leaving] {
+  opacity: 0;
+  scale: 0.96;
+  pointer-events: none;
+}
+.fav-empty {
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@starting-style {
+  .fav-empty {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
 
 .search-hint-char {
   display: inline-block;
@@ -481,6 +541,10 @@ body { margin: 0; }
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .wishlist-btn:hover:not(:active):not([data-disabled]) .wishlist-heart,
+  .nav-icon-btn:hover:not(:active):not([data-disabled]) .wishlist-heart {
+    scale: 1.08;
+  }
   .segmented-hover-pill {
     display: block;
     will-change: transform, width, opacity;
@@ -517,7 +581,13 @@ body { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .count-in, .count-pop, .cart-screen, .cart-content, .cart-sheet, .cart-bounce, .chat-row-in { animation: none; }
-  .carousel-track, .category-badge, .category-subject, .floating-control, .floating-cart-pill, .floating-chat-pill, .floating-chat-label, .search-hint-layer[data-scanning] .search-hint-char, .search-hint-closed, .search-hint-open { transition: none; }
+  .carousel-track, .category-badge, .category-subject, .floating-control, .floating-cart-pill, .floating-chat-pill, .floating-chat-label, .search-hint-layer[data-scanning] .search-hint-char, .search-hint-closed, .search-hint-open, .wishlist-btn, .wishlist-heart, .fav-card { transition: none; }
+  .wishlist-btn:active:not([data-disabled]),
+  .wishlist-btn:active:not([data-disabled]) .wishlist-heart,
+  .wishlist-btn:hover .wishlist-heart,
+  .nav-icon-btn:hover .wishlist-heart { scale: 1; }
+  .wishlist-heart-fill, .nav-badge { scale: 1; transition: opacity 150ms ease; }
+  .fav-empty { translate: none; transition: opacity 150ms ease; }
   .category-disc { transition: background-color 180ms ease-out, border-color 180ms ease-out; }
   .segmented-hover-pill { transition: opacity 140ms ease; }
   .search-hint-closed[data-state='hidden'] { filter: none; translate: none; }

@@ -9,7 +9,15 @@ import {ProductBadges} from './product-badges';
 import {ProductImage} from './product-image';
 import {WishlistButton} from './wishlist-button';
 
-export function ProductCard({product, priority}: {product: Product; priority?: boolean}) {
+export function ProductCard({
+  product,
+  priority,
+  onWishlistToggle,
+}: {
+  product: Product;
+  priority?: boolean;
+  onWishlistToggle?: (product: Product, saved: boolean, button: HTMLButtonElement) => void;
+}) {
   const link = useNavLink();
   const {t} = useLocale();
   const labels = useLabels();
@@ -21,7 +29,11 @@ export function ProductCard({product, priority}: {product: Product; priority?: b
         <ProductImage id={product.id} label={t('shop.photoOf', {name: product.name})} motif={product.name} priority={priority}/>
       </div>
       <ProductBadges product={product} className="absolute start-2 top-2"/>
-      <WishlistButton product={product} className="absolute end-2 top-2 z-(--z-raised)"/>
+      <WishlistButton
+        product={product}
+        onToggle={onWishlistToggle ? (saved, button) => onWishlistToggle(product, saved, button) : undefined}
+        className="absolute end-2 top-2 z-(--z-raised)"
+      />
     </div>
     <div className="flex flex-1 flex-col gap-1">
       <h3 className="line-clamp-2 type-label text-text-1">
@@ -43,8 +55,20 @@ export function ProductCard({product, priority}: {product: Product; priority?: b
   </article>;
 }
 
-export function ProductGrid({products, label, priority}: {products: Product[]; label: string; priority?: boolean}) {
+export function ProductGrid({
+  products,
+  label,
+  priority,
+  onWishlistToggle,
+  itemClassName,
+}: {
+  products: Product[];
+  label: string;
+  priority?: boolean;
+  onWishlistToggle?: (product: Product, saved: boolean, button: HTMLButtonElement) => void;
+  itemClassName?: string;
+}) {
   return <ul aria-label={label} className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-9 lg:grid-cols-4">
-    {products.map((p, i) => <li key={p.id} className={cn('flex', i >= (priority ? 4 : 0) && 'product-cell-offscreen')}><ProductCard product={p} priority={priority && i < 2}/></li>)}
+    {products.map((p, i) => <li key={p.id} className={cn('flex', i >= (priority ? 4 : 0) && 'product-cell-offscreen', itemClassName)}><ProductCard product={p} priority={priority && i < 2} onWishlistToggle={onWishlistToggle}/></li>)}
   </ul>;
 }

@@ -35,11 +35,19 @@ export function SiteHeader() {
   const hydrated = useHydrated();
   const [firstCount, setFirstCount] = useState<number | null>(null);
   if (hydrated && firstCount === null) setFirstCount(count);
+  const [firstFavorites, setFirstFavorites] = useState<number | null>(null);
+  if (hydrated && firstFavorites === null) setFirstFavorites(favorites);
+  const [lastFavorites, setLastFavorites] = useState(1);
+  if (favorites > 0 && lastFavorites !== favorites) setLastFavorites(favorites);
+  const shownFavorites = favorites > 0 ? favorites : lastFavorites;
   const [held, setHeld] = useState<number | null>(null);
   const [bouncing, setBouncing] = useState(false);
   const shown = held ?? count;
   const headerRef = useRef<HTMLElement>(null);
   const bagRef = useRef<HTMLSpanElement>(null);
+  const favRef = useRef<HTMLSpanElement>(null);
+  const favAnimRef = useRef<Animation | null>(null);
+  const prevFavRef = useRef<number | null>(null);
   const floatingBagRef = useRef<HTMLAnchorElement>(null);
 
   const pageLinks = [
@@ -56,7 +64,7 @@ export function SiteHeader() {
     ...(Object.keys(labels.category) as Category[]).map(c => ({href: `/katalog?kategori=${c}`, label: labels.category[c]})),
   ];
   const menuLink = (href: string) => {
-    const props = link(href, href === '/' || href === '/keranjang' || href === '/katalog' ? {viewTransition: true} : undefined);
+    const props = link(href, href === '/' || href === '/keranjang' || href === '/katalog' || href === '/favorit' ? {viewTransition: true} : undefined);
     return {
       ...props,
       onClick: (e: MouseEvent<HTMLAnchorElement>) => { setMenuOpen(false); props.onClick(e); },
@@ -108,6 +116,23 @@ export function SiteHeader() {
     window.addEventListener('brk:cart-add', onAdd);
     return () => window.removeEventListener('brk:cart-add', onAdd);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (prevFavRef.current === null) {
+      prevFavRef.current = favorites;
+      return;
+    }
+    const grew = favorites > prevFavRef.current;
+    prevFavRef.current = favorites;
+    if (!grew || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if ((headerRef.current?.getBoundingClientRect().bottom ?? 0) <= 0) return;
+    favAnimRef.current?.cancel();
+    favAnimRef.current = favRef.current?.animate(
+      [{scale: '1'}, {scale: '1.16'}, {scale: '1'}],
+      {duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'},
+    ) ?? null;
+  }, [favorites, hydrated]);
 
   useEffect(() => {
     const onHero = (e: Event) => setHeroSearch({path: '/', shown: (e as CustomEvent<boolean>).detail});
@@ -169,10 +194,28 @@ export function SiteHeader() {
           aria-label={t('search.label')}
           onClick={() => { setSearchOpen(true); requestAnimationFrame(() => searchInput.current?.focus()); }}
         ><Icon icon={Search} size={16}/></Button>
-        <Button render={<a {...link('/favorit')} aria-current={isActive('/favorit') ? 'page' : undefined}/>} nativeButton={false} variant="ghost" size="icon" aria-label={t('nav.favoritesAria', {count: favorites})}>
-          <span className="relative inline-flex">
-            <Icon icon={Heart} size={16}/>
-            {favorites > 0 && <span aria-hidden className="absolute -end-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse">{favorites}</span>}
+        <Button
+          render={<a {...link('/favorit', {viewTransition: true})} aria-current={isActive('/favorit') ? 'page' : undefined}/>}
+          nativeButton={false}
+          variant="ghost"
+          size="icon"
+          className="nav-icon-btn"
+          aria-label={t('nav.favoritesAria', {count: favorites})}
+        >
+          <span ref={favRef} className="relative inline-flex">
+            <span className="wishlist-heart" data-saved={isActive('/favorit') || undefined}>
+              <Icon icon={Heart} size={16} fill="none"/>
+              <Icon icon={Heart} size={16} fill="currentColor" className="wishlist-heart-fill"/>
+            </span>
+            <span
+              aria-hidden
+              data-empty={favorites === 0 || undefined}
+              className="nav-badge absolute -end-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 type-caption tabular-nums text-text-inverse"
+            >
+              <span key={shownFavorites} className={cn(firstFavorites !== null && favorites > 0 && favorites !== firstFavorites && 'count-in')}>
+                {shownFavorites}
+              </span>
+            </span>
           </span>
         </Button>
         <Button render={<a {...link('/keranjang', {viewTransition: true})}/>} nativeButton={false} variant="ghost" size="icon" className="hidden md:inline-flex" aria-label={t('nav.cartAria', {count})}>

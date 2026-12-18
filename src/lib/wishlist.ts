@@ -33,6 +33,16 @@ export function toggleWishlist(id: string): boolean {
   return saved;
 }
 
+export function restoreWishlist(id: string, index = 0) {
+  const ids = readWishlist().filter(x => x !== id);
+  const at = Math.max(0, Math.min(index, ids.length));
+  ids.splice(at, 0, id);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+  } catch {}
+  listeners.forEach(fn => fn());
+}
+
 function subscribe(fn: () => void) {
   listeners.add(fn);
   window.addEventListener('storage', fn);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {beforeEach, describe, it} from 'node:test';
 import {categories, seedProducts, type Product} from '../shared/catalog';
 import {completeTheLook, pairings} from '../src/lib/commerce';
-import {readWishlist, toggleWishlist} from '../src/lib/wishlist';
+import {readWishlist, restoreWishlist, toggleWishlist} from '../src/lib/wishlist';
 
 const store = new Map<string, string>();
 Object.defineProperty(globalThis, 'localStorage', {
@@ -83,5 +83,17 @@ describe('wishlist storage', () => {
   it('returns the same list until it changes', () => {
     toggleWishlist('BRK-003');
     assert.equal(readWishlist(), readWishlist());
+  });
+
+  it('restores a removed product at its previous index without duplicates', () => {
+    toggleWishlist('BRK-001');
+    toggleWishlist('BRK-002');
+    toggleWishlist('BRK-003');
+    toggleWishlist('BRK-002');
+    assert.deepEqual(readWishlist(), ['BRK-003', 'BRK-001']);
+    restoreWishlist('BRK-002', 1);
+    assert.deepEqual(readWishlist(), ['BRK-003', 'BRK-002', 'BRK-001']);
+    restoreWishlist('BRK-002', 0);
+    assert.deepEqual(readWishlist(), ['BRK-002', 'BRK-003', 'BRK-001']);
   });
 });
