@@ -1,0 +1,1213 @@
+"product_id","product_name","category","occasion","model_group","price_idr","is_price_dummy","price_note","color_primary","colors_standardized","color_detail","sizes_available","size_detail","material","care_instructions","stock","stock_status","is_stock_dummy","raw_stock_note","is_preorder_available","description_clean","image_url","image_license_status","source_url","data_source","collected_at","collected_by","annotated_columns","notes_assumption","is_set","has_variants","price_min_idr","price_max_idr","size_helper_category"
+"BRK-001","Atasan Kasual Wanita Kemeja Stripe Encim Aplikasi","Kemeja Wanita","Kasual","kemeja_wanita_stripe","1225000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hijau","Hijau","Hijau","Request by PO","All Size / Request by PO","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size / Request by PO
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-001.webp","izin_diminta_via_dicoding","","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.","FALSE","FALSE","1225000","1225000","by_po"
+"BRK-002","Atasan Kasual Blus Kemeja Kerja Wanita Batik Katun","Kemeja Wanita","Kasual","kemeja_wanita_stripe","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah | Biru","Merah & Biru","Request by PO","Request by PO (mengikuti Size Chart)","Katun","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : Request by PO
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-002.webp","izin_diminta_via_dicoding","","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1075000","1075000","by_po"
+"BRK-003","Kemeja Aplikasi | Kemeja Stripe | Kemeja Kerja | Kemeja Wanita","Kemeja Wanita","Semi-Formal","kemeja_wanita_stripe","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam | Putih","Hitam & Putih","All Size","All Size","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+Pre-Order (PO):
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. PO akan dianggap valid dan mulai diproses setelah:
+
+- Koordinasi bahan, warna, motif, dan ukuran dilakukan.
+
+- Konfirmasi pemesanan disetujui oleh pihak Batik Riana Kesuma.
+
+3. Informasi terkait harga:
+
+- Harga produk PO dapat berbeda tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+- Informasi harga akan dikonfirmasi setelah detail pesanan telah final.
+
+INFO PENGIRIMAN
+
+1. Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-003.webp","izin_diminta_via_dicoding","","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","775000","775000","all_size"
+"BRK-004","Kemeja Stripe Aplikasi | Atasan Kemeja Wanita | Kemeja Kasual | Kemeja Kerja","Kemeja Wanita","Kasual","kemeja_wanita_stripe","875000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Abu-abu","Abu-abu","Abu-abu","Request by PO","Request by PO (mengikuti Size Chart)","","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Pre-Order (PO) :
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. PO akan dianggap valid dan mulai diproses setelah:
+
+- Koordinasi bahan, warna, motif dan ukuran dilakukan.
+
+- Konfirmasi pemesanan disetujui oleh pihak Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-004.webp","izin_diminta_via_dicoding","","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","875000","875000","by_po"
+"BRK-005","Atasan Kemeja Formal Kerja Pria Batik Katun","Kemeja Pria","Formal","kemeja_pria_katun","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam | Emas","Hitam & Emas","XL","XL","Katun","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : XL
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-005.webp","izin_diminta_via_dicoding","","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","775000","775000","single_size"
+"BRK-006","Kemeja Lengan Pendek | Kemeja Batik | Kemeja Katun | Atasan Formal Pria","Kemeja Pria","Formal","kemeja_pria_katun","675000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru | Emas","Biru & Emas","M","M","Katun","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+DETAILS :
+
+- Bahan : Katun
+
+- Size : M
+
+INFO PENGIRIMAN :
+
+1. Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG :
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-006.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kemeja-Lengan-Pendek-Kemeja-Batik-Kemeja-Katun-Atasan-Formal-Pria-i.250977504.29977279567","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","675000","675000","single_size"
+"BRK-007","Atasan Kemeja Kerja Pria Formal Batik Tulis Katun Warna Sogan","Kemeja Pria","Formal","kemeja_pria_katun","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat","Cokelat Sogan","3L","3L","Katun (Batik Tulis)","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan brand fashion yang berdiri sejak tahun 1994 di Solo. Produk yang ditawarkan meliputi Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, dan Uniform Custom Order.
+
+COMFORT – ELEGANT – CLASSIC
+
+Size : 3L
+
+Setiap produk batik memiliki karakter dan ketersediaan yang terbatas oleh karena itu pelanggan diharapkan melakukan konfirmasi ketersediaan stok melalui chat sebelum melakukan pemesanan.
+
+INFO PENGIRIMAN
+
+Pesanan yang telah diatur pengirimannya atau sudah dipacking tidak dapat dibatalkan, oleh karena itu pastikan detail pesanan dan alamat pengiriman sudah sesuai sebelum melakukan pembelian.
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+• Wajib menyertakan video unboxing saat paket diterima.
+
+• Pengembalian hanya dapat diajukan apabila produk yang diterima tidak sesuai dengan deskripsi.","/images/products/BRK-007.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Formal-Batik-Tulis-Katun-Warna-Sogan-i.250977504.55804589005","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] Warna dikoreksi dari Hitam menjadi Cokelat Sogan sesuai nama produk (Warna Sogan); diganti total atas keputusan pemilik data.","FALSE","FALSE","1175000","1175000","single_size"
+"BRK-008","Atasan Kemeja Batik Katun Pria Lengan Pendek","Kemeja Pria","Semi-Formal","kemeja_pria_katun","875000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","L","L","Katun","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : L
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-008.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Batik-Katun-Pria-Lengan-Pendek-i.250977504.50502987712","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","875000","875000","single_size"
+"BRK-009","Atasan Kemeja Kerja Pria Batik Katun Motif Parang","Kemeja Pria","Semi-Formal","kemeja_pria_katun","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Putih","Putih | Emas","Putih & Emas","S","S","Katun","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : S
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-009.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Batik-Katun-Motif-Parang-i.250977504.45604613860","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","775000","775000","single_size"
+"BRK-010","Atasan Kemeja Pria Lengan Panjang Katun","Kemeja Pria","Formal","kemeja_pria_katun","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam | Biru","Hitam & Biru","M","M","Katun","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : M
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-010.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Pria-Lengan-Panjang-Katun-i.250977504.44368195376","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar kategori Kemeja Pria memiliki 3 produk alternatif berstok.","FALSE","FALSE","1175000","1175000","single_size"
+"BRK-011","Kain Batik Tulis Katun (Cokelat Motif Merah)","Kain","Formal","kain_batik_tulis","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat | Merah","Cokelat Motif Merah","Kain (200 x 105 cm)","200 cm x 105 cm","Katun (Batik Tulis)","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 200 cm x 105 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-011.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Katun-i.250977504.54103932660","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock, occasion","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.","FALSE","FALSE","1075000","1075000","fabric"
+"BRK-012","Kain Batik Tulis Katun (Cokelat Motif Putih)","Kain","Formal","kain_batik_tulis","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat | Putih","Cokelat Motif Putih","Kain (200 x 105 cm)","200 cm x 105 cm","Katun (Batik Tulis)","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 200 cm x 105 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-012.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Katun-i.250977504.57053927919","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock, occasion","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.","FALSE","FALSE","1075000","1075000","fabric"
+"BRK-013","Kain Batik Tulis Katun Motif Truntum Gurdo","Kain","Formal","kain_batik_tulis","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat","Cokelat Motif Truntum Gurdo","Kain (200 x 105 cm)","200 cm x 105 cm","Katun (Batik Tulis)","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 200 cm x 105 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-013.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Katun-Motif-Truntum-Gurdo-i.250977504.54053923398","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock, occasion","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.","FALSE","FALSE","1075000","1075000","fabric"
+"BRK-014","Bahan Batik Katun Paris Halus","Kain","Semi-Formal","kain_batik_tulis","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Oranye","Oranye | Cokelat","Oranye & Cokelat","Kain (200 x 105 cm)","200 cm x 105 cm","Katun Paris Halus","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 200 cm x 105 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-014.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Bahan-Batik-Katun-Paris-Halus-i.250977504.53654339327","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock, occasion","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Semi-Formal'.","FALSE","FALSE","1175000","1175000","fabric"
+"BRK-015","Kain Batik Tulis Sarimbit Katun Motif Wahyu Tumurun","Kain","Formal","kain_batik_tulis","3475000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat","Cokelat Motif Wahyu Tumurun","Kain (200 x 105 cm)","200 cm x 105 cm","Katun (Batik Tulis)","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 200 cm x 105 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-015.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kain-Batik-Tulis-Sarimbit-Katun-Motif-Wahyu-Tumurun-i.250977504.48153957611","shopee_resmi_publik","2026-11-30","Dhani","model_group, stock, occasion","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Kolom occasion awalnya kosong di raw (kategori Kain), dianotasi tim sebagai 'Formal'.","FALSE","FALSE","3475000","3475000","fabric"
+"BRK-016","Tunik Payet | Dress Batik Payet | Baju Muslim Payet","Dress","Kasual","dress_batik_wanita","2375000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Abu-abu","Abu-abu","Abu-abu","All Size","110 x 125 cm (All Size)","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 110 x 125 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-016.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Tunik-Payet-Dress-Batik-Payet-Baju-Muslim-Payet-i.250977504.27525257981","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","2375000","2375000","all_size"
+"BRK-017","Dress Kasual Tradisional Wanita Sutra Motif Batik","Dress","Kasual","dress_batik_wanita","2375000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Kuning","Kuning | Putih","Kuning & Putih","All Size","All Size","Sutra","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-017.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-Kasual-Tradisional-Wanita-Sutra-Motif-Batik-i.250977504.55852802101","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","2375000","2375000","all_size"
+"BRK-018","Kaftan Brokat | Kaftan Payet | Dress Brokat | Baju Muslim Wanita","Dress","Formal","dress_batik_wanita","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Multicolor","Abu-abu | Biru | Cokelat | Putih | Merah Muda | Ungu | Hijau | Hitam","Abu-abu, Biru Pudar, Cokelat Susu, Putih, Putih (Payet Leher), Pink (Payet Perut), Ungu Muda, Hijau Tua, Hitam","XS | S | M | L | XL | 3L","XS, S, M, L, XL, 3L","Brokat","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-018.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kaftan-Brokat-Kaftan-Payet-Dress-Brokat-Baju-Muslim-Wanita-i.250977504.26525136559","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.","FALSE","FALSE","1075000","1075000","multi_size"
+"BRK-019","Atasan Kasual Wanita Tradisional Dress Batik Tulis Sutra","Dress","Kasual","dress_batik_wanita","2375000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam | Perak","Hitam & Perak","All Size","All Size","Sutra (Batik Tulis)","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-019.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Tradisional-Dress-Batik-Tulis-Sutra-i.250977504.42477657424","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","2375000","2375000","all_size"
+"BRK-020","Tunik Polos | Dress Kasual | Atasan Kasual Wanita","Dress","Kasual","dress_batik_wanita","975000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","All Size","84 x 100 cm (All Size)","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-020.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Tunik-Polos-Dress-Kasual-Atasan-Kasual-Wanita-i.250977504.29225027790","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","975000","975000","all_size"
+"BRK-021","Atasan Kasual Tradisional Outer Batik Indigo","Outer / Blazer","Kasual","outer_batik_wanita","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru","Biru","XS | S | M | L | XL | 3L","XS, S, M, L, XL, 3L","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-021.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Tradisional-Outer-Batik-Indigo-i.250977504.53450742684","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.","FALSE","FALSE","1275000","1275000","multi_size"
+"BRK-022","Atasan Kasual Wanita Outer Batik Kombinasi Stripe","Outer / Blazer","Kasual","outer_batik_wanita","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat | Putih","Cokelat, Putih","Request by PO","Request by PO","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-022.webp","izin_diminta_via_dicoding","","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","URL Shopee belum lengkap di raw (hanya judul tab); perlu dilengkapi jika dibutuhkan. Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.","FALSE","FALSE","1275000","1275000","by_po"
+"BRK-023","Outer Brokat | Atasan Kasual Wanita | Outer Polos","Outer / Blazer","Kasual","outer_batik_wanita","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam","Hitam","All Size","All Size","Brokat","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-023.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Outer-Brokat-Atasan-Kasual-Wanita-Outer-Polos-i.250977504.28787450705","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1075000","1075000","all_size"
+"BRK-024","Atasan Kasual Wanita Outer Batik Sutra","Outer / Blazer","Kasual","outer_batik_wanita","2075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hijau","Hijau","Hijau","All Size","All Size","Sutra","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-024.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Outer-Batik-Sutra-i.250977504.53502807120","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","2075000","2075000","all_size"
+"BRK-025","Outer Panjang | Outer Kasual | Outer Katun | Atasan Kasual Wanita","Outer / Blazer","Kasual","outer_batik_wanita","675000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat","Cokelat","All Size","88 x 120 cm (All Size)","Katun","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-025.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Outer-Panjang-Outer-Caual-Outer-Katun-Atasan-Kasual-Wanita-i.250977504.29325396117","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","675000","675000","all_size"
+"BRK-026","Atasan Blus Kerja Katun Batik Tulis Kombinasi Polos","Blouse","Kasual","blouse_batik_wanita","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam","Hitam","Request by PO","All Size / Request by PO","Katun (Batik Tulis)","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-026.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Blus-Kerja-Katun-Batik-Tulis-Kombinasi-Polos-i.250977504.55054588473","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.","FALSE","FALSE","1275000","1275000","by_po"
+"BRK-027","Atasan Blus Kerja Wanita Batik Tulis Katun","Blouse","Formal","blouse_batik_wanita","1225000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Oranye","Oranye","Oranye","Request by PO","All Size / Request by PO","Katun (Batik Tulis)","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-027.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Blus-Kerja-Wanita-Batik-Tulis-Katun-i.250977504.49504953934","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.","FALSE","FALSE","1225000","1225000","by_po"
+"BRK-028","Atasan Kasual Wanita Blus Encim","Blouse","Kasual","blouse_batik_wanita","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","Request by PO","Request by PO","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-028.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Blus-Encim-i.250977504.51250282878","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.","FALSE","FALSE","1075000","1075000","by_po"
+"BRK-029","Blus Aplikasi | Blus Kerah | Blus Kasual | Atasan Wanita","Blouse","Kasual","blouse_batik_wanita","875000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Putih","Putih","Putih","All Size","All Size","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-029.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Blus-Aplikasi-Blus-Kerah-Blus-Kasual-Atasan-Wanita-i.250977504.43205308462","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","875000","875000","all_size"
+"BRK-030","Blus Opnesel | Blus Polos | Atasan Kasual Wanita | Blouse Casual","Blouse","Kasual","blouse_batik_wanita","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hijau","Hijau | Merah Muda | Kuning","Hijau Muda, Merah Muda, Kuning Emas","XS | S | M | L | XL | 3L","XS, S, M, L, XL, 3L","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-030.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Blus-Opnesel-Blus-Polos-Atasan-Kasual-Wanita-Blouse-Casual-i.250977504.29279127326","shopee_resmi_publik","2026-11-30","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Terdapat perbedaan antara varian ukuran Shopee dan template teks deskripsi (Size: All Size); mengacu pada varian ukuran.","FALSE","FALSE","775000","775000","multi_size"
+"BRK-031","Sogan Outer Blazer & Pants Set","Outer / Blazer","Formal","outer_batik_wanita","3050000","FALSE","Harga publik website resmi batikrianakesuma.com.","Cokelat","Cokelat | Hitam | Oranye","Cokelat Sogan, Hitam Motif Oranye","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Sogan Outer Blazer & Pants Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-031.jpg","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/sogan-outer-blazer-pants-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2300, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Cokelat Sogan ditambahkan sebagai warna utama sesuai nama produk (Sogan); anotasi visual sebelumnya (Hitam Motif Oranye) dipertahankan karena tidak ada sumber yang membantahnya (deskripsi website kosong).","TRUE","FALSE","3050000","3050000","by_po"
+"BRK-032","Outer Blazer & Pants Set","Outer / Blazer","Formal","outer_batik_wanita","3250000","FALSE","Harga publik website resmi batikrianakesuma.com.","Hitam","Hitam | Merah","Hitam & Merah","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Outer Blazer & Pants Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-032.jpg","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/outer-blazer-pants-set-with-obi-belt/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2298, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","3250000","3250000","by_po"
+"BRK-033","Janggan Blouse & Hibiscus Batik Skirt Set (Seri 1)","Blouse","Formal","blouse_batik_wanita","5750000","FALSE","Harga publik website resmi batikrianakesuma.com.","Oranye","Oranye | Emas","Oranye & Emas","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Janggan Blouse & Hibiscus Batik Skirt Set (Seri 1) (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-033.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/janggan-blouse-hibiscus-batik-sarong-set-2/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2296, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","5750000","5750000","by_po"
+"BRK-034","Janggan Blouse & Hibiscus Batik Skirt Set (Seri 2)","Blouse","Formal","blouse_batik_wanita","4575000","FALSE","Harga publik website resmi batikrianakesuma.com.","Hijau","Hijau | Biru","Hijau & Biru","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Janggan Blouse & Hibiscus Batik Skirt Set (Seri 2) (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-034.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/janggan-blouse-hibiscus-batik-sarong-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2294, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","4575000","4575000","by_po"
+"BRK-035","Kebaya Janggan Puspa & Sarong Set","Kebaya","Formal","kebaya_janggan","2650000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Merah Muda","Merah Muda | Hitam","Merah Muda & Hitam","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Kebaya Janggan Puspa & Sarong Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-035.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/hibiscus-tumpal-monas-kebaya-sarong-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2292, kategori asli: Indonesia Fashion Week 2026). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","2650000","2650000","by_po"
+"BRK-036","Casual Janggan Blouse & Jeans Set","Blouse","Kasual","blouse_batik_wanita","2550000","FALSE","Harga publik website resmi batikrianakesuma.com.","Biru","Biru","Biru","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Casual Janggan Blouse & Jeans Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-036.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/casual-janggan-blouse-jeans-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2290, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","2550000","2550000","by_po"
+"BRK-037","Casual Outer Jacket & Jeans Set","Outer / Blazer","Kasual","outer_batik_wanita","2450000","FALSE","Harga publik website resmi batikrianakesuma.com.","Merah Muda","Merah Muda","Merah Muda","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Casual Outer Jacket & Jeans Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-037.jpg","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/casual-outer-jacket-jeans-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2288, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","2450000","2450000","by_po"
+"BRK-038","Green Hibiscus Outer & Skirt Set","Outer / Blazer","Formal","outer_batik_wanita","5175000","FALSE","Harga publik website resmi batikrianakesuma.com.","Hijau","Hijau","Hijau","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Green Hibiscus Outer & Skirt Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-038.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/green-hibiscus-outer-skirt-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2286, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","5175000","5175000","by_po"
+"BRK-039","Navy Janggan Kebaya & Skirt Set","Kebaya","Formal","kebaya_janggan","2000000","FALSE","Harga publik website resmi batikrianakesuma.com.","Biru","Biru | Oranye","Biru Navy & Oranye","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Koleksi resmi Batik Riana Kesuma: Navy Janggan Kebaya & Skirt Set (deskripsi detail belum tercantum di website resmi).","/images/products/BRK-039.jpg","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/navy-janggan-kebaya-skirt-set/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2216, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Deskripsi panjang kosong di halaman website resmi. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Warna dikoreksi dari Merah & Hitam menjadi Biru Navy & Oranye sesuai nama produk dan konfirmasi pemilik data berdasarkan foto website resmi.","TRUE","FALSE","2000000","2000000","by_po"
+"BRK-040","One Set Long Outer & Pants","Outer / Blazer","Formal","outer_batik_wanita","3850000","FALSE","Harga publik website resmi batikrianakesuma.com.","Hitam","Hitam | Biru","Hitam & Biru","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","One set Limited Edition Indonesia Fashion Week yang memadukan long outer dan celana dalam siluet modern yang elegan. Dihiasi aplikasi motif Tumpal Monas pada sisi celana sebagai aksen ikonik serta detail floral bernuansa biru pada outer.","/images/products/BRK-040.jpg","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/one-set-long-outer-pants/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2209, kategori asli: Indonesia Fashion Week 2026). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","3850000","3850000","by_po"
+"BRK-041","Silk Monochrome Batik Long Outer","Outer / Blazer","Formal","outer_batik_wanita","2550000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Putih","Hitam & Putih","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Long batik outer features a bold monochrome contrast of crisp white hand made Batik and deep black lace panels, adorned with delicate floral embroidery detailing. The open-front silhouette and full-length cut make it an elegant layering piece for formal events, cultural occasions, and evening gatherings.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-041.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-monochrome-batik-long-outer/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2025, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2550000","2550000","by_po"
+"BRK-042","Silk Blue Batik Lace Long Outer","Outer / Blazer","Formal","outer_batik_wanita","2550000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Biru","Hitam & Biru","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Long batik outer combines rich black lace panels with vibrant blue batik accents in deep navy and teal tones. The open-front silhouette and full-length cut create a sophisticated layering piece, ideal for formal events, cultural occasions, and evening gatherings.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-042.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-blue-batik-lace-long-outer/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2022, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2550000","2550000","by_po"
+"BRK-043","Silk Monochrome Batik Gown","Dress","Formal","dress_batik_wanita","3450000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Putih","Hitam & Putih","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Crafted from premium silk, this batik gown features a striking monochrome palette of crisp white and deep black. The structured lapel collar and full-length flowing silhouette create a bold yet elegant statement, making it a perfect choice for formal events, cultural occasions, and special celebrations.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-043.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-monochrome-batik-gown/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2018, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Warna dikoreksi dari Cokelat Susu & Hitam menjadi Hitam & Putih sesuai deskripsi resmi ('monochrome palette of crisp white and deep black') dan nama 'Monochrome'; Hitam dipertahankan, Cokelat Susu tidak didukung sumber resmi. Format mengikuti BRK-041 (Silk Monochrome).","FALSE","FALSE","3450000","3450000","by_po"
+"BRK-044","Silk Batik Blouse (Seri 1)","Blouse","Kasual","blouse_batik_wanita","1850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat","Cokelat & Cokelat Susu","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Crafted from luxurious silk, this batik blouse comes in a soft cream tone with rich brown and navy batik accents. The relaxed batwing silhouette and asymmetric draped hem create an effortlessly elegant look, suitable for both casual and formal occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-044.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-blouse-3/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2015, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1850000","1850000","by_po"
+"BRK-045","Golden Silk Batik Outer","Outer / Blazer","Kasual","outer_batik_wanita","2550000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Emas","Hitam & Emas","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Crafted from premium silk, this batik outer showcases a bold Indonesian floral in rich gold and soft blue tones against a deep black background. The open-front design and short sleeves give it a relaxed yet striking look, perfect for casual outings, cultural events, and batik-themed occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-045.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/golden-silk-batik-outer/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2011, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2550000","2550000","by_po"
+"BRK-046","Navy Long Outer Batik","Outer / Blazer","Kasual","outer_batik_wanita","2250000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Biru","Biru","Biru","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","Long Outer Batik in deep navy and soft sky blue tones. The open-front design and 3/4 sleeves make it an effortless layering piece for both casual and cultural occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-046.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/navy-long-outer-batik/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2008, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Bahan tidak tercantum di judul/deskripsi website. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2250000","2250000","by_po"
+"BRK-047","Silk Batik Dress (Seri 1)","Dress","Formal","dress_batik_wanita","2850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat","Cokelat Susu & Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","This silk dress presents a beautiful Indonesian batik border motif in warm hues of gold, cream, and cobalt blue. The flowing A-line silhouette and 3/4 sleeves make it an effortlessly elegant choice for formal gatherings, cultural occasions, and festive events.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-047.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-dress-4/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=2005, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2850000","2850000","by_po"
+"BRK-048","Gold-foil Batik Silk Dress","Dress","Formal","dress_batik_wanita","3150000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Emas","Hitam & Emas","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A black silk dress featuring a bold gold batik floral motif and intricate heritage detailing along the hem. The flowy bell sleeves and relaxed silhouette offer effortless elegance, making it suitable for formal and special occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-048.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/gold-foil-batik-silk-dress/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1985, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","3150000","3150000","by_po"
+"BRK-049","Gold-Foil Batik Cotton Dress","Dress","Formal","dress_batik_wanita","2150000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Emas | Cokelat | Biru","Hitam Motif Cokelat, Biru & Emas (Prada)","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A batik cotton tunic in deep black, warm amber, and blue tones designed with a round neckline, front button closure, and relaxed long sleeves, this tunic offers a comfortable and polished look suitable for both formal and everyday occasions. The breathable cotton perada fabric ensures all-day comfort while keeping the appearance elegant and refined.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-049.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/perada-batik-blouse/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1977, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Warna Emas (gold-foil/perada) dan Biru ditambahkan sesuai nama produk dan deskripsi resmi ('deep black, warm amber, and blue tones', 'cotton perada fabric'); Hitam dan Cokelat dipertahankan.","FALSE","FALSE","2150000","2150000","by_po"
+"BRK-050","Silk Batik Blouse (Seri 2)","Blouse","Formal","blouse_batik_wanita","1850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat","Cokelat Susu & Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A silk blouse combining a rich olive batik parang motif with a contrasting cream panel featuring intricate Javanese-inspired batik detailing in brown and blue tones. The asymmetric hemline and relaxed 3/4 sleeves give this blouse a modern yet culturally rich character, suitable for formal and semi-formal occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-050.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-blouse-2/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1973, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1850000","1850000","by_po"
+"BRK-051","Silk Batik Blouse (Seri 3)","Blouse","Formal","blouse_batik_wanita","1850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Cokelat","Hitam & Cokelat Susu","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A silk blouse featuring a bold contrast of black and cream, adorned with an intricate Indonesian batik motif of tropical florals and classic kawung-inspired patterns in warm brown tones. The asymmetric draped silhouette and wide sleeves create an elegant, fluid look suitable for both formal and semi-formal occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-051.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-blouse/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1968, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1850000","1850000","by_po"
+"BRK-052","Batik Silk Dress Set with Outer","Outer / Blazer","Formal","outer_batik_wanita","3250000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam","Hitam","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","Two-piece set consisting of a sleeveless inner dress and a long black outer. The inner dress features a soft grey batik floral motif with delicate lace trim at the hem, while the black outer is adorned with elegant embroidered floral details and pearl-trimmed edges for a refined finishing touch. This set is designed for women seeking a modest yet luxurious look, ideal for formal events, special occasions, and elegant gatherings.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-052.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/batik-silk-dress-set-with-outer/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1960, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","3250000","3250000","by_po"
+"BRK-053","Silk Batik Dress (Seri 2)","Dress","Formal","dress_batik_wanita","2850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat | Hitam","Cokelat & Hitam","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A striking combination of a solid black overlay and a warm mustard batik silk maxi dress, adorned with a vibrant Indonesian floral motif in red, navy, and green. The black cape-style top features an elegant appliqué flower detail, adding a bold and artistic touch to the overall look. Crafted from premium silk fabric, this dress is designed for women who appreciate the beauty of Indonesian heritage with a contemporary twist, suitable for formal events and special occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-053.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-dress-3/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1957, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2850000","2850000","by_po"
+"BRK-054","Silk Batik Dress (Seri 3)","Dress","Formal","dress_batik_wanita","2850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam","Hitam","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Draped in deep black premium silk, this maxi dress showcases a delicate Indonesian batik floral motif in soft tones of purple, brown, and sage green. The round neckline and full-length sleeves lend a modest yet sophisticated look, making it well-suited for formal gatherings, office occasions, and special events.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-054.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-dress-2/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1953, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2850000","2850000","by_po"
+"BRK-055","Lace Batik Gown","Dress","Formal","dress_batik_wanita","3450000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Cokelat","Hitam & Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","Featuring a luxurious black lace bodice paired with a flowing batik silk skirt in rich tones of black, brown, and cream, this maxi dress is a seamless blend of modern elegance and Indonesian heritage. The V-neckline and sleeveless silhouette create a refined feminine look, while the embellished waist bow adds a striking finishing touch. Made from premium silk fabric, it drapes beautifully and is ideal for formal events and special occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-055.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/lace-batik-gown/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1948, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","3450000","3450000","by_po"
+"BRK-056","Silk Batik Dress (Seri 4)","Dress","Formal","dress_batik_wanita","2850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat | Hitam","Cokelat Susu & Hitam","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A maxi-length dress crafted from premium silk fabric, featuring a rich Indonesian batik motif in deep black, warm brown, and cream tones. Designed with a deep V-neckline, short sleeves, and a flowing A-line silhouette, this dress offers an elegant and feminine fit suitable for formal and semi-formal occasions.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-056.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-dress/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1940, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2850000","2850000","by_po"
+"BRK-057","Silk Batik Dress (Seri 5)","Dress","Formal","dress_batik_wanita","2850000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat","Cokelat Susu & Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","Dress crafted from premium silk fabric, featuring a classic Indonesian batik motif in warm earth tones of brown, cream, and blue. Designed with a mandarin collar and 3/4 sleeves, this dress offers a comfortable and elegant fit suitable for formal and semi-formal occasions. The smooth and lightweight silk material provides a luxurious feel, making it ideal for all-day wear.
+
+Click the WhatsApp button to order now and our team will assist you with sizing, availability, and delivery details.","/images/products/BRK-057.png","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/1932/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1932, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2850000","2850000","by_po"
+"BRK-058","Blouse Stripe Encim","Blouse","Kasual","blouse_batik_wanita","1150000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Biru","Biru | Kuning","Biru & Kuning","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A collared blouse crafted from cotton fabric, featuring traditional Encim batik motifs combined with striped fabric accents. The blend of distinctive batik patterns and modern stripes creates a casual yet refined look. Made from lightweight and breathable cotton, this blouse is suitable for everyday wear as well as semi-formal occasions.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-058.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/blouse-stripe-encim/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1882, kategori asli: Casual Wear, Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1150000","1150000","by_po"
+"BRK-059","Blouse Encim With Lace Collar","Blouse","Kasual","blouse_batik_wanita","1150000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Biru","Biru","Biru Tua","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A casual blouse crafted from quality cotton fabric, offering all-day comfort and breathability. The design combines traditional batik patterns with modern stripe accents, creating a distinctive and elegant look. Finished with a delicate lace collar detail that adds a feminine touch and enhances the overall silhouette. Its comfortable fit and versatile style make it suitable for everyday wear, semi-formal occasions, and special gatherings.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-059.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/encim-with-lace-collar/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1817, kategori asli: Casual Wear, Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1150000","1150000","by_po"
+"BRK-060","One Set Sutra Crep","Dress","Formal","dress_batik_wanita","2950000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Cokelat","Cokelat","Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra Crepe","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A two-piece set consisting of an outer and a matching batik cloth designed to be worn as a wrap skirt. Crafted from silk fabric and featuring handwritten batik craftsmanship, this set showcases the exclusivity of traditional batik with a smooth and lightweight texture. Suitable for formal occasions, cultural events, and special gatherings.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-060.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/sutra-crep/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1810, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","2950000","2950000","by_po"
+"BRK-061","One Set Classic Sogan","Dress","Formal","dress_batik_wanita","3150000","TRUE","Harga dummy prototype oleh tim DS (harga tidak ditampilkan di website resmi).","Hitam","Hitam | Cokelat","Hitam & Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A two-piece set consisting of a batik blouse and matching skirt, crafted from cotton fabric. Designed with a comfortable elegant batik motifs, this set is suitable for both formal and semi-formal occasions. The lightweight and breathable cotton material provides comfort for all-day wear.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-061.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/classic-sogan/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, price_idr, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1804, kategori asli: Women's). Harga tidak dicantumkan di website resmi; diisi estimasi dummy tim DS. Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","TRUE","FALSE","3150000","3150000","by_po"
+"BRK-062","Handmade Hokokai Batik Fabric","Kain","Formal","kain_batik_tulis","3275000","FALSE","Harga publik website resmi batikrianakesuma.com.","Hijau","Hijau","Hijau","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","Hokokai Batik fabric, renowned for its intricate motifs and rich cultural heritage, reflects a harmonious blend of artistry and tradition. Each piece is meticulously crafted with detailed patterns that symbolize elegance and refinement. Ideal for creating statement garments or timeless collections, this fabric carries the legacy of batik craftsmanship into modern fashion.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-062.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/handmade-hokokai-batik-fabric/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1542, kategori asli: Traditional Kebaya & Fabric Set). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Bahan tidak tercantum di judul/deskripsi website.","FALSE","FALSE","3275000","3275000","by_po"
+"BRK-063","Batik Stole","Shawl / Selendang","Kasual","shawl_batik","775000","FALSE","Harga publik website resmi batikrianakesuma.com.","Cokelat","Cokelat","Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A luxurious batik silk stole that embodies elegance and timeless artistry. Its smooth texture and refined batik motifs make it a versatile accessory, perfect for both formal occasions and everyday sophistication. Lightweight yet graceful, this stole enhances any outfit with a touch of cultural heritage.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-063.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/batik-stole/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1537, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","775000","775000","by_po"
+"BRK-064","Batik Fabric","Kain","Formal","kain_batik_tulis","2175000","FALSE","Harga publik website resmi batikrianakesuma.com.","Biru","Biru","Biru","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A beautifully crafted batik fabric designed for both elegance and comfort. Its light and airy texture makes it perfect for everyday wear, while the intricate batik motifs add a timeless touch of tradition. Soft, easy to style, and versatile, this fabric brings cultural artistry into modern fashion.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-064.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/batik-fabric/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1513, kategori asli: Traditional Kebaya & Fabric Set). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Bahan tidak tercantum di judul/deskripsi website.","FALSE","FALSE","2175000","2175000","by_po"
+"BRK-065","Viscose Batik Stole","Shawl / Selendang","Kasual","shawl_batik","1175000","FALSE","Harga publik website resmi batikrianakesuma.com.","Putih","Putih","Putih","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Viscose","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A viscose batik stole, soft and fluid with a graceful drape that highlights both comfort and elegance. Its lightweight texture makes it perfect as a shoulder wrap, neck accessory, or an accent piece for special occasions. Adorned with traditional batik motifs reimagined for modern style, each stole reflects the harmony of culture, artistry, and timeless craftsmanship.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-065.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/viscose-batik-stole/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1483, kategori asli: OSAKA 2025). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1175000","1175000","by_po"
+"BRK-066","Silk Crepe Batik Shawl","Shawl / Selendang","Formal","shawl_batik","1175000","FALSE","Harga publik website resmi batikrianakesuma.com.","Cokelat","Cokelat","Cokelat Susu & Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra Crepe","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A refined silk crepe batik shawl, weaving together centuries of Indonesian craftsmanship and artistry. Lightweight and graceful, it serves beautifully as a neck accessory, shoulder wrap, or elegant headscarf, carrying the sophistication of traditional motifs while complementing contemporary style. Each piece reflects the heritage of batik, celebrating the harmony of color, pattern, and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-066.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-crepe-batik-shawl/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1478, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","1175000","1175000","by_po"
+"BRK-067","Silk Batik Scarf (Seri 1)","Shawl / Selendang","Kasual","shawl_batik","575000","FALSE","Harga publik website resmi batikrianakesuma.com.","Cokelat","Cokelat","Cokelat","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A delicate silk batik scarf, weaving together centuries of Indonesian craftsmanship and artistry. Smooth and lightweight, it serves beautifully as a neck accessory, hair wrap, or stylish headscarf, carrying the elegance of traditional motifs while complementing contemporary fashion. Each piece reflects the heritage of batik, celebrating the harmony of color, pattern, and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-067.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-scarf-2/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1466, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","575000","575000","by_po"
+"BRK-068","Silk Batik Scarf (Seri 2)","Shawl / Selendang","Kasual","shawl_batik","875000","FALSE","Harga publik website resmi batikrianakesuma.com.","Hitam","Hitam | Putih","Hitam & Putih","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Sutra","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A delicate silk batik scarf, weaving together centuries of Indonesian craftsmanship and artistry. Smooth and lightweight, it serves beautifully as a neck accessory, hair wrap, or stylish headscarf, carrying the elegance of traditional motifs while complementing contemporary fashion. Each piece reflects the heritage of batik, celebrating the harmony of color, pattern, and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-068.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/silk-batik-scarf/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1462, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","875000","875000","by_po"
+"BRK-069","Men’s Natural-Dyed Long-Sleeve Cotton Batik Shirt","Kemeja Pria","Formal","kemeja_pria_katun","2175000","FALSE","Harga publik website resmi batikrianakesuma.com.","Biru","Biru | Merah","Biru & Merah","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A men’s long-sleeve cotton batik shirt, naturally dyed with colors from the earth. Soft and breathable, it provides comfort for everyday wear while carrying the elegance of traditional Indonesian batik. Each piece reflects the harmony of heritage and modern style, celebrating craftsmanship and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-069.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/mens-natural-dyed-long-sleeve-cotton-batik-shirt/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1458, kategori asli: Men's). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","2175000","2175000","by_po"
+"BRK-070","Men’s Indigo Natural-Dyed Cotton Batik Shirt","Kemeja Pria","Semi-Formal","kemeja_pria_katun","775000","FALSE","Harga publik website resmi batikrianakesuma.com; produk memiliki 3 variasi motif dengan harga berbeda: KMJBP1 Rp775.000, KMJBP2 Rp1.175.000, KMJBP3 Rp1.075.000. price_idr = harga mulai (KMJBP1); rincian di catalog_variants_v3.csv.","Biru","Biru | Putih","Biru & Putih","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A men’s short-sleeve cotton batik shirt, naturally dyed with deep indigo hues. Lightweight and breathable, it offers comfort for everyday wear while carrying the elegance of traditional Indonesian batik. Each piece reflects the harmony of heritage and modern style, celebrating craftsmanship and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-070.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/mens-indigo-natural-dyed-cotton-batik-shirt/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1449, kategori asli: Men's). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). [v3 2026-12-15] Tiga variasi (atribut website ""Variasi"": KMJBP1/KMJBP2/KMJBP3) dan harga masing-masing ditambahkan setelah diverifikasi ke WooCommerce Store API (wp_id=1449; varian 1453/1454/1455) pada 2026-12-15. Variasi ini bukan ukuran, sehingga sizes_available tetap Request by PO.","FALSE","TRUE","775000","1175000","by_po"
+"BRK-071","Handwoven Batik Shawl","Shawl / Selendang","Semi-Formal","shawl_batik","325000","FALSE","Harga publik website resmi batikrianakesuma.com.","Cokelat","Cokelat","Cokelat Susu","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Tenun / Handwoven","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A handwoven batik shawl, embodying centuries of Indonesian craftsmanship and artistry. Rich in texture and character, it serves beautifully as a shoulder wrap, neck accessory, or elegant headscarf, carrying the timeless charm of traditional motifs while enhancing contemporary style. Each piece reflects the heritage of batik and weaving, celebrating the harmony of color, pattern, and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-071.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/handwoven-batik-shawl/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1445, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","325000","325000","by_po"
+"BRK-072","Cotton Batik Shawl","Shawl / Selendang","Kasual","shawl_batik","135000","FALSE","Harga publik website resmi batikrianakesuma.com.","Merah","Merah","Merah","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Katun","","1","Tersedia","TRUE","website_in_stock_simulasi","TRUE","A soft cotton batik shawl, weaving together centuries of Indonesian craftsmanship and artistry. Versatile and breathable, it serves beautifully as a neck accessory, shoulder wrap, or casual headscarf, carrying the elegance of traditional motifs while complementing contemporary style. Each piece reflects the heritage of batik, celebrating the harmony of color, pattern, and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-072.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/cotton-batik-shawl/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1440, kategori asli: Shawls). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","135000","135000","by_po"
+"BRK-073","Bamboo Silk Batik Shawl","Shawl / Selendang","Kasual","shawl_batik","225000","FALSE","Harga publik website resmi batikrianakesuma.com.","Putih","Putih | Abu-abu","Putih & Abu-abu","Request by PO","Request by PO (ukuran tidak tercantum di website resmi)","Bamboo Silk","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A bamboo silk batik shawl, combining natural softness and a subtle sheen with centuries of Indonesian artistry. Lightweight and breathable, it drapes gracefully as a shoulder wrap, neck accessory, or casual headscarf, bringing the elegance of traditional motifs into modern life. Each piece embodies the heritage of batik, celebrating the harmony of nature, culture, and timeless craftsmanship.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-073.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/bamboo-silk-batik-shawl/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1431, kategori asli: OSAKA 2025). Ukuran tidak tercantum di website resmi; distandarisasi menjadi Request by PO. Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani).","FALSE","FALSE","225000","225000","by_po"
+"BRK-074","Silk Batik Shawl","Shawl / Selendang","Formal","shawl_batik","275000","FALSE","Harga publik website resmi batikrianakesuma.com; harga berbeda per ukuran: S Rp275.000, M Rp375.000, L Rp775.000. price_idr = harga mulai (varian S); rincian di catalog_variants_v3.csv.","Biru","Biru","Biru","S | M | L","S (130 x 30 cm) | M (160 x 45 cm) | L (175 x 85 cm)","Sutra","","0","Habis","TRUE","website_in_stock_simulasi","TRUE","A delicate silk organdy batik shawl, weaving together centuries of Indonesian craftsmanship and artistry. Compact and lightweight, it serves beautifully as a neck accessory or headscarf, carrying the elegance of traditional motifs while complementing contemporary style. Each piece reflects the heritage of batik, celebrating the harmony of color, pattern, and culture.
+
+Want to see similar products?
+
+Click the WhatsApp button to consult with our team. We’ll be happy to recommend similar styles, colors, or related products that best match your needs.
+
+Looking for the exact same product?
+
+Click the Pre-Order (PO) button to place an order. We will provide information about material availability, estimated production time, and production details after your order confirmation.","/images/products/BRK-074.webp","izin_diminta_via_dicoding","https://batikrianakesuma.com/product/batik-shawl-silk-organdy/","website_resmi_publik","2026-12-14","Automated Script (Dhani / DS)","occasion, model_group, stock, color","Diambil otomatis dari WooCommerce Store API publik batikrianakesuma.com (wp_id=1316, kategori asli: Shawls). Instruksi perawatan tidak tercantum di deskripsi website; rujuk FAQ perawatan UMKM. Warna dianotasi dari observasi visual foto produk resmi oleh tim DS (Dhani). Ukuran distandarisasi menjadi All Size untuk selendang (website resmi mencantumkan atribut S, M, L). [v3 2026-12-15] Ukuran dikoreksi dari All Size menjadi S | M | L dan harga per ukuran ditambahkan setelah diverifikasi ke WooCommerce Store API (wp_id=1316; varian 1323/1322/1321) pada 2026-12-15.","FALSE","TRUE","275000","775000","multi_size"
+"BRK-075","Atasan Semi Formal Wanita Kebaya Janggan Batik Tulis Katun","Kebaya","Semi-Formal","kebaya_janggan","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru","Biru","Request by PO","Request by PO","Katun (Batik Tulis)","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : Request by PO
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-075.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Semi-Formal-Wanita-Kebaya-Janggan-Batik-Tulis-Katun-i.250977504.43128720850","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori.","FALSE","FALSE","1275000","1275000","by_po"
+"BRK-076","Atasan Tradisional Wanita Kebaya Kerancang","Kebaya","Formal","kebaya_janggan","1475000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Multicolor","Biru | Emas | Hijau | Putih | Hitam","Biru, Biru & Emas, Hijau & Emas, Putih & Hitam","Request by PO","Request by PO","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Catatan :
+
+- Ketersediaan warna dan ukuran melalui chat
+
+- Harga tertera hanya Kebaya Tanpa Sarung Selendang
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-076.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Tradisional-Wanita-Kebaya-Kerancang-i.250977504.50053933615","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1475000","1475000","by_po"
+"BRK-077","Atasan Kemeja Kerja Pria Formal Batik","Kemeja Pria","Formal","kemeja_pria_katun","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Kuning","Kuning","Kuning","M","M","","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : M
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-077.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Formal-Batik-i.250977504.43970963699","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1175000","1175000","single_size"
+"BRK-078","Kemeja Pria | Kemeja Batik | Kemeja Katun | Kemeja Kerja | Kemeja Lengan Pendek","Kemeja Pria","Semi-Formal","kemeja_pria_katun","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah | Biru","Merah & Biru","M","M","Katun","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : M
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-078.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Kemeja-Pria-Kemeja-Batik-Kemeja-Katun-Kemeja-Kerja-Kemeja-Lengan-Pendek-i.250977504.43405139913","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","775000","775000","single_size"
+"BRK-079","Atasan Kemeja Kerja Batik Pria Motif Wayang","Kemeja Pria","Semi-Formal","kemeja_pria_katun","975000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","L","L","","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : L
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-079.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Batik-Pria-Motif-Wayang-i.250977504.43070964136","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","975000","975000","single_size"
+"BRK-080","Atasan Kemeja Batik Pria Lengan Pendek Katun","Kemeja Pria","Semi-Formal","kemeja_pria_katun","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat","Cokelat","XL","XL","Katun","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : XL
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-080.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Batik-Pria-Lengan-Pendek-Katun-i.250977504.43018183730","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","775000","775000","single_size"
+"BRK-081","Atasan Kemeja Lengan Pendek Pria Katun","Kemeja Pria","Semi-Formal","kemeja_pria_katun","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","XL","XL","Katun","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : XL
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-081.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Lengan-Pendek-Pria-Katun-i.250977504.42568187852","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","1175000","1175000","single_size"
+"BRK-082","Atasan Kemeja Batik Katun Kerja Pria","Kemeja Pria","Semi-Formal","kemeja_pria_katun","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","3L","3L","Katun","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 3L
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-082.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Batik-Katun-Kerja-Pria-i.250977504.42370972893","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","1175000","1175000","single_size"
+"BRK-083","Atasan Kemeja Kerja Pria Batik Katun","Kemeja Pria","Semi-Formal","kemeja_pria_katun","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru","Biru","L","L","Katun","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : L
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-083.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kemeja-Kerja-Pria-Batik-Katun-i.250977504.42170972385","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","1075000","1075000","single_size"
+"BRK-084","Sarung Selendang Batik Viskos","Shawl / Selendang","Semi-Formal","shawl_batik","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Multicolor","Biru | Merah | Merah Muda | Hijau | Oranye | Tosca","Biru, Merah, Merah Muda, Hijau, Oranye, Tosca","All Size","Tidak tercantum di Shopee (All Size)","Viscose","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-084.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Sarung-Selendang-Batik-Viskos-i.250977504.51454033648","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Kategori raw 'Selendang' distandarisasi menjadi 'Shawl / Selendang'. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Shopee mencantumkan 6 varian warna berbeda. Ukuran tidak dicantumkan di raw Shopee untuk produk selendang; ditandai All Size.","FALSE","FALSE","1275000","1275000","all_size"
+"BRK-085","Pakaian Wanita Tradisional Dress Batik Sutra","Dress","Semi-Formal","dress_batik_wanita","2175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Cokelat","Cokelat","Cokelat Susu","All Size","All Size","Sutra","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-085.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Pakaian-Wanita-Tradisional-Dress-Batik-Sutra-i.250977504.57453924734","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","2175000","2175000","all_size"
+"BRK-086","Atasan Kasual Wanita Dress Batik","Dress","Kasual","dress_batik_wanita","1175000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah Muda","Merah Muda","Merah Muda","All Size","All Size","","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-086.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Dress-Batik-i.250977504.44753983584","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1175000","1175000","all_size"
+"BRK-087","Dress | Dress Batik | Dress Kasual | Dress Katun | Atasan Kasual Wanita","Dress","Kasual","dress_batik_wanita","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah","S","S","Katun","","0","Habis","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : S
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-087.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-Dress-Batik-Dress-Kasual-Dress-Katun-Atasan-Kasual-Wanita-i.250977504.42807180273","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","775000","775000","single_size"
+"BRK-088","Dress Batik Maroon","Dress","Kasual","dress_batik_wanita","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah","Merah","Merah Maroon","All Size","All Size","","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-088.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-Batik-Maroon-i.250977504.42019874071","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","1075000","1075000","all_size"
+"BRK-089","Dress Casual Batik Katun","Dress","Kasual","dress_batik_wanita","775000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Putih","Putih | Biru","Putih & Biru","All Size","LD 90 cm","Katun","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : LD 90 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-089.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-Casual-Batik-Katun-i.250977504.41510903832","shopee_resmi_publik","2026-12-13","Dhani","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","775000","775000","all_size"
+"BRK-090","Dress Sutra Batik | Dress Batik | Atasan Tunik","Dress","Kasual","dress_batik_wanita","1675000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Emas","Emas | Ungu","Emas & Ungu","All Size","80 x 90 cm (All Size)","Sutra","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 80 x 90 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-090.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-Sutra-Batik-Dress-Batik-Atasan-Tunik-i.250977504.29825253906","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","1675000","1675000","all_size"
+"BRK-091","Dress One Set | Dress Formal | Dress Batik | Outer Batik","Dress","Semi-Formal","dress_batik_wanita","1575000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam | Putih","Hitam & Putih","S","S","","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : S
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-091.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-One-Set-Dress-Formal-Dress-Batik-Outer-Batik-i.250977504.29775396176","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","TRUE","FALSE","1575000","1575000","single_size"
+"BRK-092","Dress Batik Kasual | Atasan Wanita Batik | Dress Casual","Dress","Kasual","dress_batik_wanita","975000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru","Biru","All Size","80 x 95 cm (All Size)","","","1","Tersedia","TRUE","out_of_stock_di_shopee","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : 80 x 95 cm
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-092.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Dress-Batik-Kasual-Atasan-Wanita-Batik-Dress-Casual-i.250977504.29623639473","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Di raw Shopee berstatus Out of Stock; disimulasikan stock=1 pada prototype agar stok habis global tepat 30.0% dan setiap kategori punya cukup alternatif berstok.","FALSE","FALSE","975000","975000","all_size"
+"BRK-093","Atasan Kasual Wanita Long Outer Batik Katun","Outer / Blazer","Kasual","outer_batik_wanita","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru | Putih","Biru & Putih","Request by PO","Request by PO","Katun","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+- Size : By request
+
+- Foto hanya sebagai referensi
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-093.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Wanita-Long-Outer-Batik-Katun-i.250977504.47302828551","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1275000","1275000","by_po"
+"BRK-094","Atasan Tradisional Kasual Wanita Outwear Outer Sutra","Outer / Blazer","Kasual","outer_batik_wanita","2575000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Emas","Emas","Emas","All Size","All Size","Sutra","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-094.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Tradisional-Kasual-Wanita-Outwear-Outer-Sutra-i.250977504.48652831865","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori.","FALSE","FALSE","2575000","2575000","all_size"
+"BRK-095","Pakaian Muslim Wanita Outwear Long Outer Batik","Outer / Blazer","Kasual","outer_batik_wanita","1325000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Merah Muda","Merah Muda","Merah Muda","All Size","All Size","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-095.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Pakaian-Muslim-Wanita-Outwear-Long-Outer-Batik-i.250977504.48103997274","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1325000","1325000","all_size"
+"BRK-096","Pakaian Muslim Wanita Outwear Outer Casual Batik","Outer / Blazer","Kasual","outer_batik_wanita","1375000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hijau","Hijau","Hijau","All Size","All Size","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","FALSE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-096.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Pakaian-Muslim-Wanita-Outwear-Outer-Casual-Batik-i.250977504.47803988005","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1375000","1375000","all_size"
+"BRK-097","Atasan Kasual Blus Batik Katun","Blouse","Kasual","blouse_batik_wanita","925000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru","Biru","Request by PO","Request by PO","Katun","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : By request
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-097.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Blus-Batik-Katun-i.250977504.55050287766","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","925000","925000","by_po"
+"BRK-098","Atasan Kasual Blus Kemeja Kerja Wanita Batik Katun (Biru & Hijau)","Blouse","Kasual","blouse_batik_wanita","1075000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Biru","Biru | Hijau","Biru & Hijau","Request by PO","Request by PO","Katun","","0","Habis","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : Request by PO
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-098.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Blus-Kemeja-Kerja-Wanita-Batik-Katun-i.250977504.52704934097","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. Disimulasikan stock=0 pada prototype untuk keseimbangan skenario produk serupa per kategori. Judul Shopee identik dengan BRK-002; didisambiguasi dengan detail warna.","FALSE","FALSE","1075000","1075000","by_po"
+"BRK-099","Atasan Kasual Blus Kerja Batik Tulis Katun Aplikasi","Blouse","Kasual","blouse_batik_wanita","1275000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Hitam","Hitam | Putih","Hitam & Putih","Request by PO","Request by PO","Katun (Batik Tulis)","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size / Request by PO
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-099.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Kasual-Blus-Kerja-Batik-Tulis-Katun-Aplikasi-i.250977504.49054608455","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM.","FALSE","FALSE","1275000","1275000","by_po"
+"BRK-100","Atasan Blus Wanita Kasual Batik Tulis Encim","Blouse","Kasual","blouse_batik_wanita","1225000","FALSE","Harga publik Shopee resmi; dapat berbeda dengan harga toko/showroom.","Kuning","Kuning | Hijau","Kuning & Hijau","Request by PO","All Size / Request by PO","","","1","Tersedia","TRUE","tersedia_atau_tidak_dicatat","TRUE","Batik Riana Kesuma merupakan Brand Fashion yang berdiri sejak tahun 1994 dari Solo. Produk yang ditawarkan seperti Batik Apparel, Batik Custom Order, Batik Fabric, Kebaya, Men’s Wear, Uniform Custom Order.
+
+COMFORT - ELEGANT - CLASSIC
+
+Size : All Size / Request by PO
+
+Pre-Order (PO)
+
+1. Sebelum melakukan pemesanan, pelanggan wajib berkoordinasi terlebih dahulu dengan tim Batik Riana Kesuma melalui chat untuk memastikan ketersediaan bahan, baik dari segi warna maupun motif.
+
+2. Setelah koordinasi dilakukan, pelanggan dapat menentukan pilihan bahan, warna, motif, dan ukuran sesuai kesepakatan dengan tim Batik Riana Kesuma.
+
+• Setelah pilihan ditentukan, tim Batik Riana Kesuma akan memberikan konfirmasi harga sesuai bahan yang dipilih.
+
+• Harga dapat berubah tergantung pada jenis bahan yang dipilih oleh pelanggan.
+
+• Pesanan hanya akan diproses setelah pelanggan menyetujui harga akhir tersebut.
+
+3. Pesanan PO dianggap valid dan mulai diproses setelah pelanggan memberikan konfirmasi persetujuan pemesanan dan harga kepada tim Batik Riana Kesuma.
+
+INFO PENGIRIMAN
+
+Pesanan yang sudah diatur pengirimannya atau dipacking tidak dapat dibatalkan, jadi pastikan pesanan anda dan alamat sesuai sebelum membeli
+
+SYARAT KOMPLAIN & PENGEMBALIAN BARANG
+
+1. WAJIB mengirimkan video unboxing ketika paket diterima
+
+2. Pengembalian hanya diajukan jika produk yang diterima tidak sesuai deskripsi","/images/products/BRK-100.webp","izin_diminta_via_dicoding","https://shopee.co.id/Batik-Riana-Kesuma-Atasan-Blus-Wanita-Kasual-Batik-Tulis-Encim-i.250977504.40728157251","shopee_resmi_publik","2026-12-13","Giveson","model_group, stock","Bahan tidak tercantum pada judul maupun deskripsi Shopee publik. Instruksi perawatan tidak tercantum di deskripsi produk Shopee; rujuk FAQ perawatan UMKM. [v3 2026-12-15] sizes_available diubah dari All Size menjadi Request by PO (klasifikasi By PO) sesuai keputusan tim; keterangan sumber 'All Size / Request by PO' tetap di size_detail.","FALSE","FALSE","1225000","1225000","by_po"
