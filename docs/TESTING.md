@@ -159,6 +159,22 @@ Not translated on purpose: product data (names, descriptions, material, care), t
 
 Product questions (price, stock, care), sold-out product gives pre-order terms and at most three in-stock alternatives, budgets in words ("500 ribu", "1,5 juta", and a bare "1 juta" or "500rb"), a chest size after the size question ("90cm", "90 kak") with a size suggestion for the open product or both charts, the occasion kept when the next message only adds a budget or size, wisuda and graduation read as formal, suggestions stay under budget and in stock, off-topic questions get a polite refusal, no template answer contains a price outside the catalog, free shipping from Rp 1.000.000 and for pickup, and the size helper picks from the dataset's size chart by chest size.
 
+## Walkthrough by a team member who did not build the flow
+
+Run on 20 December 2026 on desktop, using [the deployed site / a local build]. Tester: a member of the AE team, not FS. Test data only.
+
+Task: find a blouse, pick a size, add it to the cart and finish the dummy checkout with pickup at the Solo showroom. No help from the web developers during the run.
+
+| Step | Result | Screenshot |
+|-|-|-|
+| Search "Blouse" and filter by colour Hijau | Pass: 4 of 78 products shown | ![Catalog with search and colour filter](bukti/uji-tim-desktop-katalog.png) |
+| Open Blus Opnesel and select size 3L | Pass: "Stok ukuran 3L tersedia" shown | ![Product page with size 3L selected](bukti/uji-tim-desktop-produk.png) |
+| Add to cart | Pass: cart shows Rp 775.000 | ![Cart](bukti/uji-tim-desktop-keranjang.png) |
+| Fill the checkout form (pickup at Solo, bank transfer) | Pass | ![Checkout form](bukti/uji-tim-desktop-checkout.png) |
+| Create the test order | Pass: order number `BRK-...` shown | ![Order confirmation](bukti/uji-tim-desktop-konfirmasi.png) |
+
+The tester reached the order confirmation page without asking for help and without a dead end. No problems were found in this run.
+
 ## Not yet tested
 
 - The browser suite against the AI team's real service; the service is covered by its own pytest suite, and live answers on the deployed site were checked by hand after each deploy.
